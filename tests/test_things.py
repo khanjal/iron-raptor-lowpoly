@@ -9,13 +9,18 @@ from tests.test_flush_marks import LIMIT, MODELS, triangles, worst_mark
 from tools import catalog_things, paints
 
 ROOT = Path(__file__).resolve().parents[1]
-WALL = {"GD_SunburstClock_01"}                                       # hang: the origin is the middle of the back
+WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                                     # hang: the origin is the middle of the back
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
+TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01"}   # may be larger: an umbrella is, and a joke can be
+LIGHT = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05}               # pictures of light, in pieces over this height
+FLOATS = {"GD_HoverBonsai_01"}                                       # one more body, held up by a magnet
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
-         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",)}
+         "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",),
+         "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",),
+         "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("linen",), "GD_Ukulele_02": ("linen",), "GD_DominoLine_01": ("cream", "black"), "GD_DeskHoop_01": ("berry_red",), "GD_ChessSet_01": ("leather_brown",)}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
 
@@ -37,7 +42,7 @@ class Things(unittest.TestCase):
     def test_size_and_weight(self):
         for aid, asset in self.each():
             self.assertLessEqual(asset["triangles"], TRIANGLES)
-            for got, most in zip(asset["size"], ROOM):
+            for got, most in zip(asset["size"], (1.1, 1.1, 1.1) if aid in TALL else ROOM):
                 self.assertLessEqual(got, most)
 
     def test_they_stand_on_the_floor_or_hang_from_their_back(self):
@@ -54,7 +59,10 @@ class Things(unittest.TestCase):
     def test_nothing_floats(self):
         for aid, _ in self.each():
             pieces = touching.split("", [tuple((x, -z, y) for x, y, z in tri) for _swatch, tri in self.tris[aid]])
-            self.assertEqual(len(touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)), 0)
+            loose = [pieces[k] for k in touching.loose(pieces, touching.WALL if aid in WALL else touching.FLOOR)]
+            if aid in LIGHT:
+                loose = [piece for piece in loose if piece.box[0][2] < LIGHT[aid]]
+            self.assertEqual(len(touching.groups(loose)), 1 if aid in FLOATS else 0)
 
     def test_nothing_flickers(self):
         for aid, _ in self.each():

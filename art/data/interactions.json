@@ -92279,6 +92279,134 @@
     }
    },
    "slots": {}
+  },
+  "GO_HoloGlobe_01": {
+   "parts": {
+    "Globe": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.168
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HoloKoi_01": {
+   "parts": {
+    "Koi": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HelperBot_01": {
+   "parts": {
+    "Head": {
+     "kind": "hinge",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.13
+     ],
+     "limit": 35,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_HoverBonsai_01": {
+   "parts": {
+    "Bowl": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.09
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_DiscoBall_01": {
+   "parts": {
+    "Ball": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.132
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_MusicBox_01": {
+   "parts": {
+    "Dancer": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      -0.006,
+      0.077
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_FidgetSpinner_01": {
+   "parts": {
+    "Arms": {
+     "kind": "spin",
+     "axis": "z",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0075
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
+  },
+  "GD_DeskCatapult_01": {
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.01,
+      0.02
+     ],
+     "limit": 54,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

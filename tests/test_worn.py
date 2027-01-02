@@ -13,7 +13,9 @@ import catalog
 import catalog_worn
 import worn_forms as forms
 
+from tests import touching
 from tests import glbrig
+from tests.glbflicker import flicker
 from tests import test_flush_marks as flush
 from tools import paints
 
@@ -42,9 +44,13 @@ NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entrie
 # what is printed or painted on an item (the rosette's star has the color of its tails, which are parts, so it is not here)
 MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy metal_dark berry_red", "GW_SmileyBadge_01": "black",
          "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
-         "GW_HairScarf_01": "paint_white"}
+         "GW_HairScarf_01": "paint_white", "GW_WristScreen_01": "glow_white glow_violet"}
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
+
+SETS = [aid for group in ("worn_fifties", "worn_future", "worn_playful") for aid in catalog_worn.BUILD_WORN[group]["ids"]]
+SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
+SEPARATE = {"GW_GlowBangles_01"}                                    # worn as several rings
 
 
 def twice_area(corners):
@@ -159,8 +165,22 @@ class Worn(unittest.TestCase):
             for swatch, much in sides[0].items():
                 self.assertAlmostEqual(much, sides[1][swatch], delta=much * .02, msg=f"{aid} {swatch}")
 
+    def test_the_sets_hold_together(self):
+        for aid in (a for a in SETS if a not in SEPARATE):
+            parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
+            self.assertEqual(len(touching.groups(parts)), 1, aid)
+
+    def test_nothing_in_the_sets_flickers(self):
+        for aid in SETS:
+            self.assertEqual(flicker(flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")), [], aid)
+
+    def test_what_sits_on_a_shoulder_keeps_clear_of_every_head(self):
+        for aid, (who, points) in ((aid, row) for aid in SHOULDER for row in TABLE.items()):
+            near = min(p[0] for p in self.models[aid][0])
+            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * next(points[name]["scale"] for name in ("hat", "face", "back") if name in points), f"{aid} on {who}")
+
     def test_what_hangs_on_a_back_clears_a_chair(self):
-        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back"):
+        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back" and a not in SHOULDER):
             behind = [p for p in self.models[aid][0] if p[2] < STRAPS]
             for axis, most in enumerate(BACK):
                 size = max(p[axis] for p in behind) - min(p[axis] for p in behind)

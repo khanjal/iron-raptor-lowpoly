@@ -1304,3 +1304,11 @@ Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_ta
 A second set of eight the same day (`art/scripts/desk_tanks_more.py`, same brief, catalog rows and tests): an axolotl, two seahorses, a tree frog, a chameleon in a tall cage, a young iguana, a ball python, a tortoise and a hermit crab; the site goes to 2,502. It takes the tank and the ways to make a skin, a shell or a branch from `desk_tanks.py`.
 
 A third set of ten the same day (`art/scripts/desk_tanks_small.py`, same brief, catalog rows and tests): cherry shrimp, a fire-bellied newt, dart frogs, a jumping spider, a giant snail, a stick insect, an ant farm, a gerbil, a mouse in its wheel and a budgie in a cage (new type `decor/pet/cage`); the site goes to 2,512. Nothing here is animated in the GLB: the parts are named for a game to move.
+
+## A neon future: 15 things and 10 to wear (2027-01-02)
+
+The second set in `catalog_things.py`, for the office game's floors in the style of a neon future: `desk_future.py` (brief `docs/assets/briefs/future-things.md`) and `worn_future.py` (brief `worn.md`, "The neon future"). The site goes to 2,519. A globe, two koi and a bonsai hang in the air on purpose (`LIGHT` and `FLOATS` in `tests/test_things.py`), as does the drone by the shoulder. **Not checked:** FBX, another engine, the spinning parts and the robot's head moving in an engine.
+
+## Playful: 22 things and 19 to wear (2027-01-02)
+
+The third set in `catalog_things.py`: `desk_playful.py` (brief `docs/assets/briefs/playful-things.md`) and `worn_playful.py` (brief `worn.md`, "Costumes and jokes"). The site goes to 2,560. The chicken and the ukulele are two models each, one for the desk and one for a hand. **Not checked:** FBX, another engine, the moving parts in an engine.
