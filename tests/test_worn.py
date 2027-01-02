@@ -47,7 +47,7 @@ MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy meta
 MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
             "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
 
-DRONE = "GW_ShoulderDrone_01"                                       # hovers by the shoulder, over any chair
+SHOULDER = ("GW_ShoulderDrone_01", "GW_Parrot_01")                  # beside the head, over any chair
 SEPARATE = {"GW_GlowBangles_01"}                                    # worn as several rings
 
 
@@ -168,13 +168,13 @@ class Worn(unittest.TestCase):
             parts = touching.split("", [corners for _swatch, corners in flush.triangles(ROOT / "site" / "models" / f"{aid}.glb")])
             self.assertEqual(len(touching.groups(parts)), 1, aid)
 
-    def test_the_drone_keeps_clear_of_every_head(self):
-        near = min(p[0] for p in self.models[DRONE][0])
+    def test_what_sits_on_a_shoulder_keeps_clear_of_every_head(self):
+        near = min(p[0] for aid in SHOULDER for p in self.models[aid][0])
         for who, points in TABLE.items():
-            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * points.get("hat", points["face"])["scale"], who)
+            self.assertGreater(points["back"]["position"][0] + near * points["back"]["scale"], forms.HEAD_X * next(points[name]["scale"] for name in ("hat", "face", "back") if name in points), who)
 
     def test_what_hangs_on_a_back_clears_a_chair(self):
-        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back" and a != DRONE):
+        for aid in (a for a, point in catalog_worn.WEAR.items() if point == "back" and a not in SHOULDER):
             behind = [p for p in self.models[aid][0] if p[2] < STRAPS]
             for axis, most in enumerate(BACK):
                 size = max(p[axis] for p in behind) - min(p[axis] for p in behind)

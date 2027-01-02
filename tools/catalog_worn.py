@@ -1,10 +1,10 @@
-"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
+"""The worn accessories (art/scripts/worn_hats.py, worn_head.py, worn_body.py, worn_fifties.py, worn_future.py, worn_playful.py; docs/assets/briefs/worn.md): how the models are built, described and painted.
 
 Plain data like catalog_holiday.py; catalog.py merges BUILD_WORN, ASSETS_WORN and PAINTS_WORN at its end. The first paint part of every item is its main
 colour: a swatch that nothing else on the item uses, which a game can recolour. WEAR says at which point of art/data/wear_points.json each is worn.
 """
 
-BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future")}
+BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties", "worn_future", "worn_playful")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
@@ -262,3 +262,43 @@ _future("back", "GW_LightWings_01", "Wings of light", "wings", "wings light fair
         (("Amber and red", (AMBER, HOT, BLACK)), ("White", (LIT, WARM, WHITE))))
 _future("back", "GW_ShoulderDrone_01", "Shoulder drone", "drone", "drone robot companion hover flying white", "White", {"Shell": WHITE, "Eye": CYAN, "Lamp": AMBER, "Rotors": DARK},
         (("Black", (BLACK, HOT, HOT, "metal_galv")), ("Yellow", ("paint_yellow", CYAN, VIOLET, "rubber"))))
+
+# ---- costumes and jokes (art/scripts/worn_playful.py) ----------------------------------------------------------------------------------
+
+
+def _playful(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"costume fun party playful {extra}", base, parts, presets, build="worn_playful")
+
+
+RED, GOLD, PALE, PINK, GREEN, YELLOW, BERRY, CREAM, STEEL, MAROON, NAVY, PURPLE = (
+    "cloth_red", "gold", "paint_white", "pink", "apple_green", "paint_yellow", "berry_red", "cream", "metal_galv", "book_red", "navy", "alien_violet")
+_playful("hat", "GW_PirateHat_01", "Pirate hat", "pirate-hat", "pirate captain skull bones black gold", "Black and gold", {"Hat": BLACK, "Edge": GOLD, "Skull": PALE},
+         (("Red and gold", (MAROON, GOLD, CREAM)), ("Navy and white", (NAVY, PALE, CREAM))))
+_playful("hat", "GW_HornedHelmet_01", "Horned helmet", "helmet", "viking helmet horns opera steel", "Steel and gold", {"Cap": STEEL, "Bands": GOLD, "Horns": "horn_cream"},
+         (("Iron and bronze", (DARK, "copper", "linen")), ("Gold", ("golden", STEEL, "dark_brown"))))
+_playful("hat", "GW_FrogHat_01", "Frog hat", "animal-hat", "frog animal green cute eyes", "Green", {"Skin": GREEN, "Rim": "grape_green", "Mouth": "plant_green", "Cheeks": PINK},
+         (("Pink", ("fabric_pink", CREAM, BERRY, RED)), ("Blue", ("tile_blue", "glass", NAVY, PINK))))
+_playful("hat", "GW_Toadstool_01", "Toadstool hat", "mushroom-hat", "mushroom toadstool spots red white forest", "Red and white", {"Cap": RED, "Spots": PALE, "Underside": CREAM},
+         (("Brown", ("teddy", CREAM, "linen")), ("Violet", (PURPLE, "fabric_pink", CREAM))))
+_playful("hat", "GW_CakeHat_01", "Birthday cake hat", "cake-hat", "birthday cake candles icing pink", "Pink icing", {"Icing": PINK, "Cake": "dough", "Filling": PALE},
+         (("Chocolate", ("dark_brown", "teddy", CREAM)), ("Blue icing", ("tile_blue", "dough", BERRY))))
+_playful("hat", "GW_JesterCap_01", "Jester's cap", "jester-cap", "jester fool joker bells violet green", "Violet and green", {"Left half": PURPLE, "Right half": GREEN, "Back horn": BERRY, "Bells and rim": GOLD},
+         (("Red and black", (RED, BLACK, MAROON, GOLD)), ("Blue and yellow", ("label_blue", YELLOW, PALE, STEEL))))
+_playful("top", "GW_UnicornHorn_01", "Unicorn headband", "headband", "unicorn horn ears flowers headband cream gold", "Cream and gold", {"Horn": CREAM, "Spiral": GOLD, "Headband": "fabric_pink", "Outer flowers": PURPLE, "Inner flowers": "lemon"},
+         (("Silver", (PALE, STEEL, "tile_blue", "label_blue", PINK)), ("Night", (BLACK, CYAN, PURPLE, VIOLET, PINK))))
+_playful("top", "GW_DevilHorns_01", "Devil horns", "headband", "devil horns headband red", "Red", {"Horns": BERRY, "Headband": BLACK}, (("Black", (BLACK, MAROON)), ("Glowing", (HOT, BLACK))))
+_playful("top", "GW_Halo_01", "Halo", "headband", "halo angel ring light headband", "Warm light", {"Ring": WARM, "Headband": PALE, "Wire": STEEL}, (("White light", (LIT, PALE, STEEL)), ("Cyan light", (CYAN, SLATE, DARK))))
+_playful("top", "GW_StarBoppers_01", "Star boppers", "headband", "stars springs antenna headband yellow", "Yellow", {"Stars": YELLOW, "Star edges": "golden", "Headband": PURPLE, "Springs": STEEL},
+         (("Pink", ("fabric_pink", PINK, BLACK, STEEL)), ("Green", (GREEN, "plant_green", BLACK, STEEL))))
+_playful("top", "GW_BigBow_01", "Big hair bow", "hair-bow", "bow ribbon hair satin red", "Red", {"Bow": BERRY, "Knot and tails": MAROON}, (("Pink", ("fabric_pink", "pink")), ("Black", (BLACK, "grey_suit")), ("Blue", ("tile_blue", "label_blue"))))
+_playful("face", "GW_Glasses3D_01", "Paper 3D glasses", "glasses", "glasses 3d cinema movie paper red blue", "White", {"Card": PALE, "Left lens": "tile_blue", "Right lens": RED}, (("Black", (BLACK, "tile_blue", RED)), ("Yellow", (YELLOW, "tile_blue", RED))))
+_playful("face", "GW_Disguise_01", "Nose and glasses disguise", "disguise", "disguise nose moustache glasses joke", "Dark hair", {"Brows and moustache": "dark_brown", "Nose": PINK, "Frame": BLACK},
+         (("Grey hair", ("fur_grey", PINK, BLACK)), ("Ginger hair", ("orange_cat", PINK, MAROON))))
+_playful("face", "GW_BlockShades_01", "Block shades", "sunglasses", "sunglasses pixel blocks retro computer black", "Black", {"Shades": BLACK, "Glint": PALE}, (("Pink", (BERRY, PINK)), ("Blue", (NAVY, CYAN))))
+_playful("face", "GW_DiveMask_01", "Diving mask and snorkel", "goggles", "diving mask snorkel swim sea yellow", "Yellow", {"Frame and tube": YELLOW, "Skirt and strap": "rubber", "Tube end": BERRY}, (("Blue", ("label_blue", BLACK, YELLOW)), ("Pink", ("fabric_pink", "linen", PURPLE))))
+_playful("back", "GW_BeeWings_01", "Bee wings", "wings", "bee wings insect stripes yellow black", "Black and yellow", {"Dark stripes": BLACK, "Pale stripes": YELLOW}, (("Brown and cream", ("dark_brown", CREAM)), ("Green fly", ("pine", GREEN))))
+_playful("back", "GW_TurtleShell_01", "Turtle shell", "shell", "turtle tortoise shell animal green", "Green", {"Dark plates": "pine", "Pale plates": "plant_green", "Rim": CREAM, "Straps": "leaf_dark"},
+         (("Brown", ("dark_brown", "teddy", "tan", "leather_brown")), ("Blue", (NAVY, "label_blue", PALE, SLATE))))
+_playful("back", "GW_DragonWings_01", "Dragon wings", "wings", "dragon wings bat fantasy red", "Red", {"Skin": BERRY, "Bones and straps": MAROON, "Claws": "horn_cream"},
+         (("Black", ("grey_suit", BLACK, STEEL)), ("Green", (GREEN, "pine", CREAM)), ("Violet", (PURPLE, "grape_purple", GOLD))))
+_playful("back", "GW_Parrot_01", "Parrot on the shoulder", "parrot", "parrot bird pirate pet shoulder red blue", "Red", {"Feathers": RED, "Wings and tail": "label_blue", "Wing tips": YELLOW}, (("Green", (GREEN, "pine", RED)), ("Blue and gold", ("label_blue", YELLOW, NAVY))))

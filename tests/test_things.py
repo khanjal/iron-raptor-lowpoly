@@ -12,14 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 WALL = {"GD_SunburstClock_01", "GD_SpacePorthole_01"}                                     # hang: the origin is the middle of the back
 TRIANGLES = 1600
 ROOM = (.62, .62, .62)                                               # the most width, height and depth of a thing
-TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02"}            # may be larger: an umbrella is
+TALL = {"GD_Umbrella_Clear_01", "GD_Umbrella_Clear_02", "GD_GiantPencil_01"}   # may be larger: an umbrella is, and a joke can be
 LIGHT = {"GO_HoloGlobe_01": .07, "GD_HoloKoi_01": .05}               # pictures of light, in pieces over this height
 FLOATS = {"GD_HoverBonsai_01"}                                       # one more body, held up by a magnet
 GRIP = .062                                                          # metres from the axis: what a hand can close round, or the near side of a cup or a camera
 MATERIALS = {"GlobalPalette", "GlobalPaletteGlass"}
 MARKS = {"GO_Typewriter_01": ("black",), "GO_AddingMachine_01": ("enamel_white",), "GD_AlarmClock_01": ("black",), "GO_Blotter_01": ("navy",),
          "GD_Record_01": ("fabric_mustard", "cloth_red", "navy"), "GD_TapeRecorder_01": ("office_grey",), "GD_SunburstClock_01": ("black",), "GH_CoffeePot_01": ("cloth_red",),
-         "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",)}
+         "GD_SpacePorthole_01": ("terracotta", "cream", "fabric_grey"), "FD_NoodleBowl_01": ("pink",), "FD_GlowDrink_01": ("cream",),
+         "GD_FoamFinger_01": ("paint_white",), "GD_Ukulele_01": ("berry_red",), "GD_Ukulele_02": ("berry_red",)}
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 
 

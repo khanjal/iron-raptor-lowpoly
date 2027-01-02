@@ -59009,6 +59009,173 @@
    "wear": "back"
   },
   {
+   "id": "GW_Parrot_01",
+   "name": "Parrot on the shoulder",
+   "type": "clothing/back/parrot",
+   "tags": [
+    "accessory",
+    "back",
+    "bird",
+    "blue",
+    "blue-and-gold",
+    "costume",
+    "fun",
+    "green",
+    "new",
+    "parrot",
+    "party",
+    "pet",
+    "pirate",
+    "playful",
+    "red",
+    "shoulder",
+    "straps",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 412,
+   "size": [
+    0.08,
+    0.304,
+    0.152
+   ],
+   "glb": "models/GW_Parrot_01.glb",
+   "thumb": "thumbs/GW_Parrot_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Feathers",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Wings and tail",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Wing tips",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "13": "#8FBF3A",
+      "103": "#2F5A3A",
+      "42": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue and gold",
+     "hex": "#2F6F9F",
+     "swap": {
+      "13": "#2F6F9F",
+      "103": "#E0B83A",
+      "42": "#2B3A55"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_TurtleShell_01",
+   "name": "Turtle shell",
+   "type": "clothing/back/shell",
+   "tags": [
+    "accessory",
+    "animal",
+    "back",
+    "blue",
+    "brown",
+    "costume",
+    "fun",
+    "green",
+    "new",
+    "party",
+    "playful",
+    "shell",
+    "straps",
+    "tortoise",
+    "turtle",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 388,
+   "size": [
+    0.488,
+    0.455,
+    0.474
+   ],
+   "glb": "models/GW_TurtleShell_01.glb",
+   "thumb": "thumbs/GW_TurtleShell_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark plates",
+     "swatch": 52,
+     "hex": "#2F5A3A"
+    },
+    {
+     "part": "Pale plates",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Rim",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Straps",
+     "swatch": 50,
+     "hex": "#4F7A32"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#4A3322",
+     "swap": {
+      "52": "#4A3322",
+      "78": "#A9784A",
+      "33": "#C49A5E",
+      "50": "#9A5530"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "52": "#2B3A55",
+      "78": "#2F6F9F",
+      "33": "#E6E2D6",
+      "50": "#3A3F4A"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_AngelWings_01",
    "name": "Angel wings",
    "type": "clothing/back/wings",
@@ -59085,6 +59252,80 @@
    "wear": "back"
   },
   {
+   "id": "GW_BeeWings_01",
+   "name": "Bee wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "back",
+    "bee",
+    "black",
+    "black-and-yellow",
+    "brown-and-cream",
+    "costume",
+    "fun",
+    "green-fly",
+    "insect",
+    "new",
+    "party",
+    "playful",
+    "straps",
+    "stripes",
+    "wearable",
+    "wings",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 688,
+   "size": [
+    0.471,
+    0.38,
+    0.445
+   ],
+   "glb": "models/GW_BeeWings_01.glb",
+   "thumb": "thumbs/GW_BeeWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Dark stripes",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Pale stripes",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and yellow",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Brown and cream",
+     "hex": "#4A3322",
+     "swap": {
+      "7": "#4A3322",
+      "42": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Green fly",
+     "hex": "#2F5A3A",
+     "swap": {
+      "7": "#2F5A3A",
+      "42": "#8FBF3A"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
    "id": "GW_ButterflyWings_01",
    "name": "Butterfly wings",
    "type": "clothing/back/wings",
@@ -59155,6 +59396,95 @@
       "127": "#D9A0A8",
       "14": "#B98CFF",
       "7": "#5A2E6B"
+     }
+    }
+   ],
+   "wear": "back"
+  },
+  {
+   "id": "GW_DragonWings_01",
+   "name": "Dragon wings",
+   "type": "clothing/back/wings",
+   "tags": [
+    "accessory",
+    "back",
+    "bat",
+    "black",
+    "costume",
+    "dragon",
+    "fantasy",
+    "fun",
+    "green",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "straps",
+    "violet",
+    "wearable",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 648,
+   "size": [
+    0.471,
+    0.45,
+    0.446
+   ],
+   "glb": "models/GW_DragonWings_01.glb",
+   "thumb": "thumbs/GW_DragonWings_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bones and straps",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    },
+    {
+     "part": "Claws",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#5A5F66",
+     "swap": {
+      "123": "#5A5F66",
+      "74": "#1B1B1E",
+      "17": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "123": "#8FBF3A",
+      "74": "#2F5A3A",
+      "17": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "123": "#6E4FA0",
+      "74": "#5A2E6B",
+      "17": "#D4AF37"
      }
     }
    ],
@@ -59242,6 +59572,166 @@
     }
    ],
    "wear": "back"
+  },
+  {
+   "id": "GW_Disguise_01",
+   "name": "Nose and glasses disguise",
+   "type": "clothing/eyewear/disguise",
+   "tags": [
+    "accessory",
+    "costume",
+    "dark-hair",
+    "disguise",
+    "face",
+    "fun",
+    "ginger-hair",
+    "glasses",
+    "grey-hair",
+    "joke",
+    "moustache",
+    "new",
+    "nose",
+    "party",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 588,
+   "size": [
+    0.27,
+    0.13,
+    0.231
+   ],
+   "glb": "models/GW_Disguise_01.glb",
+   "thumb": "thumbs/GW_Disguise_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Brows and moustache",
+     "swatch": 36,
+     "hex": "#4A3322"
+    },
+    {
+     "part": "Nose",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Frame",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark hair",
+     "hex": "#4A3322",
+     "swap": {}
+    },
+    {
+     "name": "Grey hair",
+     "hex": "#8C8C88",
+     "swap": {
+      "36": "#8C8C88",
+      "16": "#EFB3AC",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Ginger hair",
+     "hex": "#E08A3C",
+     "swap": {
+      "36": "#E08A3C",
+      "16": "#EFB3AC",
+      "7": "#8A2E2E"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_Glasses3D_01",
+   "name": "Paper 3D glasses",
+   "type": "clothing/eyewear/glasses",
+   "tags": [
+    "3d",
+    "accessory",
+    "black",
+    "blue",
+    "cinema",
+    "costume",
+    "face",
+    "fun",
+    "glasses",
+    "movie",
+    "new",
+    "paper",
+    "party",
+    "playful",
+    "red",
+    "wearable",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 224,
+   "size": [
+    0.266,
+    0.064,
+    0.171
+   ],
+   "glb": "models/GW_Glasses3D_01.glb",
+   "thumb": "thumbs/GW_Glasses3D_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Card",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Left lens",
+     "swatch": 71,
+     "hex": "#7FB3C8"
+    },
+    {
+     "part": "Right lens",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "71": "#7FB3C8",
+      "13": "#B8443B"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "71": "#7FB3C8",
+      "13": "#B8443B"
+     }
+    }
+   ],
+   "wear": "face"
   },
   {
    "id": "GW_GlassesBrowline_01",
@@ -59755,6 +60245,85 @@
    "wear": "face"
   },
   {
+   "id": "GW_DiveMask_01",
+   "name": "Diving mask and snorkel",
+   "type": "clothing/eyewear/goggles",
+   "tags": [
+    "accessory",
+    "blue",
+    "costume",
+    "diving",
+    "face",
+    "fun",
+    "mask",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "sea",
+    "snorkel",
+    "swim",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 470,
+   "size": [
+    0.301,
+    0.352,
+    0.323
+   ],
+   "glb": "models/GW_DiveMask_01.glb",
+   "thumb": "thumbs/GW_DiveMask_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame and tube",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Skirt and strap",
+     "swatch": 15,
+     "hex": "#2E2E32"
+    },
+    {
+     "part": "Tube end",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "15": "#1B1B1E",
+      "123": "#E0B83A"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "15": "#E6DFCF",
+      "123": "#6E4FA0"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
    "id": "GW_Monocle_01",
    "name": "Monocle",
    "type": "clothing/eyewear/monocle",
@@ -59876,6 +60445,78 @@
      "swap": {
       "27": "#1B1B1E",
       "84": "#2E2E32"
+     }
+    }
+   ],
+   "wear": "face"
+  },
+  {
+   "id": "GW_BlockShades_01",
+   "name": "Block shades",
+   "type": "clothing/eyewear/sunglasses",
+   "tags": [
+    "accessory",
+    "black",
+    "blocks",
+    "blue",
+    "computer",
+    "costume",
+    "face",
+    "fun",
+    "new",
+    "party",
+    "pink",
+    "pixel",
+    "playful",
+    "retro",
+    "sunglasses",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 128,
+   "size": [
+    0.271,
+    0.033,
+    0.178
+   ],
+   "glb": "models/GW_BlockShades_01.glb",
+   "thumb": "thumbs/GW_BlockShades_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Shades",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Glint",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#C8243A",
+     "swap": {
+      "7": "#C8243A",
+      "6": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55",
+      "6": "#6FE8E0"
      }
     }
    ],
@@ -60889,6 +61530,94 @@
    ]
   },
   {
+   "id": "GW_FrogHat_01",
+   "name": "Frog hat",
+   "type": "clothing/headwear/animal-hat",
+   "tags": [
+    "accessory",
+    "animal",
+    "blue",
+    "clothing",
+    "costume",
+    "cute",
+    "eyes",
+    "frog",
+    "fun",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 778,
+   "size": [
+    0.3,
+    0.204,
+    0.343
+   ],
+   "glb": "models/GW_FrogHat_01.glb",
+   "thumb": "thumbs/GW_FrogHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Rim",
+     "swatch": 122,
+     "hex": "#A8C86A"
+    },
+    {
+     "part": "Mouth",
+     "swatch": 78,
+     "hex": "#3F7A3A"
+    },
+    {
+     "part": "Cheeks",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "116": "#D9A0A8",
+      "122": "#E9DCC0",
+      "78": "#C8243A",
+      "16": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "116": "#7FB3C8",
+      "122": "#9FC8D8",
+      "78": "#2B3A55",
+      "16": "#EFB3AC"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_PompomBeanie_01",
    "name": "Pompom beanie",
    "type": "clothing/headwear/beanie",
@@ -61335,6 +62064,88 @@
     }
    ],
    "wear": "top"
+  },
+  {
+   "id": "GW_CakeHat_01",
+   "name": "Birthday cake hat",
+   "type": "clothing/headwear/cake-hat",
+   "tags": [
+    "accessory",
+    "birthday",
+    "blue-icing",
+    "cake",
+    "candles",
+    "chocolate",
+    "clothing",
+    "costume",
+    "fun",
+    "hat",
+    "head",
+    "headwear",
+    "icing",
+    "new",
+    "party",
+    "pink",
+    "pink-icing",
+    "playful",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 968,
+   "size": [
+    0.314,
+    0.212,
+    0.354
+   ],
+   "glb": "models/GW_CakeHat_01.glb",
+   "thumb": "thumbs/GW_CakeHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Icing",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Cake",
+     "swatch": 96,
+     "hex": "#E8C98A"
+    },
+    {
+     "part": "Filling",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink icing",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Chocolate",
+     "hex": "#4A3322",
+     "swap": {
+      "16": "#4A3322",
+      "96": "#A9784A",
+      "6": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Blue icing",
+     "hex": "#7FB3C8",
+     "swap": {
+      "16": "#7FB3C8",
+      "96": "#E8C98A",
+      "6": "#C8243A"
+     }
+    }
+   ],
+   "wear": "hat"
   },
   {
    "id": "GW_BaseballCap_01",
@@ -62183,6 +62994,88 @@
    "wear": "hat"
   },
   {
+   "id": "GW_BigBow_01",
+   "name": "Big hair bow",
+   "type": "clothing/headwear/hair-bow",
+   "tags": [
+    "accessory",
+    "black",
+    "blue",
+    "bow",
+    "costume",
+    "ears",
+    "fun",
+    "hair",
+    "head",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "red",
+    "ribbon",
+    "satin",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.263,
+    0.184,
+    0.079
+   ],
+   "glb": "models/GW_BigBow_01.glb",
+   "thumb": "thumbs/GW_BigBow_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Bow",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Knot and tails",
+     "swatch": 74,
+     "hex": "#8A2E2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8",
+      "74": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "74": "#5A5F66"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "123": "#7FB3C8",
+      "74": "#2F6F9F"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
    "id": "GW_HairScarf_01",
    "name": "Dotted hair scarf",
    "type": "clothing/headwear/hair-scarf",
@@ -62252,6 +63145,342 @@
      "swap": {
       "13": "#E0B83A",
       "6": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_DevilHorns_01",
+   "name": "Devil horns",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "black",
+    "costume",
+    "devil",
+    "ears",
+    "fun",
+    "glowing",
+    "head",
+    "headband",
+    "headwear",
+    "horns",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 268,
+   "size": [
+    0.263,
+    0.165,
+    0.043
+   ],
+   "glb": "models/GW_DevilHorns_01.glb",
+   "thumb": "thumbs/GW_DevilHorns_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horns",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Headband",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#1B1B1E",
+      "7": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Glowing",
+     "hex": "#FF4B3E",
+     "swap": {
+      "123": "#FF4B3E",
+      "7": "#1B1B1E"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_Halo_01",
+   "name": "Halo",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "angel",
+    "costume",
+    "cyan-light",
+    "ears",
+    "fun",
+    "halo",
+    "head",
+    "headband",
+    "headwear",
+    "light",
+    "new",
+    "party",
+    "playful",
+    "ring",
+    "warm-light",
+    "wearable",
+    "white-light"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 382,
+   "size": [
+    0.263,
+    0.173,
+    0.191
+   ],
+   "glb": "models/GW_Halo_01.glb",
+   "thumb": "thumbs/GW_Halo_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ring",
+     "swatch": 159,
+     "hex": "#FFD58A"
+    },
+    {
+     "part": "Headband",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Wire",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Warm light",
+     "hex": "#FFD58A",
+     "swap": {}
+    },
+    {
+     "name": "White light",
+     "hex": "#E6FFFB",
+     "swap": {
+      "159": "#E6FFFB",
+      "6": "#E6E2D6",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Cyan light",
+     "hex": "#6FE8E0",
+     "swap": {
+      "159": "#6FE8E0",
+      "6": "#3A3F4A",
+      "2": "#4A525A"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_StarBoppers_01",
+   "name": "Star boppers",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "antenna",
+    "costume",
+    "ears",
+    "fun",
+    "green",
+    "head",
+    "headband",
+    "headwear",
+    "new",
+    "party",
+    "pink",
+    "playful",
+    "springs",
+    "stars",
+    "wearable",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 448,
+   "size": [
+    0.272,
+    0.222,
+    0.028
+   ],
+   "glb": "models/GW_StarBoppers_01.glb",
+   "thumb": "thumbs/GW_StarBoppers_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Stars",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Star edges",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "Headband",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Springs",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "42": "#D9A0A8",
+      "34": "#EFB3AC",
+      "81": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "42": "#8FBF3A",
+      "34": "#3F7A3A",
+      "81": "#1B1B1E",
+      "2": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "top"
+  },
+  {
+   "id": "GW_UnicornHorn_01",
+   "name": "Unicorn headband",
+   "type": "clothing/headwear/headband",
+   "tags": [
+    "accessory",
+    "costume",
+    "cream",
+    "cream-and-gold",
+    "ears",
+    "flowers",
+    "fun",
+    "gold",
+    "head",
+    "headband",
+    "headwear",
+    "horn",
+    "new",
+    "night",
+    "party",
+    "playful",
+    "silver",
+    "unicorn",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 604,
+   "size": [
+    0.263,
+    0.225,
+    0.079
+   ],
+   "glb": "models/GW_UnicornHorn_01.glb",
+   "thumb": "thumbs/GW_UnicornHorn_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horn",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Spiral",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Headband",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Outer flowers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Inner flowers",
+     "swatch": 119,
+     "hex": "#F2DC3C"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cream and gold",
+     "hex": "#E9DCC0",
+     "swap": {}
+    },
+    {
+     "name": "Silver",
+     "hex": "#E6E2D6",
+     "swap": {
+      "33": "#E6E2D6",
+      "27": "#A9B4BC",
+      "66": "#7FB3C8",
+      "81": "#2F6F9F",
+      "119": "#EFB3AC"
+     }
+    },
+    {
+     "name": "Night",
+     "hex": "#1B1B1E",
+     "swap": {
+      "33": "#1B1B1E",
+      "27": "#6FE8E0",
+      "66": "#6E4FA0",
+      "81": "#B98CFF",
+      "119": "#EFB3AC"
      }
     }
    ],
@@ -62490,6 +63719,261 @@
    "wear": "ears"
   },
   {
+   "id": "GW_HornedHelmet_01",
+   "name": "Horned helmet",
+   "type": "clothing/headwear/helmet",
+   "tags": [
+    "accessory",
+    "clothing",
+    "costume",
+    "fun",
+    "gold",
+    "hat",
+    "head",
+    "headwear",
+    "helmet",
+    "horns",
+    "iron-and-bronze",
+    "new",
+    "opera",
+    "party",
+    "playful",
+    "steel",
+    "steel-and-gold",
+    "viking",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 736,
+   "size": [
+    0.5,
+    0.244,
+    0.35
+   ],
+   "glb": "models/GW_HornedHelmet_01.glb",
+   "thumb": "thumbs/GW_HornedHelmet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    },
+    {
+     "part": "Bands",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Horns",
+     "swatch": 17,
+     "hex": "#E8DDBE"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Steel and gold",
+     "hex": "#A9B4BC",
+     "swap": {}
+    },
+    {
+     "name": "Iron and bronze",
+     "hex": "#4A525A",
+     "swap": {
+      "2": "#4A525A",
+      "27": "#B06A3B",
+      "17": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Gold",
+     "hex": "#D9A441",
+     "swap": {
+      "2": "#D9A441",
+      "27": "#A9B4BC",
+      "17": "#4A3322"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_JesterCap_01",
+   "name": "Jester's cap",
+   "type": "clothing/headwear/jester-cap",
+   "tags": [
+    "accessory",
+    "bells",
+    "blue-and-yellow",
+    "clothing",
+    "costume",
+    "fool",
+    "fun",
+    "green",
+    "hat",
+    "head",
+    "headwear",
+    "jester",
+    "joker",
+    "new",
+    "party",
+    "playful",
+    "red-and-black",
+    "violet",
+    "violet-and-green",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 700,
+   "size": [
+    0.506,
+    0.257,
+    0.348
+   ],
+   "glb": "models/GW_JesterCap_01.glb",
+   "thumb": "thumbs/GW_JesterCap_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Left half",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Right half",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Back horn",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Bells and rim",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet and green",
+     "hex": "#6E4FA0",
+     "swap": {}
+    },
+    {
+     "name": "Red and black",
+     "hex": "#B8443B",
+     "swap": {
+      "81": "#B8443B",
+      "116": "#1B1B1E",
+      "123": "#8A2E2E",
+      "27": "#D4AF37"
+     }
+    },
+    {
+     "name": "Blue and yellow",
+     "hex": "#2F6F9F",
+     "swap": {
+      "81": "#2F6F9F",
+      "116": "#E0B83A",
+      "123": "#E6E2D6",
+      "27": "#A9B4BC"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_Toadstool_01",
+   "name": "Toadstool hat",
+   "type": "clothing/headwear/mushroom-hat",
+   "tags": [
+    "accessory",
+    "brown",
+    "clothing",
+    "costume",
+    "forest",
+    "fun",
+    "hat",
+    "head",
+    "headwear",
+    "mushroom",
+    "new",
+    "party",
+    "playful",
+    "red",
+    "red-and-white",
+    "spots",
+    "toadstool",
+    "violet",
+    "wearable",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 728,
+   "size": [
+    0.448,
+    0.183,
+    0.48
+   ],
+   "glb": "models/GW_Toadstool_01.glb",
+   "thumb": "thumbs/GW_Toadstool_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Cap",
+     "swatch": 13,
+     "hex": "#B8443B"
+    },
+    {
+     "part": "Spots",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Underside",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red and white",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "13": "#A9784A",
+      "6": "#E9DCC0",
+      "33": "#E6DFCF"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "13": "#6E4FA0",
+      "6": "#D9A0A8",
+      "33": "#E9DCC0"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
    "id": "GW_PillboxHat_01",
    "name": "Pillbox hat",
    "type": "clothing/headwear/pillbox-hat",
@@ -62557,6 +64041,89 @@
      "swap": {
       "89": "#2B3A55",
       "6": "#8A8D91"
+     }
+    }
+   ],
+   "wear": "hat"
+  },
+  {
+   "id": "GW_PirateHat_01",
+   "name": "Pirate hat",
+   "type": "clothing/headwear/pirate-hat",
+   "tags": [
+    "accessory",
+    "black",
+    "black-and-gold",
+    "bones",
+    "captain",
+    "clothing",
+    "costume",
+    "fun",
+    "gold",
+    "hat",
+    "head",
+    "headwear",
+    "navy-and-white",
+    "new",
+    "party",
+    "pirate",
+    "playful",
+    "red-and-gold",
+    "skull",
+    "wearable"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 881,
+   "size": [
+    0.444,
+    0.156,
+    0.405
+   ],
+   "glb": "models/GW_PirateHat_01.glb",
+   "thumb": "thumbs/GW_PirateHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Edge",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Skull",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red and gold",
+     "hex": "#8A2E2E",
+     "swap": {
+      "7": "#8A2E2E",
+      "27": "#D4AF37",
+      "6": "#E9DCC0"
+     }
+    },
+    {
+     "name": "Navy and white",
+     "hex": "#2B3A55",
+     "swap": {
+      "7": "#2B3A55",
+      "27": "#E6E2D6",
+      "6": "#E9DCC0"
      }
     }
    ],
@@ -73196,6 +74763,81 @@
    ]
   },
   {
+   "id": "GD_FeatherDuster_01",
+   "name": "Feather duster",
+   "type": "decor/clutter/duster",
+   "tags": [
+    "carry",
+    "cleaning",
+    "feathers",
+    "fun",
+    "grey",
+    "hand",
+    "joke",
+    "new",
+    "pink",
+    "pink-and-violet",
+    "playful",
+    "rainbow",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 840,
+   "size": [
+    0.17,
+    0.407,
+    0.174
+   ],
+   "glb": "models/GD_FeatherDuster_01.glb",
+   "thumb": "thumbs/GD_FeatherDuster_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Outer feathers",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Middle feathers",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    },
+    {
+     "part": "Handle",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink and violet",
+     "hex": "#EFB3AC",
+     "swap": {}
+    },
+    {
+     "name": "Rainbow",
+     "hex": "#7FB3C8",
+     "swap": {
+      "16": "#7FB3C8",
+      "81": "#E0B83A",
+      "1": "#C8243A"
+     }
+    },
+    {
+     "name": "Grey",
+     "hex": "#8C8C88",
+     "swap": {
+      "16": "#8C8C88",
+      "81": "#E6E2D6",
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_FireExtinguisher_01",
    "name": "Fire extinguisher",
    "type": "decor/clutter/fire-extinguisher",
@@ -73343,6 +74985,83 @@
      "part": "Head rim",
      "swatch": 2,
      "hex": "#A9B4BC"
+    }
+   ]
+  },
+  {
+   "id": "GD_GiantPencil_01",
+   "name": "Giant pencil",
+   "type": "decor/clutter/giant-pencil",
+   "tags": [
+    "big",
+    "blue",
+    "carry",
+    "eraser",
+    "fun",
+    "green",
+    "hand",
+    "huge",
+    "joke",
+    "new",
+    "playful",
+    "red",
+    "toy",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 364,
+   "size": [
+    0.073,
+    0.918,
+    0.073
+   ],
+   "glb": "models/GD_GiantPencil_01.glb",
+   "thumb": "thumbs/GD_GiantPencil_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Barrel",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Lead",
+     "swatch": 3,
+     "hex": "#4A525A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "42": "#C8243A",
+      "3": "#C8243A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "42": "#2F6F9F",
+      "3": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F7A3A",
+     "swap": {
+      "42": "#3F7A3A",
+      "3": "#3F7A3A"
+     }
     }
    ]
   },
@@ -74443,6 +76162,89 @@
    ]
   },
   {
+   "id": "GD_StarWand_01",
+   "name": "Star wand",
+   "type": "decor/clutter/wand",
+   "tags": [
+    "carry",
+    "fairy",
+    "fun",
+    "glowing-star",
+    "gold-star",
+    "hand",
+    "joke",
+    "magic",
+    "new",
+    "pink-star",
+    "playful",
+    "ribbon",
+    "star",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 272,
+   "size": [
+    0.133,
+    0.448,
+    0.034
+   ],
+   "glb": "models/GD_StarWand_01.glb",
+   "thumb": "thumbs/GD_StarWand_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Star",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Star edges",
+     "swatch": 34,
+     "hex": "#D9A441"
+    },
+    {
+     "part": "First ribbon",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    },
+    {
+     "part": "Second ribbon",
+     "swatch": 81,
+     "hex": "#6E4FA0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Gold star",
+     "hex": "#D4AF37",
+     "swap": {}
+    },
+    {
+     "name": "Pink star",
+     "hex": "#EFB3AC",
+     "swap": {
+      "27": "#EFB3AC",
+      "34": "#D9A0A8",
+      "16": "#E6E2D6",
+      "81": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Glowing star",
+     "hex": "#6FE8E0",
+     "swap": {
+      "27": "#6FE8E0",
+      "34": "#E6FFFB",
+      "16": "#6FE8E0",
+      "81": "#B98CFF"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_DinoFigure_01",
    "name": "Toy dinosaur",
    "type": "decor/collectibles/dinosaur-figure",
@@ -74976,6 +76778,157 @@
    ]
   },
   {
+   "id": "GD_AntFarm_01",
+   "name": "Ant farm",
+   "type": "decor/desk/ant-farm",
+   "tags": [
+    "ants",
+    "blue",
+    "desk",
+    "fun",
+    "green",
+    "insects",
+    "joke",
+    "new",
+    "playful",
+    "sand",
+    "science",
+    "toy",
+    "tunnels",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1292,
+   "size": [
+    0.28,
+    0.222,
+    0.09
+   ],
+   "glb": "models/GD_AntFarm_01.glb",
+   "thumb": "thumbs/GD_AntFarm_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    },
+    {
+     "part": "Ground",
+     "swatch": 10,
+     "hex": "#D9B957"
+    },
+    {
+     "part": "Tunnels",
+     "swatch": 80,
+     "hex": "#A9784A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "116": "#2F6F9F",
+      "10": "#E6E2D6",
+      "80": "#7FB3C8"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "116": "#6B4A2E",
+      "10": "#E8C98A",
+      "80": "#7A7064"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_ChessSet_01",
+   "name": "Chess game",
+   "type": "decor/desk/board-game",
+   "tags": [
+    "board",
+    "brown-and-cream",
+    "chess",
+    "desk",
+    "fun",
+    "game",
+    "green",
+    "joke",
+    "new",
+    "pieces",
+    "playful",
+    "red-men",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1404,
+   "size": [
+    0.34,
+    0.107,
+    0.34
+   ],
+   "glb": "models/GD_ChessSet_01.glb",
+   "thumb": "thumbs/GD_ChessSet_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board edge",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    },
+    {
+     "part": "Dark squares",
+     "swatch": 126,
+     "hex": "#9A5530"
+    },
+    {
+     "part": "Dark men",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Brown and cream",
+     "hex": "#6B4A2E",
+     "swap": {}
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "1": "#2F5A3A",
+      "126": "#5E7F5A",
+      "7": "#4A3322"
+     }
+    },
+    {
+     "name": "Red men",
+     "hex": "#6B4A2E",
+     "swap": {
+      "1": "#6B4A2E",
+      "126": "#A9784A",
+      "7": "#8A2E2E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_CardWheel_01",
    "name": "Rotary card file",
    "type": "decor/desk/card-file",
@@ -75440,6 +77393,89 @@
    ]
   },
   {
+   "id": "GD_CrystalBall_01",
+   "name": "Crystal ball",
+   "type": "decor/desk/crystal-ball",
+   "tags": [
+    "amber-mist",
+    "cyan-mist",
+    "desk",
+    "fortune",
+    "fun",
+    "future",
+    "glass",
+    "green-mist",
+    "joke",
+    "magic",
+    "new",
+    "playful",
+    "teller",
+    "toy",
+    "violet-mist"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 840,
+   "size": [
+    0.154,
+    0.19,
+    0.162
+   ],
+   "glb": "models/GD_CrystalBall_01.glb",
+   "thumb": "thumbs/GD_CrystalBall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Mist",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Star",
+     "swatch": 151,
+     "hex": "#E6FFFB"
+    },
+    {
+     "part": "Foot",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Violet mist",
+     "hex": "#B98CFF",
+     "swap": {}
+    },
+    {
+     "name": "Cyan mist",
+     "hex": "#6FE8E0",
+     "swap": {
+      "152": "#6FE8E0",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Amber mist",
+     "hex": "#FFB938",
+     "swap": {
+      "152": "#FFB938",
+      "27": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Green mist",
+     "hex": "#5DF28A",
+     "swap": {
+      "152": "#5DF28A",
+      "27": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
    "id": "GD_TinyCity_01",
    "name": "Neon city in a box",
    "type": "decor/desk/diorama",
@@ -75511,6 +77547,102 @@
      "swap": {
       "14": "#FFB938",
       "152": "#FFD58A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DiscoBall_01",
+   "name": "Disco ball on a stand",
+   "type": "decor/desk/disco-ball",
+   "tags": [
+    "ball",
+    "cyan-and-violet",
+    "dance",
+    "desk",
+    "fun",
+    "gold",
+    "joke",
+    "lights",
+    "mirror",
+    "new",
+    "party",
+    "playful",
+    "red-and-green",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 604,
+   "size": [
+    0.199,
+    0.256,
+    0.164
+   ],
+   "glb": "models/GD_DiscoBall_01.glb",
+   "thumb": "thumbs/GD_DiscoBall_01.png",
+   "parts": {
+    "Ball": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.132,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Ball",
+     "short": "Ball",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DiscoBall_01.interactions.json",
+   "paintable": [
+    {
+     "part": "First lights",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Second lights",
+     "swatch": 152,
+     "hex": "#B98CFF"
+    },
+    {
+     "part": "Foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Cyan and violet",
+     "hex": "#6FE8E0",
+     "swap": {}
+    },
+    {
+     "name": "Gold",
+     "hex": "#FFB938",
+     "swap": {
+      "14": "#FFB938",
+      "152": "#D4AF37",
+      "7": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Red and green",
+     "hex": "#FF4B3E",
+     "swap": {
+      "14": "#FF4B3E",
+      "152": "#5DF28A",
+      "7": "#4A525A"
      }
     }
    ]
@@ -75764,6 +77896,111 @@
      "hex": "#5FA5A0",
      "swap": {
       "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MusicBox_01",
+   "name": "Music box with a dancer",
+   "type": "decor/desk/music-box",
+   "tags": [
+    "ballerina",
+    "blue",
+    "cream",
+    "dancer",
+    "desk",
+    "fun",
+    "joke",
+    "mirror",
+    "music",
+    "new",
+    "pink",
+    "playful",
+    "toy",
+    "walnut"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 610,
+   "size": [
+    0.167,
+    0.168,
+    0.119
+   ],
+   "glb": "models/GD_MusicBox_01.glb",
+   "thumb": "thumbs/GD_MusicBox_01.png",
+   "parts": {
+    "Dancer": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.077,
+      0.006
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Dancer",
+     "short": "Dancer",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_MusicBox_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 66,
+     "hex": "#D9A0A8"
+    },
+    {
+     "part": "Edges",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    },
+    {
+     "part": "Dress",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#56708F",
+     "swap": {
+      "66": "#56708F",
+      "27": "#A9B4BC",
+      "16": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Cream",
+     "hex": "#EBDDB5",
+     "swap": {
+      "66": "#EBDDB5",
+      "27": "#D4AF37",
+      "16": "#C8243A"
+     }
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "66": "#6B4A2E",
+      "27": "#D4AF37",
+      "16": "#6E4FA0"
      }
     }
    ]
@@ -76234,6 +78471,817 @@
       "119": "#E8922A",
       "66": "#F2DC3C",
       "71": "#8FBF3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_AnswerBall_01",
+   "name": "Answer ball",
+   "type": "decor/desk/toy",
+   "tags": [
+    "answer",
+    "ball",
+    "black",
+    "desk",
+    "fortune",
+    "fun",
+    "joke",
+    "new",
+    "playful",
+    "question",
+    "red",
+    "toy",
+    "violet"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 612,
+   "size": [
+    0.11,
+    0.116,
+    0.114
+   ],
+   "glb": "models/GD_AnswerBall_01.glb",
+   "thumb": "thumbs/GD_AnswerBall_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Ball",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Triangle",
+     "swatch": 14,
+     "hex": "#6FE8E0"
+    },
+    {
+     "part": "Foot",
+     "swatch": 27,
+     "hex": "#D4AF37"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#8A2E2E",
+     "swap": {
+      "7": "#8A2E2E",
+      "14": "#FFB938",
+      "27": "#A9B4BC"
+     }
+    },
+    {
+     "name": "Violet",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0",
+      "14": "#E6FFFB",
+      "27": "#A9B4BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DeskCatapult_01",
+   "name": "Desk catapult",
+   "type": "decor/desk/toy",
+   "tags": [
+    "ball",
+    "catapult",
+    "desk",
+    "fun",
+    "joke",
+    "new",
+    "oak",
+    "paper",
+    "playful",
+    "red",
+    "throw",
+    "toy",
+    "walnut",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 680,
+   "size": [
+    0.179,
+    0.126,
+    0.209
+   ],
+   "glb": "models/GD_DeskCatapult_01.glb",
+   "thumb": "thumbs/GD_DeskCatapult_01.png",
+   "parts": {
+    "Arm": {
+     "kind": "hinge",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.02,
+      -0.01
+     ],
+     "limit": 70,
+     "rest": 0.0,
+     "label": "Arm",
+     "short": "Arm",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_DeskCatapult_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Frame",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Arm and wheels",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Oak",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Walnut",
+     "hex": "#6B4A2E",
+     "swap": {
+      "0": "#6B4A2E",
+      "1": "#C9A06A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "1": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DeskHoop_01",
+   "name": "Desk basketball hoop",
+   "type": "decor/desk/toy",
+   "tags": [
+    "ball",
+    "basketball",
+    "black-and-gold",
+    "blue",
+    "desk",
+    "fun",
+    "hoop",
+    "joke",
+    "net",
+    "new",
+    "playful",
+    "sport",
+    "toy",
+    "white-and-red"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1128,
+   "size": [
+    0.248,
+    0.321,
+    0.129
+   ],
+   "glb": "models/GD_DeskHoop_01.glb",
+   "thumb": "thumbs/GD_DeskHoop_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Board",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Lines",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Foot",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and red",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "123": "#E6E2D6",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Black and gold",
+     "hex": "#1B1B1E",
+     "swap": {
+      "6": "#1B1B1E",
+      "123": "#D4AF37",
+      "7": "#6B4A2E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_DominoLine_01",
+   "name": "Line of dominoes",
+   "type": "decor/desk/toy",
+   "tags": [
+    "colorful",
+    "desk",
+    "dominoes",
+    "five-colors",
+    "fun",
+    "game",
+    "joke",
+    "new",
+    "pastel",
+    "playful",
+    "row",
+    "toy",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 672,
+   "size": [
+    0.402,
+    0.048,
+    0.134
+   ],
+   "glb": "models/GD_DominoLine_01.glb",
+   "thumb": "thumbs/GD_DominoLine_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "First",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Second",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Third",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Fourth",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Fifth",
+     "swatch": 116,
+     "hex": "#8FBF3A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Five colors",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#E6E2D6",
+     "swap": {
+      "123": "#E6E2D6",
+      "6": "#E6E2D6",
+      "103": "#E6E2D6",
+      "42": "#E6E2D6",
+      "116": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Pastel",
+     "hex": "#D9A0A8",
+     "swap": {
+      "123": "#D9A0A8",
+      "6": "#EBDDB5",
+      "103": "#7FB3C8",
+      "42": "#F2DC3C",
+      "116": "#7FA98A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_FidgetSpinner_01",
+   "name": "Fidget spinner",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black",
+    "blue",
+    "desk",
+    "fidget",
+    "fun",
+    "glowing",
+    "joke",
+    "new",
+    "playful",
+    "red",
+    "spin",
+    "spinner",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 724,
+   "size": [
+    0.076,
+    0.015,
+    0.07
+   ],
+   "glb": "models/GD_FidgetSpinner_01.glb",
+   "thumb": "thumbs/GD_FidgetSpinner_01.png",
+   "parts": {
+    "Arms": {
+     "kind": "spin",
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.0075,
+      -0.0
+     ],
+     "limit": 360,
+     "rest": 0.0,
+     "label": "Arms",
+     "short": "Arms",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [],
+   "interactions": "models/GD_FidgetSpinner_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Arms",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Bearings",
+     "swatch": 2,
+     "hex": "#A9B4BC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "2": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E",
+      "2": "#D4AF37"
+     }
+    },
+    {
+     "name": "Glowing",
+     "hex": "#6FE8E0",
+     "swap": {
+      "103": "#6FE8E0",
+      "2": "#4A525A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_FoamFinger_01",
+   "name": "Foam finger",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black",
+    "blue",
+    "carry",
+    "cheer",
+    "fan",
+    "fun",
+    "green",
+    "hand",
+    "joke",
+    "new",
+    "number",
+    "one",
+    "playful",
+    "red",
+    "sport",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 180,
+   "size": [
+    0.212,
+    0.424,
+    0.06
+   ],
+   "glb": "models/GD_FoamFinger_01.glb",
+   "thumb": "thumbs/GD_FoamFinger_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hand",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Number",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "103": "#C8243A",
+      "6": "#E0B83A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#2F5A3A",
+     "swap": {
+      "103": "#2F5A3A",
+      "6": "#D4AF37"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "103": "#1B1B1E",
+      "6": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MagicHat_01",
+   "name": "Rabbit in a top hat",
+   "type": "decor/desk/toy",
+   "tags": [
+    "black-hat",
+    "brown-rabbit",
+    "desk",
+    "fun",
+    "hat",
+    "joke",
+    "magic",
+    "magician",
+    "new",
+    "playful",
+    "rabbit",
+    "show",
+    "toy",
+    "violet-hat",
+    "wand"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1164,
+   "size": [
+    0.374,
+    0.307,
+    0.299
+   ],
+   "glb": "models/GD_MagicHat_01.glb",
+   "thumb": "thumbs/GD_MagicHat_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Hat",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    },
+    {
+     "part": "Lining",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Rabbit",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Black hat",
+     "hex": "#1B1B1E",
+     "swap": {}
+    },
+    {
+     "name": "Violet hat",
+     "hex": "#6E4FA0",
+     "swap": {
+      "7": "#6E4FA0",
+      "123": "#D4AF37",
+      "6": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Brown rabbit",
+     "hex": "#1B1B1E",
+     "swap": {
+      "123": "#2B3A55",
+      "6": "#A9784A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_MarbleRun_01",
+   "name": "Marble run",
+   "type": "decor/desk/toy",
+   "tags": [
+    "balls",
+    "bright",
+    "dark",
+    "desk",
+    "fun",
+    "joke",
+    "marbles",
+    "new",
+    "plain",
+    "playful",
+    "toy",
+    "track",
+    "wooden"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 708,
+   "size": [
+    0.32,
+    0.3,
+    0.1
+   ],
+   "glb": "models/GD_MarbleRun_01.glb",
+   "thumb": "thumbs/GD_MarbleRun_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top track",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Middle track",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Bottom track",
+     "swatch": 103,
+     "hex": "#2F6F9F"
+    },
+    {
+     "part": "Posts",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Bright",
+     "hex": "#C8243A",
+     "swap": {}
+    },
+    {
+     "name": "Plain",
+     "hex": "#E8C98A",
+     "swap": {
+      "123": "#E8C98A",
+      "42": "#E8C98A",
+      "103": "#E8C98A",
+      "0": "#6B4A2E"
+     }
+    },
+    {
+     "name": "Dark",
+     "hex": "#6E4FA0",
+     "swap": {
+      "123": "#6E4FA0",
+      "42": "#2F6F9F",
+      "103": "#7FB3C8",
+      "0": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_RubberChicken_01",
+   "name": "Rubber chicken",
+   "type": "decor/desk/toy",
+   "tags": [
+    "brown",
+    "chicken",
+    "desk",
+    "fun",
+    "gag",
+    "joke",
+    "new",
+    "playful",
+    "prank",
+    "toy",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 730,
+   "size": [
+    0.452,
+    0.098,
+    0.133
+   ],
+   "glb": "models/GD_RubberChicken_01.glb",
+   "thumb": "thumbs/GD_RubberChicken_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Legs and beak",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Comb",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "100": "#E8922A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "42": "#A9784A",
+      "100": "#E0B83A",
+      "123": "#C8243A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_RubberChicken_02",
+   "name": "Rubber chicken, held up",
+   "type": "decor/desk/toy",
+   "tags": [
+    "brown",
+    "carry",
+    "chicken",
+    "fun",
+    "gag",
+    "hand",
+    "joke",
+    "new",
+    "playful",
+    "prank",
+    "toy",
+    "white",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 730,
+   "size": [
+    0.135,
+    0.453,
+    0.098
+   ],
+   "glb": "models/GD_RubberChicken_02.glb",
+   "thumb": "thumbs/GD_RubberChicken_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Skin",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    },
+    {
+     "part": "Legs and beak",
+     "swatch": 100,
+     "hex": "#E8922A"
+    },
+    {
+     "part": "Comb",
+     "swatch": 123,
+     "hex": "#C8243A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "42": "#F2F2EE",
+      "100": "#E8922A",
+      "123": "#C8243A"
+     }
+    },
+    {
+     "name": "Brown",
+     "hex": "#A9784A",
+     "swap": {
+      "42": "#A9784A",
+      "100": "#E0B83A",
+      "123": "#C8243A"
      }
     }
    ]
@@ -78029,6 +81077,81 @@
    ]
   },
   {
+   "id": "GO_Megaphone_01",
+   "name": "Megaphone",
+   "type": "decor/electronics/megaphone",
+   "tags": [
+    "blue-and-white",
+    "carry",
+    "coach",
+    "desk",
+    "fun",
+    "joke",
+    "loud",
+    "new",
+    "playful",
+    "speaker",
+    "toy",
+    "white-and-red",
+    "yellow-and-black"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 832,
+   "size": [
+    0.254,
+    0.35,
+    0.225
+   ],
+   "glb": "models/GO_Megaphone_01.glb",
+   "thumb": "thumbs/GO_Megaphone_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Horn",
+     "swatch": 6,
+     "hex": "#E6E2D6"
+    },
+    {
+     "part": "Ends",
+     "swatch": 123,
+     "hex": "#C8243A"
+    },
+    {
+     "part": "Grip",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "White and red",
+     "hex": "#E6E2D6",
+     "swap": {}
+    },
+    {
+     "name": "Yellow and black",
+     "hex": "#E0B83A",
+     "swap": {
+      "6": "#E0B83A",
+      "123": "#1B1B1E",
+      "7": "#4A525A"
+     }
+    },
+    {
+     "name": "Blue and white",
+     "hex": "#2F6F9F",
+     "swap": {
+      "6": "#2F6F9F",
+      "123": "#E6E2D6",
+      "7": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
    "id": "GO_Microphone_Boom_01",
    "name": "Microphone on a boom arm",
    "type": "decor/electronics/microphone",
@@ -78817,6 +81940,93 @@
      "swap": {
       "152": "#FF4B3E",
       "84": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GO_Boombox_01",
+   "name": "Boombox",
+   "type": "decor/electronics/radio",
+   "tags": [
+    "1980s",
+    "blue",
+    "carry",
+    "cassette",
+    "dark",
+    "desk",
+    "fun",
+    "joke",
+    "music",
+    "new",
+    "pink",
+    "playful",
+    "radio",
+    "red",
+    "stereo",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1046,
+   "size": [
+    0.42,
+    0.336,
+    0.125
+   ],
+   "glb": "models/GO_Boombox_01.glb",
+   "thumb": "thumbs/GO_Boombox_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Case",
+     "swatch": 3,
+     "hex": "#4A525A"
+    },
+    {
+     "part": "Dial",
+     "swatch": 33,
+     "hex": "#E9DCC0"
+    },
+    {
+     "part": "Speakers",
+     "swatch": 7,
+     "hex": "#1B1B1E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Dark",
+     "hex": "#4A525A",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "3": "#C8243A",
+      "33": "#E6E2D6",
+      "7": "#1B1B1E"
+     }
+    },
+    {
+     "name": "Pink",
+     "hex": "#D9A0A8",
+     "swap": {
+      "3": "#D9A0A8",
+      "33": "#E9DCC0",
+      "7": "#6E4FA0"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F6F9F",
+     "swap": {
+      "3": "#2F6F9F",
+      "33": "#E6E2D6",
+      "7": "#2B3A55"
      }
     }
    ]
@@ -86911,6 +90121,169 @@
       "89": "#E8922A",
       "100": "#5A2E6B",
       "66": "#E8922A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Ukulele_01",
+   "name": "Ukulele on a stand",
+   "type": "decor/music/ukulele",
+   "tags": [
+    "blue",
+    "desk",
+    "fun",
+    "green",
+    "instrument",
+    "joke",
+    "light-top",
+    "music",
+    "new",
+    "playful",
+    "red",
+    "strings",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    0.172,
+    0.546,
+    0.198
+   ],
+   "glb": "models/GD_Ukulele_01.glb",
+   "thumb": "thumbs/GD_Ukulele_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and sides",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Neck",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light top",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "0": "#7FB3C8",
+      "80": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "80": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "0": "#8FBF3A",
+      "80": "#3F7A3A"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GD_Ukulele_02",
+   "name": "Ukulele",
+   "type": "decor/music/ukulele",
+   "tags": [
+    "blue",
+    "carry",
+    "fun",
+    "green",
+    "hand",
+    "instrument",
+    "joke",
+    "light-top",
+    "music",
+    "new",
+    "playful",
+    "red",
+    "strings",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 516,
+   "size": [
+    0.172,
+    0.506,
+    0.068
+   ],
+   "glb": "models/GD_Ukulele_02.glb",
+   "thumb": "thumbs/GD_Ukulele_02.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Top",
+     "swatch": 0,
+     "hex": "#C9A06A"
+    },
+    {
+     "part": "Back and sides",
+     "swatch": 80,
+     "hex": "#A9784A"
+    },
+    {
+     "part": "Neck",
+     "swatch": 1,
+     "hex": "#6B4A2E"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Light top",
+     "hex": "#C9A06A",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#7FB3C8",
+     "swap": {
+      "0": "#7FB3C8",
+      "80": "#2F6F9F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C8243A",
+     "swap": {
+      "0": "#C8243A",
+      "80": "#8A2E2E"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#8FBF3A",
+     "swap": {
+      "0": "#8FBF3A",
+      "80": "#3F7A3A"
      }
     }
    ]
@@ -100812,6 +104185,85 @@
      "hex": "#5A2E6B",
      "swap": {
       "102": "#5A2E6B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FD_BubbleTea_01",
+   "name": "Bubble tea",
+   "type": "food/drinks/tea",
+   "tags": [
+    "carry",
+    "cup",
+    "drink",
+    "fun",
+    "green-tea",
+    "joke",
+    "milk",
+    "milk-tea",
+    "new",
+    "pearls",
+    "playful",
+    "straw",
+    "strawberry",
+    "taro",
+    "tea",
+    "toy"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1156,
+   "size": [
+    0.092,
+    0.232,
+    0.09
+   ],
+   "glb": "models/FD_BubbleTea_01.glb",
+   "thumb": "thumbs/FD_BubbleTea_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [],
+   "paintable": [
+    {
+     "part": "Tea",
+     "swatch": 35,
+     "hex": "#C49A5E"
+    },
+    {
+     "part": "Straw and band",
+     "swatch": 16,
+     "hex": "#EFB3AC"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Milk tea",
+     "hex": "#C49A5E",
+     "swap": {}
+    },
+    {
+     "name": "Strawberry",
+     "hex": "#D9A0A8",
+     "swap": {
+      "35": "#D9A0A8",
+      "16": "#E6E2D6"
+     }
+    },
+    {
+     "name": "Green tea",
+     "hex": "#A8C86A",
+     "swap": {
+      "35": "#A8C86A",
+      "16": "#3F7A3A"
+     }
+    },
+    {
+     "name": "Taro",
+     "hex": "#5A2E6B",
+     "swap": {
+      "35": "#5A2E6B",
+      "16": "#E0B83A"
      }
     }
    ]

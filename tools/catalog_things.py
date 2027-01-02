@@ -8,6 +8,7 @@ WHITE, CREAM, BLACK, RED, NAVY, TEAL, GREEN, PINK = "enamel_white", "enamel_crea
 STEEL, BRASS, WALNUT, LEATHER, MUSTARD, BLUE, GREY = "metal_galv", "gold", "wood_dark", "leather_brown", "fabric_mustard", "label_blue", "office_grey"
 DARK, PAPER, OAK, KEYS, CASE = "metal_dark", "paper", "wood_light", "Keys", "Case"
 WARM, LIME, HOT, PURPLE, ORANGE = "glow_warm", "glow_green", "glow_red", "alien_violet", "food_orange"
+YELLOW, GREEN_, RED_, PALE, CREAM_ = "paint_yellow", "apple_green", "berry_red", "paint_white", "cream"
 CYAN, VIOLET, AMBER, SLATE = "glow_cyan", "glow_violet", "glow_amber", "alien_dark"
 
 
@@ -58,10 +59,44 @@ FUTURE = {
     "GD_Umbrella_Clear_01": _future("Clear umbrella, lit, open", "decor/clutter/umbrella", "carry hand umbrella rain clear dome light"),
     "GD_Umbrella_Clear_02": _future("Clear umbrella, lit, furled", "decor/clutter/umbrella", "carry hand umbrella rain clear closed light"),
 }
-ASSETS_THINGS = {**FIFTIES, **FUTURE}
-BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)}}
+
+
+def _playful(name, type_, tags):
+    return _row(name, type_, f"playful fun toy joke {tags}")
+
+
+PLAYFUL = {
+    "GD_RubberChicken_01": _playful("Rubber chicken", "decor/desk/toy", "desk chicken yellow gag prank"),
+    "GD_RubberChicken_02": _playful("Rubber chicken, held up", "decor/desk/toy", "carry hand chicken yellow gag prank"),
+    "GD_FoamFinger_01": _playful("Foam finger", "decor/desk/toy", "carry hand fan sport number one cheer"),
+    "GO_Boombox_01": _playful("Boombox", "decor/electronics/radio", "desk carry music stereo cassette radio 1980s"),
+    "GO_Megaphone_01": _playful("Megaphone", "decor/electronics/megaphone", "desk carry loud speaker coach"),
+    "FD_BubbleTea_01": _playful("Bubble tea", "food/drinks/tea", "carry drink milk tea pearls straw cup"),
+    "GD_Ukulele_01": _playful("Ukulele on a stand", "decor/music/ukulele", "desk music instrument strings"),
+    "GD_Ukulele_02": _playful("Ukulele", "decor/music/ukulele", "carry hand music instrument strings"),
+    "GD_GiantPencil_01": _playful("Giant pencil", "decor/clutter/giant-pencil", "carry hand big huge yellow eraser"),
+    "GD_StarWand_01": _playful("Star wand", "decor/clutter/wand", "carry hand magic fairy star ribbon"),
+    "GD_FeatherDuster_01": _playful("Feather duster", "decor/clutter/duster", "carry hand cleaning feathers pink"),
+    "GD_MagicHat_01": _playful("Rabbit in a top hat", "decor/desk/toy", "desk magic magician rabbit hat wand show"),
+    "GD_DiscoBall_01": _playful("Disco ball on a stand", "decor/desk/disco-ball", "desk party mirror ball dance lights"),
+    "GD_ChessSet_01": _playful("Chess game", "decor/desk/board-game", "desk chess board game pieces"),
+    "GD_CrystalBall_01": _playful("Crystal ball", "decor/desk/crystal-ball", "desk fortune teller magic glass future"),
+    "GD_AnswerBall_01": _playful("Answer ball", "decor/desk/toy", "desk fortune question answer ball black"),
+    "GD_MusicBox_01": _playful("Music box with a dancer", "decor/desk/music-box", "desk music ballerina dancer mirror pink"),
+    "GD_DeskHoop_01": _playful("Desk basketball hoop", "decor/desk/toy", "desk basketball hoop net sport ball"),
+    "GD_DominoLine_01": _playful("Line of dominoes", "decor/desk/toy", "desk dominoes game row colorful"),
+    "GD_FidgetSpinner_01": _playful("Fidget spinner", "decor/desk/toy", "desk spin spinner fidget blue"),
+    "GD_AntFarm_01": _playful("Ant farm", "decor/desk/ant-farm", "desk ants insects tunnels sand science"),
+    "GD_MarbleRun_01": _playful("Marble run", "decor/desk/toy", "desk marbles track wooden balls"),
+    "GD_DeskCatapult_01": _playful("Desk catapult", "decor/desk/toy", "desk catapult wooden paper ball throw"),
+}
+ASSETS_THINGS = {**FIFTIES, **FUTURE, **PLAYFUL}
+BUILD_THINGS = {"desk_fifties": {"script": "desk_fifties.py", "ids": list(FIFTIES)}, "desk_future": {"script": "desk_future.py", "ids": list(FUTURE)},
+                "desk_playful": {"script": "desk_playful.py", "ids": list(PLAYFUL)}}
 CARRIED = {"GD_PressCamera_01": .08, "GD_Handbag_01": .268, "GD_HatBox_01": .315, "GD_Record_01": None, "FD_Milkshake_01": .09,
-           "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85}
+           "FD_NoodleBowl_01": None, "FD_GlowDrink_01": .06, "GD_Umbrella_Clear_01": .06, "GD_Umbrella_Clear_02": .85,
+           "GD_RubberChicken_02": .35, "GD_FoamFinger_01": .03, "GO_Boombox_01": .265, "GO_Megaphone_01": .335, "FD_BubbleTea_01": .075, "GD_Ukulele_02": .36,
+           "GD_GiantPencil_01": .20, "GD_StarWand_01": .06, "GD_FeatherDuster_01": .08}
 
 
 def _paint(base, parts, **presets):
@@ -101,4 +136,27 @@ PAINTS_THINGS = {
     "FD_GlowDrink_01": _paint("Violet and cyan", {"Bottom": VIOLET, "Middle": PURPLE, "Top": CYAN}, Sunset=(HOT, ORANGE, WARM), Green=(LIME, "plant_green", "glow_white")),
     "GD_Umbrella_Clear_01": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
     "GD_Umbrella_Clear_02": _paint("Cyan light", {"Light": CYAN, "Grip": SLATE}, Violet_light=(VIOLET,), Amber_light=(AMBER, WALNUT)),
+    "GD_RubberChicken_01": _paint("Yellow", {"Skin": YELLOW, "Legs and beak": ORANGE, "Comb": RED_}, White=(WHITE, ORANGE, RED_), Brown=("teddy", YELLOW, RED_)),
+    "GD_RubberChicken_02": _paint("Yellow", {"Skin": YELLOW, "Legs and beak": ORANGE, "Comb": RED_}, White=(WHITE, ORANGE, RED_), Brown=("teddy", YELLOW, RED_)),
+    "GD_FoamFinger_01": _paint("Blue", {"Hand": BLUE, "Number": PALE}, Red=(RED_, YELLOW), Green=("pine", BRASS), Black=(BLACK, ORANGE)),
+    "GO_Boombox_01": _paint("Dark", {CASE: DARK, "Dial": CREAM_, "Speakers": BLACK}, Red=(RED_, PALE, BLACK), Pink=("fabric_pink", CREAM_, PURPLE), Blue=(BLUE, PALE, NAVY)),
+    "GO_Megaphone_01": _paint("White and red", {"Horn": PALE, "Ends": RED_, "Grip": BLACK}, Yellow_and_black=(YELLOW, BLACK, DARK), Blue_and_white=(BLUE, PALE, NAVY)),
+    "FD_BubbleTea_01": _paint("Milk tea", {"Tea": "tan", "Straw and band": "pink"}, Strawberry=("fabric_pink", PALE), Green_tea=("grape_green", "plant_green"), Taro=("grape_purple", YELLOW)),
+    "GD_Ukulele_01": _paint("Light top", {"Top": OAK, "Back and sides": "teddy", "Neck": WALNUT}, Blue=("tile_blue", BLUE), Red=(RED_, "book_red"), Green=(GREEN_, "plant_green")),
+    "GD_Ukulele_02": _paint("Light top", {"Top": OAK, "Back and sides": "teddy", "Neck": WALNUT}, Blue=("tile_blue", BLUE), Red=(RED_, "book_red"), Green=(GREEN_, "plant_green")),
+    "GD_GiantPencil_01": _paint("Yellow", {"Barrel": YELLOW, "Lead": DARK}, Red=(RED_, RED_), Blue=(BLUE, BLUE), Green=("plant_green", "plant_green")),
+    "GD_StarWand_01": _paint("Gold star", {"Star": BRASS, "Star edges": "golden", "First ribbon": "pink", "Second ribbon": PURPLE}, Pink_star=("pink", "fabric_pink", PALE, BLUE), Glowing_star=(CYAN, "glow_white", CYAN, VIOLET)),
+    "GD_FeatherDuster_01": _paint("Pink and violet", {"Outer feathers": "pink", "Middle feathers": PURPLE, "Handle": WALNUT}, Rainbow=("tile_blue", YELLOW, RED_), Grey=("fur_grey", PALE, BLACK)),
+    "GD_MagicHat_01": _paint("Black hat", {"Hat": BLACK, "Lining": RED_, "Rabbit": PALE}, Violet_hat=(PURPLE, BRASS, PALE), Brown_rabbit=(None, "navy", "teddy")),
+    "GD_DiscoBall_01": _paint("Cyan and violet", {"First lights": CYAN, "Second lights": VIOLET, "Foot": BLACK}, Gold=(AMBER, BRASS, WALNUT), Red_and_green=(HOT, LIME, DARK)),
+    "GD_ChessSet_01": _paint("Brown and cream", {"Board edge": WALNUT, "Dark squares": LEATHER, "Dark men": BLACK}, Green=("pine", "fabric_green", "dark_brown"), Red_men=(WALNUT, "teddy", "book_red")),
+    "GD_CrystalBall_01": _paint("Violet mist", {"Mist": VIOLET, "Star": "glow_white", "Foot": BRASS}, Cyan_mist=(CYAN, None, STEEL), Amber_mist=(AMBER, None, WALNUT), Green_mist=(LIME, None, BLACK)),
+    "GD_AnswerBall_01": _paint("Black", {"Ball": BLACK, "Triangle": CYAN, "Foot": BRASS}, Red=("book_red", AMBER, STEEL), Violet=(PURPLE, "glow_white", STEEL)),
+    "GD_MusicBox_01": _paint("Pink", {"Box": "fabric_pink", "Edges": BRASS, "Dress": "pink"}, Blue=("fabric_blue", STEEL, PALE), Cream=(CREAM, BRASS, RED_), Walnut=(WALNUT, BRASS, PURPLE)),
+    "GD_DeskHoop_01": _paint("White and red", {"Board": PALE, "Lines": RED_, "Foot": BLACK}, Blue=(BLUE, PALE, DARK), Black_and_gold=(BLACK, BRASS, WALNUT)),
+    "GD_DominoLine_01": _paint("Five colors", {"First": RED_, "Second": PALE, "Third": BLUE, "Fourth": YELLOW, "Fifth": GREEN_}, White=(PALE, PALE, PALE, PALE, PALE), Pastel=("fabric_pink", CREAM, "tile_blue", "lemon", "tile_green")),
+    "GD_FidgetSpinner_01": _paint("Blue", {"Arms": BLUE, "Bearings": STEEL}, Red=(RED_, BLACK), Black=(BLACK, BRASS), Glowing=(CYAN, DARK)),
+    "GD_AntFarm_01": _paint("Green", {"Frame": GREEN_, "Ground": "straw", "Tunnels": "teddy"}, Blue=(BLUE, PALE, "tile_blue"), Walnut=(WALNUT, "dough", "dead_wood")),
+    "GD_MarbleRun_01": _paint("Bright", {"Top track": RED_, "Middle track": YELLOW, "Bottom track": BLUE, "Posts": OAK}, Plain=("dough", "dough", "dough", WALNUT), Dark=(PURPLE, BLUE, "tile_blue", BLACK)),
+    "GD_DeskCatapult_01": _paint("Oak", {"Frame": OAK, "Arm and wheels": WALNUT}, Walnut=(WALNUT, OAK), Red=(RED_, BLACK)),
 }
