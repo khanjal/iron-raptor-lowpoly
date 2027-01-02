@@ -50,7 +50,7 @@ def kinara():
     for k in range(-3, 4):
         x, z = pitch * k, base + step * (3 - abs(k))
         lathe(p, GOLD, [(z - 0.002, 0.0150), (z + 0.005, 0.0150), (z + 0.008, 0.0125)], centre=(x, 0), n=10)
-        colour = RED if k < 0 else GREEN if k else BLACK
+        colour = (RED, BLACK, GREEN)[(k > 0) - (k < 0) + 1]
         lathe(p, colour, [(z + 0.004, 0.0098), (z + tall - 0.006, 0.0088), (z + tall, 0.0050)], centre=(x, 0), n=8)
         tops.append((x, z + tall - 0.003))
     with p.part(FLAMES, pivot=(0, 0, 0), kind="lamp", limit=0):
@@ -196,7 +196,7 @@ def tangerine_tree():
         a = 2 * pi * k / 5 + 0.3
         sweep(p, BARK, [(0, 0, 0.27 + 0.012 * k), (0.11 * cos(a), 0.11 * sin(a), 0.37 + 0.02 * k)], [0.007, 0.004], n=4)
     lobes = ((0, 0, 0.47, 0.175, 0.175, 0.150), (0.02, -0.01, 0.60, 0.125, 0.125, 0.105))
-    rng = random.Random(8)  # NOSONAR: the scatter of a fixed seed, nothing secret
+    rng = random.Random(8)  # NOSONAR
     leaf_lib.heap(p, lobes, rng, leaf_lib.Foliage(count=62, length=0.090, width=0.046, tones=("leaf_dark", "pine", "leaf_dark", "plant_green"), floor=-10.0, base=0.30,
                                                  stems=None, core_sides=9))
     hung = []
@@ -230,7 +230,7 @@ def sabzeh():
     p = Prop("GD_Sabzeh_01")
     lathe(p, "tile_blue", [(0.0, 0.048), (0.006, 0.050), (0.012, 0.046), (0.030, 0.078), (0.050, 0.092), (0.056, 0.092), (0.052, 0.086), (0.040, 0.078)], n=18)
     lathe(p, "dirt", [(0.034, 0.066), (0.048, 0.085), (0.050, 0.030)], n=18)
-    rng = random.Random(3)  # NOSONAR: the scatter of a fixed seed, nothing secret
+    rng = random.Random(3)  # NOSONAR
     # the blades stand so close that a dark form between them is all one sees of the middle
     lathe(p, "leaf_dark", [(0.046, 0.060), (0.086, 0.062), (0.092, 0.055), (0.096, 0.030)], n=14)
     blades = 230
