@@ -17,6 +17,11 @@ from traffic_kit import BLACK, CHROME, SIDES, STEEL, TYRE
 SPOKE = (0.034, 0.030)                # width and height of a bicycle's tire
 
 
+def few(far, rough, fine):
+    """The number for the far version or for the near one: sides of a rod, width of a bevel."""
+    return rough if far else fine
+
+
 def bike_wheel(p, far, role, at, radius, tyre=SPOKE):
     """A wheel with spokes that turns; far off, a hoop to look through."""
     if far:
@@ -140,4 +145,4 @@ def steering_wheel(p, far, at, radius, lean=0.5):
     rod(p, BLACK, (x - radius, y, z), (x + radius, y, z), 0.010, n=3)
 
 
-__all__ = ["beam", "bike_wheel", "crank", "grips", "parasol", "ram", "roll", "saddle", "small_wheel", "steering_wheel", "track"]
+__all__ = ["beam", "bike_wheel", "crank", "few", "grips", "parasol", "ram", "roll", "saddle", "small_wheel", "steering_wheel", "track"]

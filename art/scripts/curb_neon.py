@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from curb_kit import beam, grips, ram, small_wheel
+from curb_kit import beam, few, grips, ram, small_wheel
 from service_kit import light_bar
 from traffic_kit import AMBER, BLACK, CHROME, END, LAMP, PILLAR, REAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, block, frame_rails, pair, picture, picture_back, rod, strip, sweep, vehicle
 from traffic_neon import CYAN, GREY, LIME, ORANGE, SHELL, TEAL, VIOLET, YELLOW, bars, neon_plan
@@ -24,7 +24,7 @@ def courier(p, far):
                      [(-1.30, 0.76, SCREEN), (-0.66, 1.40, WINDOW), (0.02, 1.54, PILLAR), (0.20, 1.50, END)], 0.72, (-0.94, 0.94), 0.25, TEAL, doors=(-0.68, 0.10), light=CYAN, tyre=0.15, lean=0.14, cab_in=0.07)
     vehicle(p, far, plan)
     bars(p, (-1.50, 0.50, 0.66), (1.45, 0.50, 0.90))
-    block(p, WHITE, (-0.60, 0.24, 0.76), (0.60, 1.42, 1.72), cut=0.0 if far else 0.04)
+    block(p, WHITE, (-0.60, 0.24, 0.76), (0.60, 1.42, 1.72), cut=few(far, 0.0, 0.04))
     picture(p, WHITE, TEAL, [(0.40, 0.98), (0.80, 0.98), (1.26, 1.52), (0.86, 1.52)])
     picture(p, WHITE, VIOLET, strip(0.30, 1.36, 0.84, 0.88))
     picture_back(p, WHITE, GREY, strip(-0.48, 0.48, 0.90, 1.60))
@@ -41,18 +41,18 @@ def courier(p, far):
 @pair(PIECES, "NeonHoverBike", "GV_HoverBike_Neon")
 def hover_bike(p, far):
     """A hover bike, parked on its skids: a lift ring before and behind, a saddle on the spine between them."""
-    n = 8 if far else 14
+    n = few(far, 8, 14)
     for y, r in ((-0.82, 0.34), (0.80, 0.38)):                                  # the lift rings lie flat
         lib.lathe(p, ORANGE, [(0.40, r), (0.56, r + 0.02), (0.56, r - 0.07), (0.40, r - 0.06)], centre=(0.0, y), n=n, wrap=True)
         lib.lathe(p, CYAN, [(0.43, r - 0.055), (0.45, r - 0.055)], centre=(0.0, y), n=n)
-        lib.lathe(p, SHELL, [(0.44, 0.10), (0.60, 0.10), (0.64, 0.04)], centre=(0.0, y), n=5 if far else 9)
+        lib.lathe(p, SHELL, [(0.44, 0.10), (0.60, 0.10), (0.64, 0.04)], centre=(0.0, y), n=few(far, 5, 9))
     lib.skin(p, ORANGE, [[(-w, y, lo), (w, y, lo), (w * 0.7, y, hi), (-w * 0.7, y, hi)] for y, w, lo, hi in
                          ((-0.56, 0.07, 0.48, 0.74), (-0.36, 0.13, 0.40, 0.88), (0.10, 0.15, 0.36, 0.76), (0.46, 0.13, 0.42, 0.74), (0.92, 0.05, 0.60, 0.80))])
     for s in SIDES:                   # cheeks of the nose that reach over the front ring to its rim
         beam(p, SHELL, [(-1.12, 0.54, s * 0.10), (-0.78, 0.68, s * 0.13), (-0.40, 0.66, s * 0.12)], 0.030, 0.10)
-    block(p, BLACK, (-0.13, 0.02, 0.74), (0.13, 0.62, 0.82), cut=0.0 if far else 0.03)
-    sweep(p, SHELL, [(0.32, -0.20, 1.02), (0.12, -0.34, 0.98), (-0.12, -0.34, 0.98), (-0.32, -0.20, 1.02)], 0.016, n=3 if far else 5)
-    rod(p, SHELL, (0.0, -0.34, 0.99), (0.0, -0.30, 0.82), 0.035, n=4 if far else 6)
+    block(p, BLACK, (-0.13, 0.02, 0.74), (0.13, 0.62, 0.82), cut=few(far, 0.0, 0.03))
+    sweep(p, SHELL, [(0.32, -0.20, 1.02), (0.12, -0.34, 0.98), (-0.12, -0.34, 0.98), (-0.32, -0.20, 1.02)], 0.016, n=few(far, 3, 5))
+    rod(p, SHELL, (0.0, -0.34, 0.99), (0.0, -0.30, 0.82), 0.035, n=few(far, 4, 6))
     grips(p, far, [((s * 0.33, -0.193, 1.022), (s * 0.20, -0.284, 0.996)) for s in SIDES])
     p.box(LAMP, (0.0, -1.165, 0.52), (0.24, 0.07, 0.05))
     p.box(REAR, (0.0, 1.185, 0.52), (0.30, 0.07, 0.05))
@@ -60,8 +60,8 @@ def hover_bike(p, far):
     for s in SIDES:
         sweep(p, STEEL, [(s * 0.30, -0.72, 0.10), (s * 0.30, -0.62, 0.025), (s * 0.30, 0.66, 0.025)], 0.025, n=4)
         for y in (-0.30, 0.30):
-            rod(p, STEEL, (s * 0.10, y, 0.44), (s * 0.30, y, 0.03), 0.022, n=3 if far else 5)
-        rod(p, BLACK, (s * 0.12, 0.00, 0.42), (s * 0.27, 0.00, 0.42), 0.025, n=3 if far else 5)
+            rod(p, STEEL, (s * 0.10, y, 0.44), (s * 0.30, y, 0.03), 0.022, n=few(far, 3, 5))
+        rod(p, BLACK, (s * 0.12, 0.00, 0.42), (s * 0.27, 0.00, 0.42), 0.025, n=few(far, 3, 5))
     if not far:
         lib.skin(p, "screen", [[(-w, y, z), (w, y, z), (w, y + 0.02, z), (-w, y + 0.02, z)] for w, y, z in ((0.13, -0.50, 0.75), (0.09, -0.40, 1.08))])
     return p
@@ -69,13 +69,13 @@ def hover_bike(p, far):
 
 def _rig_arm(p, far):
     """A turntable with a folded arm that ends in a lamp and a claw."""
-    lib.lathe(p, SHELL, [(1.14, 0.42), (1.32, 0.42), (1.32, 0.30), (1.62, 0.26)], centre=(0.0, -0.10), n=7 if far else 12)
+    lib.lathe(p, SHELL, [(1.14, 0.42), (1.32, 0.42), (1.32, 0.30), (1.62, 0.26)], centre=(0.0, -0.10), n=few(far, 7, 12))
     for s in SIDES:
         lib.prism(p, YELLOW, [(-0.30, 1.50), (-0.24, 1.98), (0.04, 1.98), (0.14, 1.50)], *sorted((s * 0.17, s * 0.24)), plane="x")
-    rod(p, STEEL, (-0.27, -0.10, 1.84), (0.27, -0.10, 1.84), 0.07, n=4 if far else 8)
+    rod(p, STEEL, (-0.27, -0.10, 1.84), (0.27, -0.10, 1.84), 0.07, n=few(far, 4, 8))
     beam(p, YELLOW, [(-0.16, 1.80), (0.60, 2.66), (1.10, 2.90)], 0.14, 0.26, taper=0.8)
     beam(p, YELLOW, [(0.90, 3.02), (1.30, 2.66), (2.30, 2.02)], 0.10, 0.20, taper=0.8)
-    rod(p, STEEL, (-0.16, 1.08, 2.88), (0.16, 1.08, 2.88), 0.065, n=4 if far else 8)
+    rod(p, STEEL, (-0.16, 1.08, 2.88), (0.16, 1.08, 2.88), 0.065, n=few(far, 4, 8))
     ram(p, far, (0.0, 0.16, 1.58), (0.0, 0.58, 2.52), 0.055, SHELL)
     block(p, SHELL, (-0.15, 2.20, 1.84), (0.15, 2.46, 2.10))
     p.box(CYAN, (0.0, 2.33, 1.83), (0.22, 0.18, 0.04))
@@ -101,10 +101,10 @@ def repair_rig(p, far):
     block(p, SHELL, (-0.92, 2.74, 0.62), (0.92, 2.88, 1.00))
     _rig_arm(p, far)
     for x, colour in ((-0.34, CYAN), (0.34, VIOLET)):                           # drums of cable at the end of the deck
-        lib.lathe(p, colour, [(x - 0.20, 0.27), (x + 0.20, 0.27)], centre=(1.62, 1.59), axis="x", n=8 if far else 14)
+        lib.lathe(p, colour, [(x - 0.20, 0.27), (x + 0.20, 0.27)], centre=(1.62, 1.59), axis="x", n=few(far, 8, 14))
         for d in (-0.25, 0.20):
-            lib.lathe(p, SHELL, [(x + d, 0.40), (x + d + 0.05, 0.40)], centre=(1.62, 1.59), axis="x", n=8 if far else 14)
-    rod(p, STEEL, (-0.72, 1.62, 1.59), (0.72, 1.62, 1.59), 0.035, n=3 if far else 6)                                     # on an axle between two stands
+            lib.lathe(p, SHELL, [(x + d, 0.40), (x + d + 0.05, 0.40)], centre=(1.62, 1.59), axis="x", n=few(far, 8, 14))
+    rod(p, STEEL, (-0.72, 1.62, 1.59), (0.72, 1.62, 1.59), 0.035, n=few(far, 3, 6))                                     # on an axle between two stands
     for s in SIDES:
         block(p, SHELL, (s * 0.67 - 0.03, 1.54, 1.15), (s * 0.67 + 0.03, 1.70, 1.66))
     light_bar(p, (AMBER, AMBER), -1.66, 2.22, 0.70)
@@ -122,7 +122,7 @@ def delivery_robot(p, far):
     for role, y in zip("FMR", (-0.25, 0.0, 0.25)):
         for s in SIDES:
             small_wheel(p, far, f"Wheel_{role}{'L' if s > 0 else 'R'}", (s * 0.235, y, 0.10), 0.10, 0.075, hub=SHELL, n=10)
-            rod(p, STEEL, (s * 0.12, y, 0.10), (s * 0.20, y, 0.10), 0.018, n=3 if far else 5)
+            rod(p, STEEL, (s * 0.12, y, 0.10), (s * 0.20, y, 0.10), 0.018, n=few(far, 3, 5))
     block(p, SHELL, (-0.17, -0.31, 0.085), (0.17, 0.31, 0.22))
     rows = [(0.215, 0.25, 0.32), (0.26, 0.285, 0.345), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)] if not far else [(0.215, 0.27, 0.335), (0.44, 0.285, 0.345), (0.55, 0.22, 0.28)]
     lib.skin(p, LIME, [corners(hx, hy, z) for z, hx, hy in rows])
@@ -131,8 +131,8 @@ def delivery_robot(p, far):
         p.box(CYAN, (s * 0.11, -0.358, 0.37), (0.07, 0.03, 0.045))
     p.box(REAR, (0.0, 0.345, 0.34), (0.36, 0.03, 0.03))
     picture(p, LIME, VIOLET, strip(-0.30, 0.30, 0.30, 0.35))
-    rod(p, STEEL, (0.20, 0.25, 0.46), (0.20, 0.25, 1.18), 0.008, n=3 if far else 5)
-    lib.lathe(p, AMBER, [(1.17, 0.022), (1.24, 0.022), (1.26, 0.010)], centre=(0.20, 0.25), n=5 if far else 8)
+    rod(p, STEEL, (0.20, 0.25, 0.46), (0.20, 0.25, 1.18), 0.008, n=few(far, 3, 5))
+    lib.lathe(p, AMBER, [(1.17, 0.022), (1.24, 0.022), (1.26, 0.010)], centre=(0.20, 0.25), n=few(far, 5, 8))
     if not far:
         block(p, SHELL, (-0.16, -0.20, 0.545), (0.16, 0.22, 0.565))
         p.box(CHROME, (0.0, -0.17, 0.57), (0.12, 0.03, 0.02))

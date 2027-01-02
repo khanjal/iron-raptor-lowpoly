@@ -2421,6 +2421,14 @@ PAINTS.update(catalog_pet_things.PAINTS_PET)
 for _id, _r in catalog_pet_things.ASSETS_PET.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
 
+# ===== The rabbit and the macaw (tools/catalog_companions.py) =========================================================
+import catalog_companions  # noqa: E402
+
+BUILD.update(catalog_companions.BUILD_COMPANIONS)
+PAINTS.update(catalog_companions.PAINTS_COMPANIONS)
+for _id, _r in catalog_companions.ASSETS_COMPANIONS.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
 # ===== Parked and working vehicles by era (tools/catalog_curb.py) ======================================================
 import catalog_curb  # noqa: E402
 
