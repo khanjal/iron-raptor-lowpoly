@@ -87,7 +87,7 @@ def stand_up_drums():
     drum(p, BLUE, (0.0, 0.0), 0.205, 0.28, 0.92)
     for k in range(3):
         a = 2 * pi * k / 3 - pi / 2
-        lib.rod(p, STEEL, (0.2 * cos(a), 0.2 * sin(a), 0.6), (0.3 * cos(a), 0.3 * sin(a), 0.0), 0.013, n=4)
+        lib.rod(p, STEEL, (0.2 * cos(a), 0.2 * sin(a), 0.6), (0.3 * cos(a), 0.3 * sin(a), 0.0021), 0.013, n=4)
     for z in (0.5, 0.7):
         lib.lathe(p, WHITE, [(z, 0.21), (z + 0.03, 0.21)], n=10)
     lib.rod(p, STEEL, (-0.18, 0.0, 0.78), (-0.42, 0.0, 0.8), 0.014, n=4)
