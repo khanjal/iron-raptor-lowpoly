@@ -91021,6 +91021,22 @@
     }
    },
    "slots": {}
+  },
+  "GB_RiverWheel_01": {
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.0,
+      0.0,
+      75.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "slots": {}
   }
  }
 }

@@ -1271,6 +1271,18 @@ Ten buildings for San Francisco (`art/scripts/sf_corners.py`) and twelve for Las
 
 New in `landmark_kit.py`: `tapered` (walls that lean, with upright panes in their plane), `ribs` (posts on the corners of a round or folded tower; without them the edge of a pane past the corner is seen from behind), `turret`. `GB_DesertWheel_01` is the first building with a part that moves: `Wheel_Front`, a spin about the front-to-back axis. Checked with `tests/test_city_buildings.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans and most heights of the hotels are judged.
 
+## Paris and London at their real corners (2027-01-02)
+
+Ten buildings for Paris (`art/scripts/paris_grand.py`, `paris_river.py`) and fourteen for London (`london_river.py`, `london_city.py`, and the second wheel in `big_wheels.py`), rows in `tools/catalog_buildings.py`, briefs `docs/assets/briefs/paris-corners.md` and `london-corners.md`; with Tokyo, below, the site goes to 2,530. Same rule as for the other cities: place, kind and size of a real one, and another shape or colour for what that one is known by. Some are pieces that repeat: `GB_GothicRiverWing_01` every 60 m and `GB_CastleWall_01` every 40 m. The sign panels of `GB_SignCorner_01` are blank.
+
+New in `landmark_kit.py`: `drum`, `dome` and `dome_ribs`, `mansard`, `arch_wall` (a slab with a round arch cut out) and `arc_lid` (a flat roof over a hollow front; one face with a hollow edge fills across the hollow). `PANELESS` in the catalog lists the models without windows. Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the briefs call judged come from the city's list.
+
+## Tokyo at its real corners (2027-01-02)
+
+Fourteen models for Tokyo (`art/scripts/tokyo_crossings.py`, `tokyo_landmarks.py`), rows in `tools/catalog_buildings.py`, brief `docs/assets/briefs/tokyo-corners.md`. Same rule as for the other cities. The brick station is built from three pieces that stand side by side (dome, wing, wing, middle, wing, wing, dome: 335 m). The sign panels are blank and the lantern carries no writing. `swept_roof` and `ridge_roof` in `tokyo_landmarks.py` make a tiled roof with turned-up corners.
+
+Checked with `tests/test_city_buildings.py` and looked at from the street, back, side, close and front in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Sizes the brief calls judged come from the city's list.
+
 ## A 1950s office: 14 things and 11 to wear (2027-01-02)
 
 Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.

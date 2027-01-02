@@ -104,6 +104,56 @@ VEGAS_DOWNTOWN = (
     ("GB_SunburstCasino_01", "Teal casino front with lit sun", "casino", "gambling lights old bulbs sun", "trailer_teal", ("Cream", "Pink")),
     ("GB_DowntownHotel_01", "Downtown hotel with gold piers", "casino", "1970s hotel gambling bulbs", "stucco", ("Cream", "Pink")),
 )
+PARIS_GRAND = (                                                        # for real corners: docs/assets/briefs/paris-corners.md
+    ("GB_OperaPalace_01", "Opera house with copper domes", "theater", "1870s opera palace columns gold", "linen", ("White", "Cream", "Gray")),
+    ("GB_TriumphArch_01", "Large stone triumphal arch", "monument", "1830s arch square avenue", "linen", ("White", "Gray")),
+    ("GB_TwinTowerCathedral_01", "Cathedral with two towers", "church", "gothic medieval cathedral spire rose-window island", "linen", ("White", "Gray")),
+    ("GB_GoldRibChurch_01", "Church with gold-ribbed dome", "church", "1700s baroque dome columns gold", "linen", ("White", "Cream")),
+    ("GB_HillBasilica_01", "White church with pointed domes", "church", "1900s basilica domes hill bell-tower", "enamel_white", ("Cream", "Gray")),
+)
+PARIS_RIVER = (
+    ("GB_IslandPalace_01", "Riverside palace with round towers", "palace", "medieval towers clock slate river island", "linen", ("White", "Gray")),
+    ("GB_SpireChapel_01", "Slim Gothic chapel", "church", "gothic medieval chapel spire", "linen", ("White", "Gray")),
+    ("GB_PalaceWing_01", "Long palace wing", "palace", "1600s palace museum slate river", "paint_white", ("White", "Tan")),
+    ("GB_GlassStore_01", "Department store with glass domes", "store", "1900s department-store iron glass art-nouveau", "book_green", ("Dark", "White")),
+    ("GB_CurvedWing_01", "Curved museum wing", "museum", "1930s museum garden terrace", "linen", ("White", "Gray")),
+)
+LONDON_RIVER = (                                                       # for real corners: docs/assets/briefs/london-corners.md
+    ("GB_GothicRiverWing_01", "Gothic palace wing, repeats", "palace", "parliament gothic pinnacles river", "wallpaper", ("White", "Gray", "Tan")),
+    ("GB_GothicSquareTower_01", "Tall square Gothic tower", "palace", "parliament gothic turrets river", "wallpaper", ("White", "Gray", "Tan")),
+    ("GB_WhiteKeep_01", "Castle keep with four turrets", "castle", "fortress medieval norman tower river", "paint_white", ("Tan", "Gray")),
+    ("GB_CastleWall_01", "Castle wall, straight", "castle", "fortress medieval battlements repeats", "paint_white", ("Tan", "Gray")),
+    ("GB_CastleWallTower_01", "Round castle wall tower", "castle", "fortress medieval battlements", "paint_white", ("Tan", "Gray")),
+    ("GB_RiverOffices_01", "Riverside offices with curved middle", "government", "1920s offices columns river", "linen", ("White", "Gray")),
+    ("GB_RiverWheel_01", "White river wheel", "attraction", "ride ferris observation wheel cabins river lights", "enamel_white", ("Gray", "Dark")),
+)
+LONDON_CITY = (
+    ("GB_ColumnDomeCathedral_01", "Cathedral with dome on columns", "church", "1700s baroque dome towers", "linen", ("White", "Gray")),
+    ("GB_EightColumnHall_01", "Stone hall with eight columns", "bank", "1840s exchange portico clock", "linen", ("White", "Gray")),
+    ("GB_BlindWallBank_01", "Bank behind a blind wall", "bank", "1930s stone columns windowless", "linen", ("White", "Gray")),
+    ("GB_QuadrantCorner_01", "Curved shops with columns", "offices", "1920s arches shops slate crossing", "linen", ("White", "Cream", "Gray")),
+    ("GB_ColumnTheater_01", "Corner theater with columns", "theater", "1880s playhouse arch urns crossing", "linen", ("White", "Cream", "Gray")),
+    ("GB_SignCorner_01", "Round corner with blank signs", "offices", "advertising screens panels shops crossing", "linen", ("White", "Gray")),
+    ("GB_TwelveSideTower_01", "Rounded twelve-sided tower", "tower", "modern office skyscraper", "fabric_blue", ("Gray", "Dark", "Green")),
+)
+TOKYO_CROSSINGS = (                                                    # for real corners: docs/assets/briefs/tokyo-corners.md
+    ("GB_RoundFashionTower_01", "Fashion store with round tower", "store", "shopping fork crossing signs panels", "porcelain", ("Gray", "Dark", "Pink")),
+    ("GB_ScreenBlock_01", "Glass block with blank screen", "store", "shopping crossing sign panel video", "porcelain", ("Gray", "Dark")),
+    ("GB_StationStore_01", "Station with department store", "station", "railway shopping crossing", "paint_white", ("Gray", "Tan")),
+    ("GB_ClockTurretStore_01", "Stone store with clock turret", "store", "1930s department-store corner clock", "linen", ("White", "Gray")),
+    ("GB_PierStore_01", "Department store with white piers", "store", "department-store corner round glass", "paint_white", ("Gray", "Tan")),
+    ("GB_LitFloorBlock_01", "Glass block with lit floors", "store", "modern shopping lights stair", "office_grey", ("White", "Dark")),
+)
+TOKYO_LANDMARKS = (
+    ("GB_BrickStationMiddle_01", "Brick station, middle", "station", "railway 1910s red brick slate", "brick", ("Brown", "Tan")),
+    ("GB_BrickStationWing_01", "Brick station, wing, repeats", "station", "railway 1910s red brick slate", "brick", ("Brown", "Tan")),
+    ("GB_BrickStationDome_01", "Brick station, domed end", "station", "railway 1910s red brick slate dome", "brick", ("Brown", "Tan")),
+    ("GB_StationOffices_01", "Office tower on stone base", "tower", "modern office skyscraper", "paint_white", ("Gray", "Dark", "Tan")),
+    ("GB_LanternGate_01", "Red temple gate with lantern", "temple", "shrine paper-lantern tiles posts", "label_red", ("Brown", "Dark")),
+    ("GB_FiveStoryPagoda_01", "Five-story pagoda", "temple", "shrine pagoda tiles spire", "enamel_white", ("Cream", "Gray")),
+    ("GB_TempleHall_01", "Large temple hall", "temple", "shrine tiles posts steps", "label_red", ("Brown", "Dark")),
+    ("GB_PaleLatticeTower_01", "Very tall white lattice tower", "attraction-tower", "broadcast steel decks skyline", "label_white", ("Gray", "Blue")),
+)
 LAS_VEGAS = (
     ("GB_CasinoCrescent_01", "Curved casino resort", "casino", "hotel resort strip gambling skyscraper", "label_white", ("Tan", "Gray", "Pink")),
     ("GB_CasinoTriTower_01", "Three-winged casino hotel", "casino", "1990s hotel resort strip gambling skyscraper", "wallpaper", ("White", "Pink", "Tan")),
@@ -167,17 +217,24 @@ PLACES = (("city", "city usa", CITY), ("main-street", "town main-street usa", ST
           ("san-francisco", "city san-francisco usa", SAN_FRANCISCO), ("san-francisco", "city san-francisco usa landmark", SF_CORNERS),
           ("las-vegas", "city las-vegas usa desert", LAS_VEGAS), ("las-vegas", "city las-vegas usa desert landmark", VEGAS_STRIP + VEGAS_DOWNTOWN),
           ("chicago", "city chicago usa", CHICAGO), ("chicago", "city chicago usa landmark", CHICAGO_RIVER + CHICAGO_LOOP),
-          ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON), ("paris", "city paris france europe", PARIS))
+          ("tokyo", "city tokyo japan asia", TOKYO), ("london", "city london england europe", LONDON), ("paris", "city paris france europe", PARIS),
+          ("paris", "city paris france europe landmark", PARIS_GRAND + PARIS_RIVER),
+          ("london", "city london england europe landmark", LONDON_RIVER + LONDON_CITY),
+          ("tokyo", "city tokyo japan asia landmark", TOKYO_CROSSINGS + TOKYO_LANDMARKS))
 
+PANELESS = {"GB_StripSign_01", "GB_TriumphArch_01", "GB_CastleWall_01", "GB_LanternGate_01", "GB_FiveStoryPagoda_01"}
 ASSETS_BUILDINGS = {aid: {"name": name, "type": f"building/{place}/{kind}", "tags": f"new building exterior shell {where} {words}", "group": None}
                     for place, where, rows in PLACES for aid, name, kind, words, _, _ in rows}
 WALLS = {aid: wall for _, _, rows in PLACES for aid, _, _, _, wall, _ in rows}
-PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Windows": GLASS} if aid != "GB_StripSign_01" else {})},
+PAINTS_BUILDINGS = {aid: {"base": "As built", "parts": {"Walls": wall, **({"Windows": GLASS} if aid not in PANELESS else {})},
                           "presets": {tint: {"set": {"Walls": TINTS[tint]}} for tint in tints if TINTS[tint] != wall}}
                     for _, _, rows in PLACES for aid, _, _, _, wall, tints in rows}
-WHEELS = tuple(row for row in VEGAS_STRIP if row[2] == "attraction")
+WHEELS = tuple(row for row in VEGAS_STRIP + LONDON_RIVER if row[2] == "attraction")
 SCRIPTS = (("city_blocks", (CITY,)), ("town_street", (STREET, HOUSES)), ("city_types", (NEW_YORK, SAN_FRANCISCO, LAS_VEGAS)),
            ("city_chicago", (CHICAGO,)), ("city_abroad", (TOKYO, LONDON, PARIS)), ("ny_squares", (NEW_YORK_SQUARES,)), ("ny_park_midtown", (NEW_YORK_PARK,)),
            ("chicago_river", (CHICAGO_RIVER,)), ("chicago_loop", (CHICAGO_LOOP,)), ("sf_corners", (SF_CORNERS,)),
-           ("vegas_strip", (tuple(row for row in VEGAS_STRIP if row not in WHEELS),)), ("vegas_downtown", (VEGAS_DOWNTOWN,)), ("big_wheels", (WHEELS,)))
+           ("vegas_strip", (tuple(row for row in VEGAS_STRIP if row not in WHEELS),)), ("vegas_downtown", (VEGAS_DOWNTOWN,)), ("big_wheels", (WHEELS,)),
+           ("paris_grand", (PARIS_GRAND,)), ("paris_river", (PARIS_RIVER,)),
+           ("london_river", (tuple(row for row in LONDON_RIVER if row not in WHEELS),)), ("london_city", (LONDON_CITY,)),
+           ("tokyo_crossings", (TOKYO_CROSSINGS,)), ("tokyo_landmarks", (TOKYO_LANDMARKS,)))
 BUILD_BUILDINGS = {script: {"script": f"{script}.py", "ids": [row[0] for rows in groups for row in rows]} for script, groups in SCRIPTS}
