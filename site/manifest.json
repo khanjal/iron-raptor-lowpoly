@@ -691,7 +691,7 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Back, head and tail",
+     "part": "Head and back",
      "swatch": 13,
      "hex": "#B8443B",
      "with": [
@@ -709,7 +709,7 @@
      "hex": "#E0B83A"
     },
     {
-     "part": "Flight feathers and tail tip",
+     "part": "Flight feathers",
      "swatch": 40,
      "hex": "#2F5F8F"
     },

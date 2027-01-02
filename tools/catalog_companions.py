@@ -19,7 +19,7 @@ CREAM, WHITE, BLACK, BLUE, DEEP_BLUE = "cream", "paint_white", "rubber", "truck_
 PAINTS_COMPANIONS = {
     RABBIT: _coats("Brown", {"Coat": "teddy", "Belly and paws": CREAM}, Gray=("grey_cat", WHITE), White=(WHITE, WHITE), Black=(BLACK, BLACK),
                    Sand=("tan", WHITE), Black_and_white=(BLACK, WHITE)),
-    MACAW: _coats("Scarlet", {"Back, head and tail": ("cloth_red", "barn_red"), "Breast": "label_red", "Wing band": "paint_yellow", "Flight feathers and tail tip": BLUE, "Bill": CREAM},
+    MACAW: _coats("Scarlet", {"Head and back": ("cloth_red", "barn_red"), "Breast": "label_red", "Wing band": "paint_yellow", "Flight feathers": BLUE, "Bill": CREAM},
                   Blue_and_gold=(BLUE, "paint_yellow", "tile_blue", "navy", BLACK), Green=("corn_green", "apple_green", "label_red", BLUE, "rubber_b"),
                   Hyacinth=(DEEP_BLUE, DEEP_BLUE, BLUE, "navy", BLACK)),
 }
