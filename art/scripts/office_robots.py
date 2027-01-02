@@ -101,39 +101,53 @@ def soft(stops):
     return lambda p, _ring: blend(p.z, stops)
 
 
-def fingers(s, colour, tips, names, wide, thick, n=6, low=1.439):
-    """Three links to a finger, each on its own bone and a little thinner than the one before it, and a thumb. tips: the swatch of the last links.
+def digit(s, swatches, bones, points, sizes, n, power):
+    """A finger or thumb of three links, each on its own bone from one point to the next. sizes: (half width, half thickness) at the two ends of each."""
+    for k, bone in enumerate(bones):
+        near, far = sizes[k]
+        s.tube(swatches[k], bone, *points[k], ((0, near), (1, far)), n, power)
+
+
+def fingers(s, colour, tips, names, wide, thick, low=1.439):
+    """Three links to a finger, each a little thinner than the one before it, and a thumb. tips: the swatch of the last links.
     names: {the finger whose bones it follows: how far across the hand it lies}."""
+    swatches, shrink = (colour, colour, tips), (1.0, .9, .8)
+    sizes = [((wide * q, thick * q), (wide * q * .86, thick * q * .86)) for q in shrink]
+    round_sizes = [(r, r * .8) for r in (max(wide, thick) * (q + .1) for q in shrink)]
     for side, sgn in SIDES:
         for name, across in names.items():
             at = FINGERS[name][0]
-            for k in range(3):
-                shrink = 1 - .10 * k
-                a, b = (sgn * at[k], across, low), (sgn * (at[k + 1] + (.004 if k < 2 else 0)), across, low)
-                s.tube(tips if k == 2 else colour, f"{name}_0{k + 1}_{side}", a, b,
-                       ((0, (wide * shrink, thick * shrink)), (1, (wide * shrink * .86, thick * shrink * .86))), n, .7)
-        for k in range(3):
-            r = max(wide, thick) * (1.1 - .1 * k)
-            s.tube(tips if k == 2 else colour, f"thumb_0{k + 1}_{side}", other(THUMB[k], sgn), other(THUMB[k + 1], sgn), ((0, r), (1, r * .8)), n, .8)
+            ends = (at[1] + .004, at[2] + .004, at[3])              # a link reaches a little into the next
+            links = [((sgn * a, across, low), (sgn * b, across, low)) for a, b in zip(at, ends)]
+            digit(s, swatches, [f"{name}_0{k}_{side}" for k in (1, 2, 3)], links, sizes, 6, .7)
+        thumb = [other(point, sgn) for point in THUMB]
+        digit(s, swatches, [f"thumb_0{k}_{side}" for k in (1, 2, 3)], list(zip(thumb, thumb[1:])), round_sizes, 6, .8)
+
+
+def holds_foot(side):
+    """The bones of a point of a foot: the ring at the toe's joint is shared, what is behind it is the foot's and what is before it the ball's."""
+    foot_bone, ball = f"foot_{side}", f"ball_{side}"
+
+    def holds(p, _ring):
+        if abs(p.y - TOE) < .004:
+            return {foot_bone: .5, ball: .5}
+        return foot_bone if p.y > TOE else ball
+    return holds
 
 
 def foot(s, colour, sole, rows, sole_high=.022, n=12):
     """A shoe-like foot: rows of (y, half width, top) from the heel to the toe, on a sole. It bends at the toe's joint."""
-    def holds(side):
-        return lambda p, _ring: {f"foot_{side}": .5, f"ball_{side}": .5} if abs(p.y - TOE) < .004 else (f"foot_{side}" if p.y > TOE else f"ball_{side}")
-
+    (heel, *first), *middle, (toe, *last) = rows
+    inside = [(heel - .004, *first), *middle, (toe + .004, *last)]              # the shoe ends inside the edge of its sole
     for side, sgn in SIDES:
-        for swatch, grow, low, high in ((sole, .005, 0.0, None), (colour, 0.0, sole_high - .004, 1)):
-            rings = []
-            for y, half, top in rows:
-                up = top if high else sole_high
-                rings.append(ellipse((sgn * HIP.x, y, (low + up) / 2), half + grow, (up - low) / 2, n, X, Z, .45))
-            s.loft(rings, swatch, holds(side))
+        for swatch, grow, low, shape in ((sole, .005, 0.0, [(y, half, sole_high) for y, half, _top in rows]), (colour, 0.0, sole_high - .004, inside)):
+            rings = [ellipse((sgn * HIP.x, y, (low + top) / 2), half + grow, (top - low) / 2, n, X, Z, .45) for y, half, top in shape]
+            s.loft(rings, swatch, holds_foot(side))
 
 
 # ===== Tin: 1950s =====================================================================================================
 ENAMEL, CREAM, STEEL, RED, RUBBER, LAMP = "trailer_teal", "enamel_cream", "metal_galv", "label_red", "rubber", "glow_amber"
-NEEDLE = "berry_red"
+NEEDLE = "berry_red"                                                # the small red things, which are not painted with the hands
 
 
 def tin_trunk(s):
@@ -144,13 +158,13 @@ def tin_trunk(s):
     s.stack(RUBBER, soft(WAIST), rows)
     chest = s.stack(ENAMEL, CHEST, ((1.100, .130, .100, .005), (1.120, .158, .125, .003), (1.400, .170, .135, .003), (1.455, .155, .120, .008), (1.490, .105, .085, .012)), power=.5)
     s.stack(CREAM, CHEST, ((1.108, .163, .130, .003), (1.134, .165, .131, .003)), power=.5)
-    s.face_mark(chest, CREAM, box_mark(0, 1.285, .200, .150))
+    s.face_mark(chest, CREAM, box_mark(0, 1.212, .200, .150))
     for x in (-.048, .048):
-        s.disc(STEEL, CHEST, (x, -.126, 1.310), .036, .008)
-        s.disc("paper", CHEST, (x, -.133, 1.310), .029, .004, edge=.97)
-        s.plate([(x - .003, -.1375, 1.303), (x + .003, -.1375, 1.303), (x + math.copysign(.014, x), -.1375, 1.331)], (0, .003, 0), NEEDLE, CHEST)
+        s.disc(STEEL, CHEST, (x, -.126, 1.237), .036, .008)
+        s.disc("paper", CHEST, (x, -.133, 1.237), .029, .004, edge=.97)
+        s.plate([(x - .003, -.1375, 1.230), (x + .003, -.1375, 1.230), (x + math.copysign(.014, x), -.1375, 1.258)], (0, .003, 0), NEEDLE, CHEST)
     for k, swatch in enumerate((NEEDLE, "banana_yellow", "label_blue")):
-        s.disc(swatch, CHEST, ((k - 1) * .052, -.126, 1.240), .013, .012, n=8)
+        s.disc(swatch, CHEST, ((k - 1) * .052, -.126, 1.167), .013, .012, n=8)
     for x in (-.118, .118):
         for z in (1.17, 1.39):
             s.disc(STEEL, CHEST, (x, -.108 - (.006 if z > 1.3 else 0), z), .009, .012, n=6)
@@ -171,7 +185,7 @@ def tin_head(s):
         s.disc(STEEL, HEAD, at, .039, .012)
         s.disc(LAMP, f"Eye_{side}", (at[0], -.126, EYE.z), .029, .010, edge=.6)
         s.tube(STEEL, HEAD, (sgn * .112, 0, EYE.z - .010), (sgn * .140, 0, EYE.z - .010), ((0, .034), (.7, .034), (1, .024)), 10)
-        s.tube(RED, HEAD, (sgn * .135, 0, EYE.z - .010), (sgn * .152, 0, EYE.z - .010), ((0, .014), (1, .011)), 8)
+        s.tube(NEEDLE, HEAD, (sgn * .135, 0, EYE.z - .010), (sgn * .152, 0, EYE.z - .010), ((0, .014), (1, .011)), 8)
 
 
 def tin_limbs(s):
@@ -198,7 +212,7 @@ def tin_limbs(s):
 def tin_crest(s):
     s.tube(STEEL, HEAD, (0, 0, 1.868), (0, 0, 1.886), ((0, .026), (1, .018)), 10)
     s.bellows(STEEL, HEAD, (0, 0, 1.880), (0, 0, 1.950), .013, .006, 4, 6)
-    s.ball(RED, HEAD, (0, 0, 1.966), .022, rings=4)
+    s.ball(NEEDLE, HEAD, (0, 0, 1.966), .022, rings=4)
 
 
 # ===== Modern =========================================================================================================
@@ -297,7 +311,7 @@ def neon_head(s):
     s.face_mark(skull, UNDER, [(-.118, 1.762), (-.102, 1.706), (.102, 1.706), (.118, 1.762)])
     s.face_mark(skull, VISOR, band)
     for side, sgn in (("L", 1), ("R", -1)):
-        s.plate([(sgn * .026, -.1275, 1.729), (sgn * .050, -.1275, 1.726), (sgn * .056, -.1235, 1.744), (sgn * .030, -.1275, 1.740)], (0, .012, 0), "glow_white", f"Eye_{side}")
+        s.plate([(sgn * .026, -.1209, 1.729), (sgn * .050, -.1175, 1.726), (sgn * .056, -.1135, 1.744), (sgn * .030, -.1199, 1.740)], (0, .012, 0), "glow_white", f"Eye_{side}")
         s.tube(EDGE, HEAD, (sgn * .108, .010, 1.725), (sgn * .136, .014, 1.730), ((0, .040), (.7, .034), (1, .020)), 6)
 
 
@@ -352,7 +366,6 @@ def build_into(key, coll, clips):
     mesh = body.make(robot.id, coll)
     quadruped_rig.bind(mesh, rig)
     rig.scale = (robot.height / max(v.z for v in body.verts),) * 3
-    rig["soft_seat"] = True
     for clip in clips:
         fresh_people.key_clip(rig, clip, *gp_clips.CLIPS[clip])
     top = Machine()

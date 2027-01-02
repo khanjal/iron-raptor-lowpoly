@@ -28,7 +28,7 @@ def _paint(base, parts, *presets):
 
 PAINTS_ROBOTS = {
     ROBOTS["tin"]: _paint(
-        "Teal and red", {"Body": "trailer_teal", "Trim": "enamel_cream", "Hands, feet and knobs": "label_red", "Metal": "metal_galv", "Rubber": "rubber", "Eyes": "glow_amber"},
+        "Teal and red", {"Body": "trailer_teal", "Trim": "enamel_cream", "Hands and feet": "label_red", "Metal joints": "metal_galv", "Rubber sleeves": "rubber", "Eyes": "glow_amber"},
         ("Red and cream", ("barn_red", "enamel_cream", "metal_dark", "metal_galv", "rubber", "glow_amber")),
         ("Silver", ("office_grey", "metal_dark", "label_blue", "metal_galv", "rubber", "glow_red")),
         ("Yellow", ("paint_yellow", "enamel_white", "black", "metal_galv", "rubber", "glow_cyan"))),

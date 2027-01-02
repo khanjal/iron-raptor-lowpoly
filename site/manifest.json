@@ -207100,7 +207100,7 @@
    ],
    "rigged": true,
    "interactive": false,
-   "triangles": 5142,
+   "triangles": 5140,
    "size": [
     0.804,
     1.907,
@@ -207149,17 +207149,17 @@
      "hex": "#EBDDB5"
     },
     {
-     "part": "Hands, feet and knobs",
+     "part": "Hands and feet",
      "swatch": 102,
      "hex": "#C0392B"
     },
     {
-     "part": "Metal",
+     "part": "Metal joints",
      "swatch": 2,
      "hex": "#A9B4BC"
     },
     {
-     "part": "Rubber",
+     "part": "Rubber sleeves",
      "swatch": 15,
      "hex": "#2E2E32"
     },
