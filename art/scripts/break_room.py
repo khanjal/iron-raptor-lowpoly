@@ -65,6 +65,7 @@ def _field(p):
         for reach, half in ((0.170, 0.190), (0.080, 0.135)):
             marks += [(WHITE, box(s * (LONG - reach / 2), 0, reach / 2, half)), (FIELD, box(s * (LONG - reach / 2 + 0.0035), 0, reach / 2 - 0.0035, half - 0.007))]
     painted(p, FIELD, box(0, 0, LONG + 0.004, WIDE + 0.004), marks, lambda x, y: (x, y, GRASS), (0, 0, 1), depth=(0, 0, -0.030))
+    block(p, WOOD, (-LONG - 0.005, -WIDE - 0.005, GRASS - 0.040), (LONG + 0.005, WIDE + 0.005, GRASS - 0.029))        # the board under it
 
 
 def _goal_end(p, s):
@@ -93,7 +94,7 @@ def _goal_end(p, s):
     lathe(p, CHROME, [(-y0, 0.0028), (y0, 0.0028)], centre=(s * (inner + WALL / 2), z), axis="y", n=6)
     for k in range(10):
         y = -y0 + 0.018 + 0.0205 * k + (0.070 if k > 6 else 0.0)
-        lathe(p, AMBER if s < 0 else WHITE, [(y - 0.0085, 0.0070), (y - 0.0040, 0.0120), (y + 0.0040, 0.0120), (y + 0.0085, 0.0070)],
+        lathe(p, RED if s < 0 else BLUE, [(y - 0.0085, 0.0070), (y - 0.0040, 0.0120), (y + 0.0040, 0.0120), (y + 0.0085, 0.0070)],
               centre=(s * (inner + WALL / 2), z), axis="y", n=6)
 
 
@@ -248,6 +249,7 @@ def bakery_box():
     block(p, PINK, (-half + 0.001, -deep + 0.001, 0.0005), (half - 0.001, deep - 0.001, 0.0040))
     block(p, WHITE, (-half + 0.014, -deep + 0.014, 0.0035), (half - 0.014, deep - 0.014, 0.0052))
     with p.part("Lid", (0, deep - 0.001, tall + 0.002), "hinge", "x", -115, rest=-105):
+        rod(p, PINK, (-half + 0.004, deep - 0.001, tall + 0.002), (half - 0.004, deep - 0.001, tall + 0.002), 0.0024, n=6)        # the fold it turns on
         block(p, PINK, (-half - 0.0045, -deep - 0.0045, tall + 0.0005), (half + 0.0045, deep - 0.0005, tall + 0.0040))
         block(p, PINK, (-half - 0.0045, -deep - 0.0045, tall - 0.0340), (half + 0.0045, -deep - 0.0010, tall + 0.0010))
         for s in (-1, 1):

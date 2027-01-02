@@ -2,7 +2,7 @@
 
 What changes from day to day in an office break room: a game to play, and something sweet on the counter. First use: a walk-around office game, seen from half a metre (food) to ten metres (the table).
 
-Already in the library and not repeated: air hockey, pinball, arcade cabinets, claw machine, dartboard, candy machines; donuts, croissants, fruit, pies, pizza boxes, a full donut box (`FD_DonutBox_01`).
+Already in the library and not repeated: air hockey, pinball, arcade cabinets, claw machine, dartboard, candy machines; donuts, croissants, fruit, pies, pizza boxes, a full donut box (`FD_DonutBox_01`), a tray with a meal on it (`RS_ServingTray_01`).
 
 ## Limits
 
@@ -45,8 +45,8 @@ The foosball table in detail (meters, x along the table, y across it, z up):
 
 ## Choices and limits
 
-- A real rod also slides. A part here has one movement, so the rods spin; a game can slide them up to 5 cm each way along their own axis before a player meets a wall.
+- A real rod also slides. A part here has one movement, so the rods spin; a game can slide them up to 5 cm each way along their own axis before a grip comes near a bearing. The field is flat, so near the walls and in the corners there is ball no player reaches: a game has to put a dead ball back in play.
 - A scored ball drops to the floor of the pocket behind the goal, 8 cm below the field; the gap at the back is where a hand takes it out.
-- The bakery box shuts over what is at most 55 mm high: donuts, cookies and bagels. Cupcakes and muffins are taller and belong on the tray.
+- The bakery box shuts over what is at most 55 mm high: eight donuts or cookies, or six bagels. Cupcakes and muffins are taller and belong on the tray.
 - The food has no rotten version.
 - Checked by `tests/test_break_room.py` and by eye.

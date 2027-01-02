@@ -14747,7 +14747,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 6220,
+   "triangles": 6232,
    "size": [
     1.456,
     0.915,
@@ -14924,22 +14924,22 @@
    "interactions": "models/GH_Foosball_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cabinet and legs",
      "swatch": 1,
      "hex": "#6B4A2E"
     },
     {
-     "part": "Fabric green",
+     "part": "Field",
      "swatch": 56,
      "hex": "#5E7F5A"
     },
     {
-     "part": "Black",
+     "part": "Grips and trim",
      "swatch": 7,
      "hex": "#1B1B1E"
     },
     {
-     "part": "Metal galv",
+     "part": "Rods",
      "swatch": 2,
      "hex": "#A9B4BC"
     }
@@ -77083,7 +77083,7 @@
    "interactions": "models/GH_ServingTray_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Whole tray",
      "swatch": 59,
      "hex": "#EDEDE8"
     }
@@ -88576,12 +88576,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Crust",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Cream",
+     "part": "Seeds",
      "swatch": 33,
      "hex": "#E9DCC0"
     }
@@ -88666,7 +88666,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 104,
+   "triangles": 124,
    "size": [
     0.449,
     0.357,
@@ -88699,12 +88699,12 @@
    "interactions": "models/FD_BakeryBox_01.interactions.json",
    "paintable": [
     {
-     "part": "Main",
+     "part": "Box and lid",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
     {
-     "part": "Paint white",
+     "part": "Liner",
      "swatch": 6,
      "hex": "#E6E2D6"
     }
@@ -88959,12 +88959,12 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Cookie",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Dark brown",
+     "part": "Chocolate chips",
      "swatch": 36,
      "hex": "#4A3322"
     }
@@ -89202,22 +89202,22 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Icing",
      "swatch": 66,
      "hex": "#D9A0A8"
     },
     {
-     "part": "Paint white",
+     "part": "Paper cup",
      "swatch": 6,
      "hex": "#E6E2D6"
     },
     {
-     "part": "Dough",
+     "part": "Cake",
      "swatch": 96,
      "hex": "#E8C98A"
     },
     {
-     "part": "Berry red",
+     "part": "Cherry",
      "swatch": 123,
      "hex": "#C8243A"
     }
@@ -89256,17 +89256,17 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Icing",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Paint yellow",
+     "part": "Paper cup",
      "swatch": 42,
      "hex": "#E0B83A"
     },
     {
-     "part": "Dough",
+     "part": "Cake",
      "swatch": 96,
      "hex": "#E8C98A"
     }
@@ -89305,17 +89305,17 @@
    ],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Paper cup",
      "swatch": 103,
      "hex": "#2F6F9F"
     },
     {
-     "part": "Cream",
+     "part": "Icing",
      "swatch": 33,
      "hex": "#E9DCC0"
     },
     {
-     "part": "Dough",
+     "part": "Cake",
      "swatch": 96,
      "hex": "#E8C98A"
     }
@@ -89931,17 +89931,17 @@
    "variants": [],
    "paintable": [
     {
-     "part": "Main",
+     "part": "Muffin top",
      "swatch": 95,
      "hex": "#C98A4B"
     },
     {
-     "part": "Dark brown",
+     "part": "Paper cup",
      "swatch": 36,
      "hex": "#4A3322"
     },
     {
-     "part": "Navy",
+     "part": "Berries",
      "swatch": 20,
      "hex": "#2B3A55"
     }

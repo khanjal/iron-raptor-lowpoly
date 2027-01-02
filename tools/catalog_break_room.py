@@ -3,6 +3,8 @@
 Plain data like catalog.py, which merges BUILD_BREAK_ROOM and ASSETS_BREAK_ROOM at its end.
 """
 
+CUPCAKE_TYPE, CUPCAKES = "food/bakery/cupcake", "cupcake"                # its type, and the group of its variants
+
 
 def _row(name, type_, tags, group=None):
     return {"name": name, "type": type_, "tags": f"new office break-room {tags}", "group": group}
@@ -10,9 +12,9 @@ def _row(name, type_, tags, group=None):
 
 ASSETS_BREAK_ROOM = {
     "GH_Foosball_01": _row("Foosball table", "appliances/service/foosball", "foosball table football game arcade soccer indoor"),
-    "FD_Cupcake_01": _row("Cupcake with a cherry", "food/bakery/cupcake", "cupcake baked dessert pink icing party", "cupcake"),
-    "FD_Cupcake_02": _row("Chocolate cupcake", "food/bakery/cupcake", "cupcake baked dessert chocolate sprinkles party", "cupcake"),
-    "FD_Cupcake_03": _row("Vanilla cupcake", "food/bakery/cupcake", "cupcake baked dessert vanilla sprinkles party", "cupcake"),
+    "FD_Cupcake_01": _row("Cupcake with a cherry", CUPCAKE_TYPE, "cupcake baked dessert pink icing party", CUPCAKES),
+    "FD_Cupcake_02": _row("Chocolate cupcake", CUPCAKE_TYPE, "cupcake baked dessert chocolate sprinkles party", CUPCAKES),
+    "FD_Cupcake_03": _row("Vanilla cupcake", CUPCAKE_TYPE, "cupcake baked dessert vanilla sprinkles party", CUPCAKES),
     "FD_Cookie_01": _row("Chocolate chip cookie", "food/bakery/cookie", "cookie biscuit baked dessert chocolate"),
     "FD_Muffin_01": _row("Blueberry muffin", "food/bakery/muffin", "muffin baked breakfast blueberry"),
     "FD_Bagel_01": _row("Bagel", "food/bakery/bagel", "bagel baked breakfast seeds bread"),

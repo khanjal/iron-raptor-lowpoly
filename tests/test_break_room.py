@@ -5,6 +5,7 @@ import math
 import unittest
 
 from tests.glbflicker import flicker
+from tests.test_arcade_paths import Solid, load, samples
 from tests.test_carried import extent, pieces
 from tests.test_flush_marks import MODELS, triangles
 from tools.catalog_break_room import ASSETS_BREAK_ROOM
@@ -42,8 +43,8 @@ class Foosball(unittest.TestCase):
         cls.rods = {role: part["pivot"][0] for role, part in cls.parts.items() if role.startswith("Rod")}
         every = set(triangles(MODELS / f"{TABLE}.glb"))
         # A rod's players are what it has more than 2 cm off its own middle: the grip and the end cap are thinner than that.
-        cls.players = {x: [p for _swatch, tri in every - set(triangles(MODELS / f"{TABLE}.glb", {role})) for p in tri if math.hypot(p[0] - x, p[1] - 0.79) > 0.02]
-                       for role, x in cls.rods.items()}
+        cls.own = {role: [p for _swatch, tri in every - set(triangles(MODELS / f"{TABLE}.glb", {role})) for p in tri] for role in cls.rods}
+        cls.players = {x: [p for p in cls.own[role] if math.hypot(p[0] - x, p[1] - 0.79) > 0.02] for role, x in cls.rods.items()}
 
     def test_eight_rods_spin(self):
         self.assertEqual(len(self.rods), 8)
@@ -55,7 +56,7 @@ class Foosball(unittest.TestCase):
         for x in xs:
             with self.subTest(x=x):
                 self.assertLess(reach[x], 0.79 - FIELD - 0.005)             # over the field
-                self.assertGreater(reach[x], 0.79 - FIELD - 2 * RADIUS)     # and low enough to kick the ball
+                self.assertGreater(reach[x], 0.79 - FIELD - RADIUS)         # and low enough to kick the ball
                 self.assertLess(abs(x) + reach[x], END)
         for a, b in zip(xs, xs[1:]):
             self.assertLess(reach[a] + reach[b], b - a)
@@ -64,6 +65,21 @@ class Foosball(unittest.TestCase):
         for x, points in self.players.items():
             with self.subTest(x=x):
                 self.assertLess(max(abs(p[2]) for p in points) + SLIDE, INNER - 0.004)
+
+    def test_a_slid_rod_stays_in_both_bearings(self):
+        """Nothing thicker than the rod comes to the outside of a wall, so the rod still goes through its bearings."""
+        for role, x in self.rods.items():
+            outside = [abs(p[2]) for p in self.own[role] if abs(p[2]) > INNER and math.hypot(p[0] - x, p[1] - 0.79) > 0.009]
+            with self.subTest(role):
+                self.assertGreater(min(outside) - SLIDE, INNER + 0.036 + 0.007)
+
+    def test_a_scored_ball_drops_into_the_pocket_and_comes_out_at_the_back(self):
+        solid = Solid(load(TABLE, without=tuple(self.rods)), RADIUS + 0.002)
+        for end in (-1, 1):
+            for y in (-0.08, 0.0, 0.08):
+                path = [(end * x, y, z) for x, z in ((0.55, 0.7225), (0.692, 0.7225), (0.692, 0.6575), (0.78, 0.6575))]
+                with self.subTest(end=end, y=y):
+                    self.assertEqual([p for p in samples(path) if solid.touching(p, RADIUS)], [])
 
 
 if __name__ == "__main__":
