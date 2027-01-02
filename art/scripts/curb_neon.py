@@ -97,13 +97,16 @@ def repair_rig(p, far):
         block(p, YELLOW, (*sorted((s * 1.06, s * 0.72))[:1], -1.20, 1.14), (sorted((s * 1.06, s * 0.72))[1], 2.90, 1.46))
     for k in range(5):                # hazard stripes, leaning back on both sides
         y = -1.02 + 0.78 * k
-        picture(p, YELLOW, BLACK, [(y, 1.18), (y + 0.34, 1.18), (y + 0.60, 1.42), (y + 0.26, 1.42)])
+        picture(p, YELLOW, BLACK, [(y, 1.18), (y + 0.34, 1.18), (y + 0.60, 1.42), (y + 0.26, 1.42)], outer=True)
     block(p, SHELL, (-0.92, 2.74, 0.62), (0.92, 2.88, 1.00))
     _rig_arm(p, far)
     for x, colour in ((-0.34, CYAN), (0.34, VIOLET)):                           # drums of cable at the end of the deck
-        lib.lathe(p, colour, [(x - 0.20, 0.27), (x + 0.20, 0.27)], centre=(1.62, 1.55), axis="x", n=8 if far else 14)
+        lib.lathe(p, colour, [(x - 0.20, 0.27), (x + 0.20, 0.27)], centre=(1.62, 1.59), axis="x", n=8 if far else 14)
         for d in (-0.25, 0.20):
-            lib.lathe(p, SHELL, [(x + d, 0.40), (x + d + 0.05, 0.40)], centre=(1.62, 1.55), axis="x", n=8 if far else 14)
+            lib.lathe(p, SHELL, [(x + d, 0.40), (x + d + 0.05, 0.40)], centre=(1.62, 1.59), axis="x", n=8 if far else 14)
+    rod(p, STEEL, (-0.72, 1.62, 1.59), (0.72, 1.62, 1.59), 0.035, n=3 if far else 6)                                     # on an axle between two stands
+    for s in SIDES:
+        block(p, SHELL, (s * 0.67 - 0.03, 1.54, 1.15), (s * 0.67 + 0.03, 1.70, 1.66))
     light_bar(p, (AMBER, AMBER), -1.66, 2.22, 0.70)
     if far:
         return p

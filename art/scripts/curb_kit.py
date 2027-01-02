@@ -20,9 +20,9 @@ SPOKE = (0.034, 0.030)                # width and height of a bicycle's tire
 def bike_wheel(p, far, role, at, radius, tyre=SPOKE):
     """A wheel with spokes that turns; far off, a hoop to look through."""
     if far:
-        rides_far.hoop(p, at, radius, 0.016, 0.062, n=9)
+        rides_far.hoop(p, at, radius, 0.016, 0.045, n=9)
         x, y, z = at
-        for dy, dz in ((0.0, radius * 0.9), (radius * 0.9, 0.0)):               # two spokes across, to hang on its axle
+        for dy, dz in ((0.0, radius * 0.95), (radius * 0.95, 0.0)):               # two spokes across, to hang on its axle
             rod(p, STEEL, (x, y - dy, z - dz), (x, y + dy, z + dz), 0.010, n=3)
         return
     with p.part(role, pivot=at, kind="spin", axis="x", limit=360.0):

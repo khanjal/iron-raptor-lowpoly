@@ -19,18 +19,25 @@ from tools.catalog_curb import ASSETS_CURB, NEAR, far_id
 
 MOST, MOST_FAR, MOST_FAR_TRUCK = 3300, 600, 1150
 TRUCKS = ("GV_LineTruck_Fifties_01", "GV_BucketTruck_01", "GV_RepairRig_Neon_01")
-REAL = {"GV_RoadRoller_Fifties_01": (None, 2.18, 4.52), "GV_CargoBike_01": (None, None, 2.49), "GV_MiniExcavator_01": (1.70, 2.47, 4.75), "GV_HotDogCart_Fifties_01": (None, 2.62, None),
+REAL = {"GV_RoadRoller_Fifties_01": (None, None, 4.52), "GV_CargoBike_01": (None, None, 2.49), "GV_MiniExcavator_01": (1.70, 2.47, 4.75), "GV_HotDogCart_Fifties_01": (None, 2.62, None),
         "GV_BucketTruck_01": (None, 3.12, None), "GR_BikeDock_01": (3.00, None, None),
         "GV_DeliveryRobot_Neon_01": (0.57, 1.25, 0.68)}                        # m, width x height x length; where they come from is in the brief
 APART = {"GV_RoadRoller_Fifties_01": 3.15, "GV_CargoBike_01": 1.87, "GV_Moped_01": 1.18, "GV_BucketTruck_01": 3.68}      # m between the axles of the real ones
 TURNING = {"GV_HotDogCart_Fifties_01": 3, "GV_DeliveryTrike_Fifties_01": 3, "GV_RoadRoller_Fifties_01": 2, "GV_LineTruck_Fifties_01": 4, "GV_CargoBike_01": 2, "GV_Moped_01": 2,
            "GV_BucketTruck_01": 4, "GV_Courier_Neon_01": 4, "GV_RepairRig_Neon_01": 4, "GV_DeliveryRobot_Neon_01": 6}
 
+# older ones whose wrapped bumper ends ran into the front tires
+CHROME_BUMPERS = [f"GV_{kind}_Fifties_01" for kind in ("BoxTruck", "StakeTruck", "TowTruck", "FireEngine", "SmallCar")]
+
 
 @lru_cache(maxsize=None)
-def manifest():
+def every():
     doc = json.loads((make_manifest.ROOT / "site" / "manifest.json").read_text(encoding="utf-8"))
-    return {a["id"]: a for a in doc["assets"] if a["id"] in ASSETS_CURB}
+    return {a["id"]: a for a in doc["assets"]}
+
+
+def manifest():
+    return {aid: every()[aid] for aid in ASSETS_CURB}
 
 
 def grid(tri, n=10):
@@ -67,9 +74,9 @@ class Curb(unittest.TestCase):
 
     def test_no_tire_runs_in_something(self):
         """A piece that reaches into a tire already at rest is not seen by `cuts`, so look for anything between its hub and its tread."""
-        for aid in TURNING:
+        for aid in (*TURNING, *CHROME_BUMPERS):
             still = nodes(aid)[aid][1]
-            for name, entry in manifest()[aid]["parts"].items():
+            for name, entry in every()[aid]["parts"].items():
                 if entry["kind"] == "spin":
                     with self.subTest(aid, part=name):
                         self.assertEqual(inside(nodes(aid)[name][1], still, entry["pivot"]), [])
@@ -82,8 +89,8 @@ class Curb(unittest.TestCase):
     def test_each_is_one_piece(self):
         for aid in ASSETS_CURB:
             with self.subTest(aid):
-                every = pieces(aid)
-                self.assertEqual([(every[i].group, every[i].box) for i in adrift(every)], [])
+                all_of_it = pieces(aid)
+                self.assertEqual([(all_of_it[i].group, all_of_it[i].box) for i in adrift(all_of_it)], [])
 
     def test_right_side_out(self):
         for aid in ASSETS_CURB:

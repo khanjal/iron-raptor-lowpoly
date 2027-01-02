@@ -124,23 +124,24 @@ def _roller_seat(p, far):
     block(p, STEEL, (-0.72, 0.42, 1.36), (0.72, 2.23, 1.42))
     for s in SIDES:
         for y in (0.52, 2.12):
-            rod(p, YELLOW, (s * 0.66, y, 1.40), (s * 0.66, y, 2.36), 0.026, n=3 if far else 5)
-    block(p, YELLOW, (-0.78, 0.38, 2.34), (0.78, 2.26, 2.40), cut=0.0 if far else 0.02)
-    block(p, BLACK, (-0.25, 1.42, 1.62), (0.25, 1.82, 1.70))
-    block(p, BLACK, (-0.25, 1.78, 1.68), (0.25, 1.86, 2.04))
-    block(p, STEEL, (-0.10, 1.50, 1.41), (0.10, 1.74, 1.63))
-    steering_wheel(p, far, (0.0, 0.98, 1.94), 0.20)
-    rod(p, STEEL, (0.0, 0.98, 1.94), (0.0, 0.72, 1.41), 0.020, n=3 if far else 5)
+            rod(p, YELLOW, (s * 0.66, y, 1.40), (s * 0.66, y, 2.88), 0.026, n=3 if far else 5)
+    block(p, YELLOW, (-0.78, 0.38, 2.86), (0.78, 2.26, 2.92), cut=0.0 if far else 0.02)
+    block(p, BLACK, (-0.25, 1.42, 1.76), (0.25, 1.82, 1.84))
+    block(p, BLACK, (-0.25, 1.78, 1.82), (0.25, 1.86, 2.24))
+    block(p, STEEL, (-0.10, 1.50, 1.41), (0.10, 1.74, 1.77))
+    steering_wheel(p, far, (0.0, 0.98, 2.06), 0.20)
+    rod(p, STEEL, (0.0, 0.98, 2.06), (0.0, 0.72, 1.41), 0.020, n=3 if far else 5)
     if far:
         return
     for x in (-0.34, -0.26, 0.32):
-        rod(p, STEEL, (x, 0.80, 1.41), (x, 0.90, 1.80), 0.010, n=4)
-        lib.lathe(p, BLACK, [(1.79, 0.022), (1.83, 0.022)], centre=(x, 0.90), n=6)
-    for s in SIDES:                   # two steps on each side
-        block(p, STEEL, (*sorted((s * 0.74, s * 0.90))[:1], 0.58, 0.44), (sorted((s * 0.74, s * 0.90))[1], 0.82, 0.47))
-        for y in (0.64, 0.78):
-            rod(p, STEEL, (s * 0.85, y, 0.45), (s * 0.85, y, 0.88), 0.012, n=4)
-        block(p, STEEL, (*sorted((s * 0.74, s * 0.90))[:1], 0.62, 0.86), (sorted((s * 0.74, s * 0.90))[1], 0.92, 0.89))
+        rod(p, STEEL, (x, 0.80, 1.41), (x, 0.90, 1.92), 0.010, n=4)
+        lib.lathe(p, BLACK, [(1.91, 0.022), (1.95, 0.022)], centre=(x, 0.90), n=6)
+    for s in SIDES:                   # a ladder of three steps on each side, 36 cm from one to the next
+        x = sorted((s * 0.74, s * 0.90))
+        for z in (0.36, 0.72, 1.07):
+            block(p, STEEL, (x[0], 0.50, z - 0.03), (x[1], 0.78, z))
+        for y in (0.53, 0.75):
+            rod(p, STEEL, (s * 0.87, y, 0.345), (s * 0.87, y, 1.06), 0.012, n=4)
 
 
 @pair(PIECES, "RoadRoller50s", "GV_RoadRoller_Fifties")
@@ -158,10 +159,10 @@ def road_roller(p, far):
     block(p, YELLOW, (-0.73, -1.80, 1.10), (0.73, -1.52, 1.22))
     block(p, STEEL, (-0.66, -0.94, 0.66), (0.66, 0.66, 0.92))                   # the floor of the motor, between the plates
     rod(p, STEEL, (0.0, -1.66, 1.20), (0.0, -1.66, 1.58), 0.11, n=5 if far else 10)
-    beam(p, YELLOW, [(-1.80, 1.48), (-1.30, 1.46), (-0.80, 1.20)], 0.16, 0.22)  # the gooseneck over the roll
     block(p, YELLOW, (-0.42, -0.96, 0.90), (0.42, 0.46, 1.60), cut=0.0 if far else 0.07)
+    picture_front(p, YELLOW, BLACK, strip(-0.32, 0.32, 1.38, 1.53))             # its grille, painted before the gooseneck is there
+    beam(p, YELLOW, [(-1.80, 1.48), (-1.30, 1.45), (-0.80, 1.12)], 0.16, 0.22)  # over the roll, into the frame under the grille
     block(p, BLACK, (-0.33, -0.975, 1.02), (0.33, -0.95, 1.10))
-    picture_front(p, YELLOW, BLACK, strip(-0.32, 0.32, 1.34, 1.52))
     for k in range(1 if far else 5):
         picture(p, YELLOW, BLACK, strip(-0.66, 0.02, 1.33, 1.51) if far else strip(-0.66 + 0.15 * k, -0.59 + 0.15 * k, 1.33, 1.51))
     rod(p, BLACK, (0.22, -0.40, 1.58), (0.22, -0.40, 2.04), 0.035, n=4 if far else 7)
@@ -194,13 +195,13 @@ def line_truck(p, far):
     edges = (-0.56, 0.28, 1.12, 1.96, 3.00)
     for a, b in zip(edges, edges[1:]):                                          # a door each, drawn by its seam
         if far:
-            picture(p, GREEN, BLACK, strip(b - 0.02, b + 0.02, 1.18, 1.78))
+            picture(p, GREEN, BLACK, strip(b - 0.02, b + 0.02, 1.18, 1.78), outer=True)
             continue
-        picture(p, GREEN, BLACK, strip(a + 0.04, b - 0.04, 1.18, 1.78))
-        picture(p, BLACK, GREEN, strip(a + 0.055, b - 0.055, 1.195, 1.765))
+        picture(p, GREEN, BLACK, strip(a + 0.04, b - 0.04, 1.18, 1.78), outer=True)
+        picture(p, BLACK, GREEN, strip(a + 0.055, b - 0.055, 1.195, 1.765), outer=True)
         for s in SIDES:
             p.box(CHROME, (s * 1.045, b - 0.14, 1.50), (0.035, 0.05, 0.10))
-    picture(p, GREEN, CREAM, strip(-0.54, 3.00, 1.80, 1.835))
+    picture(p, GREEN, CREAM, strip(-0.54, 3.00, 1.80, 1.835), outer=True)
     _reel(p, far, (0.0, 1.42, 1.66), 0.52, 0.42)
     rod(p, STEEL, (-0.64, 1.42, 1.66), (0.64, 1.42, 1.66), 0.035, n=3 if far else 6)
     for s in SIDES:                   # the derrick: two legs on the lockers' rear ends that meet over the cab
@@ -210,8 +211,10 @@ def line_truck(p, far):
         rod(p, STEEL, (s * 0.64, -0.48, 1.84), (s * 0.14, -0.48, 2.455), 0.026, n=3 if far else 5)
     rod(p, STEEL, (-0.20, -0.48, 2.44), (0.20, -0.48, 2.44), 0.030, n=3 if far else 5)
     for y in (-0.20, 2.40):           # a rack on the right with the ladder
-        rod(p, STEEL, (-0.96, y, 1.84), (-0.96, y, 2.42), 0.022, n=3 if far else 5)
-    ladder(p, far, WOOD, -0.96, (-0.70, 2.95), (2.02, 2.36), 10)
+        rod(p, STEEL, (-0.92, y, 1.84), (-0.92, y, 2.42), 0.022, n=3 if far else 5)
+    for y in (-0.20, 2.40):           # it stands on a peg and leans on the posts
+        rod(p, STEEL, (-0.91, y, 1.972), (-1.03, y, 1.972), 0.020, n=3 if far else 5)
+    ladder(p, far, WOOD, -0.965, (-0.70, 2.95), (2.02, 2.36), 10)
     beacon(p, far, AMBER, 0.42, -1.00, 2.12)
     block(p, STEEL, (-0.95, 2.98, 0.66), (0.95, 3.065, 1.04))
     if far:
@@ -219,7 +222,7 @@ def line_truck(p, far):
     block(p, STEEL, (-0.60, 3.04, 0.50), (0.60, 3.34, 0.56))                     # a step
     for s in SIDES:
         rod(p, STEEL, (s * 0.50, 3.05, 0.70), (s * 0.50, 3.10, 0.54), 0.02, n=4)
-    picture_back(p, GREEN, WHITE, strip(0.70, 0.94, 1.30, 1.42))
+    p.box(WHITE, (0.82, 3.066, 1.36), (0.24, 0.024, 0.12))                       # the plate
     for k in range(2):                # coils of wire lying on the left locker
         lib.lathe(p, "copper" if k % 2 else BLACK, [(1.855, 0.18), (1.92, 0.18), (1.92, 0.11), (1.855, 0.11)], centre=(0.82, 0.10 + 0.44 * k), n=8, wrap=True)
     return p

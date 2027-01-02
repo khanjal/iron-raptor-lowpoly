@@ -26,7 +26,7 @@ def _box_walls(p, far):
     rings = [ring(0.22, -0.70, -0.10, 0.34), ring(0.31, -0.80, -0.04, 0.88), ring(0.285, -0.775, -0.065, 0.88), ring(0.20, -0.68, -0.12, 0.38)]
     lib.skin(p, TEAL, rings)
     block(p, WOOD, (-0.235, -0.30, 0.54), (0.235, -0.085, 0.57))
-    picture(p, TEAL, WHITE, strip(-0.66, -0.18, 0.56, 0.66))
+    picture(p, TEAL, WHITE, strip(-0.66, -0.18, 0.56, 0.66), outer=True)
 
 
 @pair(PIECES, "CargoBike", "GV_CargoBike")
@@ -120,7 +120,8 @@ def moped(p, far):
         return p
     for s in SIDES:
         rod(p, CHROME, (s * 0.20, -0.33, 1.01), (s * 0.27, -0.38, 1.17), 0.007, n=4)
-        lib.lathe(p, BLACK, [(-0.395, 0.050), (-0.375, 0.056), (-0.365, 0.040)], centre=(s * 0.275, 1.20), axis="y", n=8)
+        lib.lathe(p, BLACK, [(-0.395, 0.050), (-0.375, 0.056), (-0.365, 0.048)], centre=(s * 0.275, 1.20), axis="y", n=8)
+        lib.lathe(p, CHROME, [(-0.367, 0.040), (-0.361, 0.040)], centre=(s * 0.275, 1.20), axis="y", n=8)
         p.box(AMBER, (s * 0.165, -0.468, 0.80), (0.045, 0.06, 0.07))
     block(p, WHITE, (-0.085, 0.885, 0.40), (0.085, 0.905, 0.51))
     rod(p, STEEL, (0, 0.80, 0.56), (0, 0.895, 0.47), 0.012, n=4)
@@ -139,10 +140,10 @@ def _lockers(p, far):
             block(p, WHITE, (x[0], y0, 0.60), (x[1], y1, 1.05))
     for a, b in zip(edges, edges[1:]):
         if far:
-            picture(p, WHITE, GREY, strip(b - 0.02, b + 0.02, 1.08, 1.50))
+            picture(p, WHITE, GREY, strip(b - 0.02, b + 0.02, 1.08, 1.50), outer=True)
             continue
-        picture(p, WHITE, BLACK, strip(a + 0.04, b - 0.04, 1.08, 1.50))
-        picture(p, BLACK, WHITE, strip(a + 0.055, b - 0.055, 1.095, 1.485))
+        picture(p, WHITE, BLACK, strip(a + 0.04, b - 0.04, 1.08, 1.50), outer=True)
+        picture(p, BLACK, WHITE, strip(a + 0.055, b - 0.055, 1.095, 1.485), outer=True)
         for s in SIDES:
             p.box(BLACK, (s * 1.055, b - 0.13, 1.30), (0.03, 0.10, 0.05))
 
@@ -160,7 +161,7 @@ def _boom(p, far):
     rod(p, STEEL, (-0.21, -1.70, 2.72), (0.21, -1.70, 2.72), 0.05, n=4 if far else 8)
     beam(p, WHITE, [(-1.80, 2.72), (0.50, 2.70)], 0.125, 0.22)
     beam(p, ORANGE, [(0.44, 2.70), (2.66, 2.68)], 0.095, 0.17)                    # the part that does not conduct
-    ram(p, far, (0.0, 0.66, 1.72), (0.0, -0.30, 2.18), 0.055)
+    ram(p, far, (0.0, 0.89, 1.60), (0.0, -0.30, 2.18), 0.055)
     block(p, GREY, (-0.10, 2.58, 2.24), (0.10, 2.78, 2.78))
     _bucket(p, far)
     rod(p, STEEL, (-0.34, -0.68, 2.10), (0.34, -0.68, 2.10), 0.035, n=3 if far else 6)                                   # the rest behind the cab
@@ -195,7 +196,7 @@ def bucket_truck(p, far):
     _lockers(p, far)
     _boom(p, far)
     beacon(p, far, AMBER, 0.62, -1.20, 2.03)
-    picture(p, WHITE, ORANGE, strip(-0.70, 2.62, 1.515, 1.56))
+    picture(p, WHITE, ORANGE, strip(-0.70, 2.62, 1.515, 1.56), outer=True)
     if far:
         return p
     for s in SIDES:                   # feet that come down when the arm goes up, folded

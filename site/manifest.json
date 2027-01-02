@@ -244724,7 +244724,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 592,
+   "triangles": 560,
    "size": [
     0.668,
     1.078,
@@ -244795,7 +244795,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1412,
+   "triangles": 1380,
    "size": [
     0.671,
     1.097,
@@ -252083,7 +252083,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1032,
+   "triangles": 952,
    "size": [
     2.19,
     3.094,
@@ -252153,7 +252153,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2064,
+   "triangles": 1988,
    "size": [
     2.16,
     3.094,
@@ -252299,10 +252299,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 518,
+   "triangles": 516,
    "size": [
     1.56,
-    2.4,
+    2.92,
     4.43
    ],
    "glb": "models/GV_RoadRoller_FiftiesFar_01.glb",
@@ -252413,10 +252413,10 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1886,
+   "triangles": 1908,
    "size": [
     1.8,
-    2.4,
+    2.92,
     4.43
    ],
    "glb": "models/GV_RoadRoller_Fifties_01.glb",
@@ -260020,7 +260020,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1236,
+   "triangles": 1292,
    "size": [
     0.703,
     1.256,
@@ -268721,7 +268721,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1094,
+   "triangles": 942,
    "size": [
     2.13,
     2.84,
@@ -268788,7 +268788,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2980,
+   "triangles": 2652,
    "size": [
     2.39,
     2.84,
@@ -269555,7 +269555,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1030,
+   "triangles": 894,
    "size": [
     2.09,
     2.68,
@@ -269632,7 +269632,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 3291,
+   "triangles": 2940,
    "size": [
     2.29,
     2.68,

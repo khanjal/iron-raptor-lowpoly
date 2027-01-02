@@ -218,7 +218,7 @@ def _bumpers(p, far, plan, front, back):
         half = half_at(plan, y)
         if chrome and not far:
             room = min(abs(y - axle) for axle in plan.axles) - plan.radius - tall / 2 - 0.03
-            wrap = min(0.32, room)    # its ends stop before the tire
+            wrap = max(0.0, min(0.32, room))    # its ends stop before the tire
             side = half_at(plan, y - way * (wrap + 0.03))
             path = era.both([(side - 0.01, y - way * wrap, z), (half + 0.03, y + way * 0.02, z), (half * 0.7, y + way * 0.09, z), (0.0, y + way * 0.11, z)])
             sweep(p, CHROME, path, tall / 2, n=4)
