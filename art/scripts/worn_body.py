@@ -113,7 +113,7 @@ def gold_chain():
     return p
 
 
-def link(p, colour, start, end, on_edge, wide=.0042, thin=.0016, lap=.12):
+def link(p, colour, start, end, on_edge, wide=.0042, thin=.0018, lap=.30):
     """A long flat bead from one stop to the next and a little past both. It lies on the body (out is the way off it), or stands on its edge."""
     run = (end - start) * lap
     start, end = start - run, end + run
