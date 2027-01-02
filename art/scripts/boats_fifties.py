@@ -7,8 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from boat_kit import both_sides, disc, end_windows, funnel, house, hull, lamps_of_way, railing, side_windows, tires
-from traffic_kit import SIDES, block, pair, picture, rod, strip, sweep
+from boat_kit import both_sides, disc, door, end_windows, funnel, house, hull, lamps_of_way, railing, side_windows, tires
+from traffic_kit import SIDES, block, pair, picture, picture_back, rod, strip, sweep
 
 PIECES, _piece = lib.registry()
 RED, CREAM, GREEN, BROWN, WOOD, GREY, BLACK, STEEL, WHITE = ("barn_red", "enamel_cream", "roof_green", "leather_brown", "wood_light", "wood_grey", "black", "metal_dark",
@@ -23,7 +23,8 @@ def steam_tug(p, far):
     house(p, RED, 2.25, (-6.6, 6.4), (1.45, 4.05), CREAM)
     house(p, CREAM, 1.60, (-6.3, -3.2), (4.05, 6.35), RED, 0.16)
     side_windows(p, far, CREAM, (-6.1, -3.4), (5.05, 5.95), 3)
-    end_windows(p, far, CREAM, 1.45, (5.05, 5.95), 3)
+    end_windows(p, far, CREAM, 1.45, (5.05, 5.95), 3, "f")
+    picture_back(p, CREAM, "glass", strip(-1.35, 0.35, 5.05, 5.95))
     block(p, CREAM, (-1.10, -2.6, 4.05), (1.10, 4.6, 4.75))
     funnel(p, far, BLACK, (0.0, 0.2), 0.78, (4.10, 9.2), CREAM)
     rod(p, WOOD, (0, -2.95, 4.1), (0, -2.95, 10.4), 0.09, n=4 if far else 6)
@@ -35,6 +36,8 @@ def steam_tug(p, far):
     if far:
         picture(p, RED, "glass", strip(-5.6, 5.6, 2.95, 3.35))
         return p
+    door(p, CREAM, (-0.45, 6.4, 1.55), (0.45, 6.4, 3.55))                         # from the after deck into the house
+    door(p, WOOD, (0.62, -3.2, 4.03), (1.28, -3.2, 6.0))                          # from its roof into the wheelhouse
     for k in range(7):                                                          # portholes
         picture(p, RED, CREAM, disc(8, 0.36, (-5.4 + 1.8 * k, 3.1)))
         picture(p, CREAM, "glass", disc(8, 0.27, (-5.4 + 1.8 * k, 3.1)))
@@ -61,11 +64,11 @@ def steam_ferry(p, far):
     side_windows(p, far, CREAM, (-11.8, 11.8), (3.10, 4.40), 10, 0.7)
     house(p, CREAM, 3.9, (-10.0, 10.0), (5.55, 8.05), GREEN, 0.5)
     side_windows(p, far, CREAM, (-9.2, 9.2), (6.45, 7.45), 11, 0.5)
-    end_windows(p, far, CREAM, 3.3, (6.45, 7.45), 4)
+    end_windows(p, far, CREAM, 3.3, (6.45, 7.45), 5, door=True)
     for way in (-1, 1):
         ys = sorted((way * 9.2, way * 6.4))
         house(p, CREAM, 1.4, ys, (8.15, 10.35), GREEN, 0.18)
-        side_windows(p, far, CREAM, (ys[0] + 0.25, ys[1] - 0.25), (9.15, 9.95), 2)
+        side_windows(p, far, CREAM, sorted((way * 7.45, way * 8.95)), (9.15, 9.95), 2)
         end_windows(p, far, CREAM, 1.2, (9.15, 9.95), 3)
         for s in SIDES:
             rod(p, CREAM, (s * 4.4, way * 14.6, 1.85), (s * 4.4, way * 14.6, 5.3), 0.14, n=4)
@@ -80,7 +83,10 @@ def steam_ferry(p, far):
         for y in (-4.0, 4.0):                                                   # lifeboats on the roof
             lib.skin(p, WHITE, [[(s * 3.0 + x, y + d, 8.13 + z) for x, z in ((0.28 * k, 0.0), (0.62 * k, 0.62), (-0.62 * k, 0.62), (-0.28 * k, 0.0))] for d, k in ((-1.9, 0.25), (-1.1, 1.0), (1.1, 1.0), (1.9, 0.25))])
     for way in (-1, 1):
-        block(p, WOOD, (-0.5, way * 10.0 - 0.04, 5.53), (0.5, way * 10.0 + 0.04, 7.55))                                   # a door to the gallery
+        door(p, WOOD, (-0.5, way * 10.0, 5.53), (0.5, way * 10.0, 7.55))          # to the gallery
+        for s in SIDES:
+            door(p, WOOD, (s * 3.8 - 0.45, way * 13.0, 1.83), (s * 3.8 + 0.45, way * 13.0, 3.95))                          # from the car deck to the cabins
+            door(p, WOOD, (s * 1.4, way * 6.92 - 0.33, 8.13), (s * 1.4, way * 6.92 + 0.33, 9.98))                          # into the wheelhouse
         rod(p, WOOD, (0, way * 5.9, 8.1), (0, way * 5.9, 12.4), 0.07, n=5)
         lib.sweep(p, STEEL, [(s * 3.3, way * 17.4, 2.9) for s in SIDES], 0.04, n=3)                                     # the chain across each end
         for s in SIDES:
@@ -135,6 +141,7 @@ def sand_barge(p, far):
         for y in (-15.6, 12.6):
             rod(p, BLACK, (s * 3.9, y, 1.7), (s * 3.9, y, 2.3), 0.2, n=4 if far else 6)
     if not far:
+        door(p, GREY, (-0.42, 13.2, 1.68), (0.42, 13.2, 3.55))
         picture(p, "rust_dark", BLACK, strip(-16.0, 16.0, 1.25, 1.50))
         rod(p, STEEL, (0.8, 15.2, 4.0), (0.8, 15.2, 5.0), 0.12, n=6)
     return p

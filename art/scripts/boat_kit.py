@@ -54,12 +54,15 @@ def spread(y0, y1, count, gap):
 def side_windows(p, far, wall, ys, zs, count, gap=0.25, glass=GLASS):
     """Windows in both side walls; one long band for far off."""
     for y0, y1 in spread(*ys, 1 if far else count, gap):
-        picture(p, wall, glass, strip(y0, y1, *zs))
+        picture(p, wall, glass, strip(y0, y1, *zs), outer=True)
 
 
-def end_windows(p, far, wall, half, zs, count, ends="fb", gap=0.15, glass=GLASS):
-    """The same in the front (f) and back (b) walls."""
-    for x0, x1 in spread(-half, half, 1 if far else count, gap):
+def end_windows(p, far, wall, half, zs, count, ends="fb", gap=0.15, glass=GLASS, door=False):
+    """The same in the front (f) and back (b) walls. door = leave out the middle one of an odd count: a door goes there."""
+    panes = spread(-half, half, 1 if far else count, gap)
+    if door and not far:
+        del panes[count // 2]
+    for x0, x1 in panes:
         if "f" in ends:
             picture_front(p, wall, glass, strip(x0, x1, *zs))
         if "b" in ends:
@@ -110,11 +113,26 @@ def both_sides(path):
     return [(-x, y, z) for x, y, z in reversed(path)] + list(path)
 
 
+def hoop(p, colour, at, radius, thick):
+    """A ring that hangs flat against a side: a tire, a life ring."""
+    x, y, z = at
+    lib.sweep(p, colour, [(x, y + b, z + c) for b, c in disc(8, radius - thick, (0.0, 0.0))], thick, n=4, closed=True)
+
+
 def tires(p, far, x, ys, z, radius=0.42):
     """Old tires hung along both sides as fenders."""
     for s in SIDES:
         for y in ys[::2] if far else ys:
-            lib.lathe(p, "rubber", [(s * x - 0.13, radius), (s * x + 0.13, radius)], centre=(y, z), axis="x", n=6 if far else 8)
+            if far:
+                lib.lathe(p, "rubber", [(s * x - 0.13, radius), (s * x + 0.13, radius)], centre=(y, z), axis="x", n=6)
+            else:
+                hoop(p, "rubber", (s * x, y, z), radius, 0.15)
+
+
+def door(p, colour, low, high):
+    """A door that stands 4 cm out of a wall on both of its faces. low, high = two corners; the wall is where they are the same."""
+    flat = [0.04 if abs(a - b) < 1e-6 else 0.0 for a, b in zip(low, high)]
+    block(p, colour, tuple(a - d for a, d in zip(low, flat)), tuple(b + d for b, d in zip(high, flat)))
 
 
 def lamps_of_way(p, x, y, z, size=0.16):

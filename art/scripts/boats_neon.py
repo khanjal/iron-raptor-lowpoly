@@ -28,7 +28,7 @@ def foil_ferry(p, far):
     lib.skin(p, WHITE, [[(w * 0.62, y, 1.55 + lift), (w, y, 2.2 + lift * 0.5), (w, y, top), (-w, y, top), (-w, y, 2.2 + lift * 0.5), (-w * 0.62, y, 1.55 + lift)] for y, w, lift, top in body])
     cabin = [(-8.6, 1.7, 2.66, 1.6, 2.72), (-6.0, 2.3, 2.80, 1.9, 4.50), (7.2, 2.4, 2.90, 2.0, 4.70), (8.8, 2.3, 2.90, 1.9, 3.4)]
     lib.skin(p, WHITE, [[(w0, y, z0), (-w0, y, z0), (-w1, y, z1), (w1, y, z1)] for y, w0, z0, w1, z1 in cabin])
-    side_windows(p, far, WHITE, (-5.6, 6.9), (3.15, 4.20), 5, 0.20, PANE)
+    side_windows(p, far, WHITE, (-5.6, 5.5), (3.15, 4.20), 4, 0.20, PANE)
     slanted_pane(p, (1.42, -8.1, 3.062), (1.68, -6.25, 4.329))
     _edge(p, far, CYAN, [(y, w, top) for y, w, _, top in body], 0.16)
     for s in SIDES:
@@ -44,8 +44,8 @@ def foil_ferry(p, far):
         return p
     for s in SIDES:
         rod(p, STEEL, (s * 1.0, 5.6, 4.6), (s * 1.0, 6.1, 5.5), 0.04, n=4)
-        picture(p, WHITE, SHELL, strip(7.0, 8.0, 3.05, 3.15), (s,))
     rod(p, STEEL, (-1.0, 6.1, 5.5), (1.0, 6.1, 5.5), 0.04, n=4)
+    picture(p, WHITE, SHELL, strip(5.95, 6.80, 3.0, 4.28))                      # a door on each side
     block(p, CYAN, (-1.0, 3.0, 4.85), (1.0, 3.08, 4.90))
     return p
 
@@ -100,7 +100,7 @@ def junk(p, far):
     _edge(p, far, VIOLET, [(y, x, h + 0.5) for y, x, h in rows], 0.35, 0.03, 0.06)
     house(p, WOOD, 2.0, (4.4, 9.6), (1.9, 4.7), RED, 0.35)
     side_windows(p, far, WOOD, (4.8, 9.2), (3.55, 4.30), 4, 0.25, WARM)
-    end_windows(p, far, WOOD, 1.6, (3.55, 4.30), 3, "b", glass=AMBER)
+    end_windows(p, far, WOOD, 1.6, (3.55, 4.30), 3, "b", glass=WARM)
     lamps_of_way(p, 1.92, -8.95, 2.94, 0.15)
     _sail(p, far, -6.8, 3.4, 5.0, 3.6)
     _sail(p, far, -0.6, 3.6, 8.6, 6.0)

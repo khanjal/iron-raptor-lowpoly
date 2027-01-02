@@ -7,12 +7,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
-from boat_kit import both_sides, dome, end_windows, house, hull, lamps_of_way, railing, side_windows, slanted_pane
-from traffic_kit import SIDES, block, pair, picture, picture_back, rod, strip, sweep
+from boat_kit import both_sides, dome, door, end_windows, hoop, house, hull, lamps_of_way, railing, side_windows, slanted_pane
+from traffic_kit import SIDES, block, pair, picture, picture_back, picture_front, rod, strip, sweep
 
 PIECES, _piece = lib.registry()
-WHITE, NAVY, TEAL, YELLOW, BLACK, STEEL, GALV, DECK, GREY, RED = ("enamel_white", "navy", "trailer_teal", "banana_yellow", "black", "metal_dark", "metal_galv", "wood_grey",
-                                                                "siding_grey", "label_red")
+WHITE, NAVY, TEAL, YELLOW, BLACK, STEEL, GALV, DECK, GREY = ("enamel_white", "navy", "trailer_teal", "banana_yellow", "black", "metal_dark", "metal_galv", "wood_grey",
+                                                                "siding_grey")
 
 
 @pair(PIECES, "TourBoat", "GV_TourBoat")
@@ -27,10 +27,10 @@ def tour_boat(p, far):
     for s in SIDES:
         rod(p, WHITE, (s * 3.0, 14.1, 1.38), (s * 3.0, 14.1, 3.75), 0.07, n=4)
     house(p, WHITE, 1.35, (-7.0, -4.8), (3.90, 5.55), TEAL)
-    side_windows(p, far, WHITE, (-6.8, -5.0), (4.55, 5.30), 2)
+    side_windows(p, far, WHITE, (-6.8, -5.8), (4.55, 5.30), 1)
     end_windows(p, far, WHITE, 1.2, (4.55, 5.30), 2)
     lamps_of_way(p, 1.45, -6.4, 5.72)
-    railing(p, far, GALV, [(3.35, -4.6, 3.90), (3.35, 14.2, 3.90), (-3.35, 14.2, 3.90), (-3.35, -4.6, 3.90)], 0.95)
+    railing(p, far, GALV, both_sides([(1.38, -4.86, 3.90), (3.35, -4.86, 3.90), (3.35, 14.2, 3.90), (0.0, 14.2, 3.90)][::-1]), 0.95)
     for y in ((-2.6, 1.4, 5.4, 9.4) if far else [-3.2 + 1.45 * k for k in range(11)]):       # benches on both sides of an aisle
         deep = 1.6 if far else 0.45
         for s in SIDES:
@@ -41,13 +41,14 @@ def tour_boat(p, far):
     if far:
         return p
     block(p, "office_dark", (-0.48, 13.16, 1.38), (0.48, 13.24, 3.45))          # the door to the after deck
-    block(p, "office_dark", (-0.45, -4.72, 3.90), (0.45, -3.50, 3.94))          # the stairs down, with a rail round them
-    railing(p, far, GALV, [(0.45, -4.74, 3.92), (0.45, -3.46, 3.92), (-0.45, -3.46, 3.92), (-0.45, -4.74, 3.92)], 0.9)
+    block(p, "office_dark", (-0.45, -4.72, 3.90), (0.45, -3.50, 3.94))          # the stairs down, open to the aisle
+    railing(p, far, GALV, [(0.45, -3.46, 3.92), (0.45, -4.74, 3.92), (-0.45, -4.74, 3.92), (-0.45, -3.46, 3.92)], 0.9)
     rod(p, WHITE, (0, -5.0, 5.6), (0, -5.0, 6.7), 0.05, n=5)
     rod(p, WHITE, (-0.5, -5.0, 6.4), (0.5, -5.0, 6.4), 0.03, n=4)
     for s in SIDES:
         rod(p, STEEL, (s * 1.2, -11.2, 1.5), (s * 1.2, -11.2, 1.95), 0.10, n=5)
-        lib.lathe(p, "basket_orange", [(s * 3.36, 0.30), (s * 3.44, 0.30)], centre=(-2.4, 4.35), axis="x", n=8)                 # a life ring on the railing
+        hoop(p, "basket_orange", (s * 3.40, -2.4, 4.42), 0.36, 0.07)            # a life ring on the railing
+        door(p, "office_dark", (s * 1.35, -5.6, 3.88), (s * 1.35, -4.95, 5.35))  # into the wheelhouse
     return p
 
 
@@ -63,7 +64,8 @@ def police_boat(p, far):
     top = [(1.25, -1.90, 2.95), (-1.25, -1.90, 2.95), (-1.25, 1.2, 2.95), (1.25, 1.2, 2.95)]
     lib.skin(p, WHITE, [rings[0], top])
     side_windows(p, far, WHITE, (-1.60, 0.95), (1.95, 2.70), 2, 0.18)
-    end_windows(p, far, WHITE, 1.15, (1.95, 2.72), 3, gap=0.10)
+    end_windows(p, far, WHITE, 1.15, (1.95, 2.72), 3, gap=0.10, door=True)
+    picture_front(p, WHITE, "glass", strip(-0.35, 0.35, 1.95, 2.72))
     block(p, "truck_blue", (-1.40, -2.15, 2.93), (1.40, 1.45, 3.05))
     for s in SIDES:
         rod(p, WHITE, (s * 1.15, 1.0, 3.0), (s * 1.0, 1.35, 3.85), 0.06, n=4)
@@ -74,11 +76,21 @@ def police_boat(p, far):
     lamps_of_way(p, 1.20, -1.95, 3.10, 0.12)
     if far:
         return p
+    door(p, "truck_blue", (-0.33, 1.2, 1.26), (0.33, 1.2, 2.72))
     block(p, "glow_cyan", (-0.55, -0.9, 3.03), (0.55, -0.72, 3.14))             # lamps over the cabin, which do not flash
     railing(p, far, GALV, both_sides([(0.10, -5.35, 1.72), (0.80, -4.75, 1.58), (1.42, -3.4, 1.40)]), 0.55, 1.4)
     rod(p, BLACK, (0.7, 1.35, 3.85), (0.7, 1.35, 5.3), 0.012, n=3)
     block(p, GREY, (-0.8, 2.4, 0.78), (0.8, 3.1, 1.25), cut=0.04)
     return p
+
+
+def _taxi_benches(p, far):
+    for y in (-1.6, 1.2, 3.4) if far else (-1.9, -0.9, 0.1, 1.1, 2.1, 3.1, 4.1):
+        for s in SIDES:
+            x = sorted((s * 1.60, s * 0.35))
+            block(p, "truck_blue", (x[0], y, 0.72), (x[1], y + 0.42, 1.18))
+            if not far:
+                block(p, "truck_blue", (x[0], y + 0.34, 1.16), (x[1], y + 0.42, 1.62))
 
 
 @pair(PIECES, "WaterTaxi", "GV_WaterTaxi")
@@ -93,13 +105,7 @@ def water_taxi(p, far):
             rod(p, WHITE, (s * 1.66, y, 0.75), (s * 1.66, y, 2.65), 0.05, n=4)
     lib.skin(p, "glass", [[(-1.55, y0, 1.15), (1.55, y0, 1.15), (1.55, y1, 2.64), (-1.55, y1, 2.64)] for y0, y1 in ((-3.95, -3.50), (-3.91, -3.46))])
     block(p, WHITE, (-1.58, -4.0, 0.78), (1.58, -3.4, 1.20))
-    for y in ((-1.6, 1.2, 3.4) if far else (-1.9, -0.9, 0.1, 1.1, 2.1, 3.1, 4.1)):
-        block(p, "truck_blue", (-1.60, y, 0.72), (-0.35, y + 0.42, 1.18))
-        block(p, "truck_blue", (0.35, y, 0.72), (1.60, y + 0.42, 1.18))
-        if not far:
-            for s in SIDES:
-                x = sorted((s * 1.60, s * 0.35))
-                block(p, "truck_blue", (x[0], y + 0.34, 1.16), (x[1], y + 0.42, 1.62))
+    _taxi_benches(p, far)
     lamps_of_way(p, 1.60, -3.3, 2.84, 0.12)
     if far:
         return p
@@ -126,9 +132,12 @@ def cabin_cruiser(p, far):
         rod(p, WHITE, (s * 1.25, 3.45, 1.15), (s * 1.25, 3.45, 2.76), 0.05, n=4)
     block(p, WHITE, (-1.35, -1.0, 2.84), (1.35, -0.7, 3.42))
     lamps_of_way(p, 1.27, -1.14, 2.91, 0.11)
-    lib.skin(p, "screen", [[(-1.20, y, 3.40), (1.20, y, 3.40), (1.05, y + 0.22, 3.82), (-1.05, y + 0.22, 3.82)] for y in (-0.92, -0.88)])
+    lib.skin(p, "glass", [[(-1.20, y, 3.40), (1.20, y, 3.40), (1.05, y + 0.22, 3.82), (-1.05, y + 0.22, 3.82)] for y in (-0.92, -0.88)])
     block(p, "fabric_blue", (-1.05, 0.5, 2.84), (1.05, 1.0, 3.30))
-    slanted_pane(p, (1.08, -2.72, 1.90), (0.92, -1.45, 2.61))
+    slanted_pane(p, (1.08, -2.72, 1.90), (0.92, -1.45, 2.61), "glass")
+    for s in SIDES:                                                             # the cockpit's sides and back, with a gate
+        block(p, WHITE, (min(s * 1.50, s * 1.64), 2.30, 1.10), (max(s * 1.50, s * 1.64), 5.05, 1.68))
+    block(p, WHITE, (-1.52, 4.93, 1.10), (0.75, 5.05, 1.68))
     block(p, DECK, (-1.5, 5.1, 0.35), (1.5, 6.0, 0.47))
     for s in SIDES:
         rod(p, WHITE, (s * 1.15, 2.6, 2.84), (s * 1.0, 2.95, 4.15), 0.07, n=4)
@@ -138,7 +147,7 @@ def cabin_cruiser(p, far):
         return p
     railing(p, far, GALV, both_sides([(0.05, -5.70, 1.82), (0.86, -4.8, 1.70), (1.45, -3.2, 1.50), (1.70, -1.0, 1.34)]), 0.55, 1.5)
     block(p, "fabric_blue", (-1.05, 0.92, 3.28), (1.05, 1.0, 3.62))
-    picture_back(p, WHITE, "screen", strip(-0.55, 0.55, 1.28, 2.60))
+    picture_back(p, WHITE, "glass", strip(-0.55, 0.55, 1.28, 2.60))
     for x in (0.80, 1.16):                                                      # the ladder to the roof
         rod(p, GALV, (x, 3.95, 1.18), (x, 3.56, 3.35), 0.025, n=3)
     for k in range(1, 6):
@@ -148,14 +157,8 @@ def cabin_cruiser(p, far):
     return p
 
 
-@pair(PIECES, "ContainerBarge", "GV_ContainerBarge")
-def container_barge(p, far):
-    """A river barge stacked with containers in two layers. It has no engine: a tug moves it."""
-    hull(p, ("barn_red", NAVY, GREY), [(-24.0, 4.0, 2.0), (-22.0, 5.2, 1.7), (22.5, 5.2, 1.7), (24.0, 4.6, 1.9)], flare=0.05)
-    for s in SIDES:
-        x = sorted((s * 5.15, s * 4.95))
-        block(p, NAVY, (x[0], -20.0, 1.65), (x[1], 20.0, 2.45))
-    lamps_of_way(p, 5.05, -19.7, 2.54, 0.22)
+def _stacks(p):
+    """Containers four abreast in three rows, one or two high."""
     colors = ("rust", TEAL, "truck_blue", GREY, "roof_green", "basket_orange", YELLOW, "barn_red")
     long, wide, tall = 12.0, 2.42, 2.60                                         # 40 foot boxes, four abreast
     for row in range(3):
@@ -166,6 +169,17 @@ def container_barge(p, far):
             for level in range(high):
                 colour = colors[(row * 5 + lane * 3 + level * 2) % len(colors)]
                 block(p, colour, (x, y, 1.68 + level * tall), (x + wide, y + long, 1.68 + (level + 1) * tall - 0.03 * (level == 0) * (high == 1)))
+
+
+@pair(PIECES, "ContainerBarge", "GV_ContainerBarge")
+def container_barge(p, far):
+    """A river barge stacked with containers in two layers. It has no engine: a tug moves it."""
+    hull(p, ("barn_red", NAVY, GREY), [(-24.0, 4.0, 2.0), (-22.0, 5.2, 1.7), (22.5, 5.2, 1.7), (24.0, 4.6, 1.9)], flare=0.05)
+    for s in SIDES:
+        x = sorted((s * 5.15, s * 4.95))
+        block(p, NAVY, (x[0], -20.0, 1.65), (x[1], 20.0, 2.45))
+    lamps_of_way(p, 5.05, -19.7, 2.54, 0.22)
+    _stacks(p)
     for s in SIDES:
         for y in (-21.0, 21.0):
             rod(p, BLACK, (s * 4.2, y, 1.7), (s * 4.2, y, 2.35), 0.2, n=4 if far else 6)

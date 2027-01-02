@@ -84,6 +84,7 @@ class Boats(unittest.TestCase):
                         across = [p[0] * way for name, tri in faces(one) if name == swatch for p in tri]
                         self.assertTrue(across, swatch)
                         self.assertGreater(min(across), 0)
+                        self.assertGreater(middle(one, swatch, 2), 0, "the lamps are ahead of the middle")
 
     def test_what_flies_has_lamps_at_its_ends_and_pods_that_tip_clear(self):
         for aid in FLYING:
