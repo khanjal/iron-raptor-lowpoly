@@ -1,6 +1,6 @@
 # The buildings of a city street
 
-A hundred and fifty-three buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, `sf_corners.py`, `vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`, `paris_grand.py`, `paris_river.py`, `london_river.py`, `london_city.py`, `tokyo_crossings.py`, `tokyo_landmarks.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
+A hundred and seventy-one buildings as shells, to stand in rows outside a window: ordinary city blocks, a small town's main street, and what makes a place read as New York, San Francisco, Las Vegas, Chicago, Tokyo, London or Paris. Scripts: `art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_chicago.py`, `city_abroad.py`, `ny_squares.py`, `ny_park_midtown.py`, `chicago_river.py`, `chicago_loop.py`, `sf_corners.py`, `vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`, `paris_grand.py`, `paris_river.py`, `london_river.py`, `london_city.py`, `tokyo_crossings.py`, `tokyo_landmarks.py`, `neighbours_abroad.py`, `neighbours_usa.py`, with the walls made by `facade_kit.py` and `landmark_kit.py`. Chicago's elevated railway is in `elevated.md`. Catalog: `tools/catalog_buildings.py`. Checks: `tests/test_city_buildings.py`.
 
 The library already has buildings to walk through (houses, a diner, a school, a hospital, a glass tower of 186,000 triangles). They are too heavy to stand by the dozen, so none of these has an inside. The four `Far` houses are new, lighter houses of the same kinds as the Cape Cod, colonial, foursquare and bungalow, not copies held to their outlines.
 
@@ -82,6 +82,8 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_WedgeBlock_01 | Wedge-shaped office block | 24.7 x 32.8 x 47.6 | 2,416 | brick | three-cornered plan with a blunt nose, paired windows, deep cornice, roof tank |
 | GB_NeedleTower_01 | Needle apartment tower | 22.1 x 20.1 x 215.4 | 3,432 | siding_grey | cut-cornered shaft that steps in twice, copper fins, open lantern, aerial |
 | GB_MidtownHotel_01 | Brick hotel with roof sign | 27.8 x 24.2 x 57.4 | 2,800 | log | two wings round a light court, stone base, lit canopy, word HOTEL on a roof frame |
+| GB_SetbackLoft_01 | Loft building with setbacks | 24.1 x 16.5 x 68.8 | 1,692 | tan_uniform | stone foot of two floors with a door and shops, brick piers over nine floors, two steps back, parapets, roof tank and hut |
+| GB_TwoStoryShops_01 | Low row of shops | 24.1 x 15.4 x 10.2 | 664 | fabric_brown | four shops with doors, blank boards and two awnings, showroom windows above, stepped parapet, back doors, air units |
 
 ### New York, at real corners
 
@@ -116,6 +118,8 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_BayFlats_01 | Corner flats with bay windows | 15.2 x 17.2 x 15.7 | 2,629 | stucco | corner store, three storeys of bays on two streets and the corner |
 | GB_StuccoRowHouse_01 | Stucco row house over a garage | 7.9 x 13.4 x 8.6 | 796 | pink | garage and tunnel entrance, wide window with balcony, strip of tile |
 | GB_FoldedTower_01 | Folded-front office tower | 27.0 x 27.0 x 139.2 | 3,412 | laminate | walls folded into square-fronted bays, one step in, dark ground floor |
+| GB_CornerStoreFlats_01 | Corner store with flats above | 9.5 x 15.2 x 12.8 | 1,668 | siding_green | shop with two fronts and a striped awning, house door, square bays to both streets, bracketed cornice, roof hut |
+| GB_BrickHotelFlats_01 | Brick apartment hotel | 15.1 x 17.7 x 27.6 | 3,132 | brick | ground floor with entrance canopy, two stacks of slanted bays, double windows behind a fire escape, blank sign on a steel frame on the roof, cornice, roof hut |
 
 ### Las Vegas
 
@@ -127,6 +131,9 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_DesertMotel_01 | Desert motel with sign | 33.8 x 17.5 x 12.6 | 1,364 | tile_blue | open galleries of doors, slanting office roof, roadside sign with an arrow |
 | GB_WeddingChapel_01 | Roadside wedding chapel | 9.1 x 13.4 x 11.8 | 980 | label_white | steep roof, belfry with bell, heart and neon edge, picket fence |
 | GB_StripSign_01 | Casino pylon sign | 10.2 x 4.2 x 33.2 | 852 | gold | frame round a screen, reader board, wings and star on top |
+| GB_ShopArcade_01 | Two-story shopping arcade | 31.5 x 20.6 x 12.6 | 850 | wallpaper | two floors, six square piers and a terrace before them, two towers with tiled caps, back doors, air units |
+| GB_CasinoHall_01 | Flat casino hall | 60.4 x 40.2 x 14.3 | 2,082 | stucco | front with gold fins, glass entrance, canopy for cars on four piers, blank sign, pale roof with twelve air units, walkways and four cooling towers behind a screen, loading doors |
+| GB_StripSlabHotel_01 | Plain hotel slab | 50.4 x 22.4 x 47.6 | 2,162 | label_white | glass lobby, canopy for cars, twelve floors of sixteen rooms between fins, colored stripe on the ends, blank sign on the roof |
 
 ### Chicago
 
@@ -255,6 +262,10 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_CornerKonbini_01 | Convenience store with flats above | 11.6 x 12.6 x 13.2 | 850 | siding_grey | lit striped fascia, balconies over it, pole sign, two vending machines |
 | GB_WoodenShophouse_01 | Wooden shophouse with tiled roof | 8.9 x 11.6 x 8.8 | 902 | fabric_brown | lattice fronts, cloth over the door, two tiled roofs, paper lantern |
 | GB_TokyoOffice_01 | Office tower with helipad | 28.1 x 22.6 x 99.2 | 2,214 | linen | bands of glass, dark lift strip, louvred plant floor, helipad with lamps |
+| GB_SignEdgeBuilding_01 | Narrow building with sign boxes | 8.1 x 16.6 x 31.7 | 1,150 | paint_white | shop and stair door, seven floors of band windows, seven blank sign boxes on arms, outside stair at the back, roof hut and air units |
+| GB_GlassSliver_01 | Narrow glass office building | 11.1 x 14.6 x 40.9 | 940 | porcelain | lobby, glass front in a dark frame between two fins, plain sides, set-back top floor with a terrace |
+| GB_SetbackFlats_01 | Narrow tiled flats that step back | 7.1 x 15.4 x 23.2 | 878 | wallpaper | parking space with a shutter, house door, four balconies, two terraces, outside stair at the back, water tank |
+| GB_WoodenShopRow_01 | Row of three old wooden shops | 19.6 x 10.9 x 8.1 | 1,212 | fabric_brown | three fronts of sliding glass doors with cloths, three plain lanterns, tiled lean-to, lattice windows, ribbed tiled roof |
 
 ### London
 
@@ -266,6 +277,10 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_CornerPub_01 | Corner pub | 11.7 x 12.6 x 16.1 | 2,261 | fabric_red | glazed green ground floor with pillars, hanging sign, flower baskets, corner turret |
 | GB_LondonMansionBlock_01 | Red-brick mansion block | 20.4 x 15.4 x 23.9 | 2,534 | flannel | two bays with gables, stone bands, balconies over the doorway, tiled roof |
 | GB_LondonGlassTower_01 | Leaning glass office tower | 30.7 x 26.5 x 142.0 | 2,442 | paint_white | front that leans back, steel crosses on the sides, plant top |
+| GB_BrickOffices_01 | Victorian brick offices with gables | 20.0 x 15.8 x 26.1 | 1,384 | brick | stone ground floor with shops, five bays of paired windows with stone bands, two gables with a window each, slate roof, two chimneys |
+| GB_StoneCornerOffices_01 | Pale stone offices on a corner | 20.7 x 16.9 x 28.5 | 1,557 | linen | ground floor with a corner door, flat piers, cornice, slate roof with dormers, lead dome on the cut corner, chimney |
+| GB_SixtiesOffices_01 | Plain concrete office block | 24.1 x 17.2 x 31.4 | 1,342 | concrete | shops under a flat canopy, seven floors of windows over blue panels between ribs, one window a floor at each end, plant room |
+| GB_BrickWharf_01 | Old river warehouse | 22.0 x 18.4 x 22.0 | 1,910 | tan_uniform | two fronts of six small windows a floor round a column of loading doors with platforms and a hoist, two slate roofs between brick gables |
 
 ### Paris
 
@@ -275,6 +290,9 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 | GB_HaussmannCorner_01 | Corner apartment house with dome and café | 19.5 x 19.5 x 29.7 | 4,755 | stucco | the same on two streets round a cut corner with a dome, café awning and tables |
 | GB_OldParisHouse_01 | Old plaster house with shutters | 6.2 x 11.2 x 21.6 | 822 | egg_white | wooden café front, shutters, tiled roof with one dormer, lamp on a bracket |
 | GB_ParisModernFlats_01 | Round-cornered white flats | 16.5 x 13.8 x 24.8 | 3,400 | porcelain | rounded corners, ribbon windows, long balconies, set-back top floor |
+| GB_BowStoneHouse_01 | Stone house with bow windows and shops | 15.0 x 14.9 x 26.4 | 2,840 | stucco | green shop fronts with two awnings, two stacks of bow windows, four balconies between them, steep roof with dormers, party walls with chimneys |
+| GB_ShutterHouse_01 | Plaster house with gray shutters | 12.0 x 13.6 x 23.1 | 2,480 | egg_white | two shops with a striped awning, five floors of five windows with shutters and small rails, low steep roof with dormers, party walls with chimneys |
+| GB_OchreBrickFlats_01 | Ocher brick flats with bays | 21.1 x 14.2 x 30.8 | 3,496 | egg_brown | shops, three stacks of bays over six floors, two set-back floors, parapets, chimney |
 
 ## How a wall is made
 
