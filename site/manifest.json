@@ -247412,6 +247412,155 @@
    ]
   },
   {
+   "id": "GR_BikeDockFar_01",
+   "name": "Dock for shared bikes, distant",
+   "type": "street/furniture/bike-dock",
+   "tags": [
+    "background",
+    "bike",
+    "blue",
+    "curb",
+    "distant",
+    "green",
+    "lod",
+    "map",
+    "modern",
+    "new",
+    "parked",
+    "rack",
+    "red",
+    "share",
+    "solar",
+    "station",
+    "street",
+    "teal",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 482,
+   "size": [
+    3.34,
+    2.76,
+    0.68
+   ],
+   "glb": "models/GR_BikeDockFar_01.glb",
+   "thumb": "thumbs/GR_BikeDockFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_BikeDock_01"
+   ],
+   "paintable": [
+    {
+     "part": "Panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "89": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GR_BikeDock_01",
+   "name": "Dock for shared bikes",
+   "type": "street/furniture/bike-dock",
+   "tags": [
+    "bike",
+    "blue",
+    "curb",
+    "green",
+    "map",
+    "modern",
+    "new",
+    "parked",
+    "rack",
+    "red",
+    "share",
+    "solar",
+    "station",
+    "street",
+    "teal",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 684,
+   "size": [
+    3.34,
+    2.76,
+    0.68
+   ],
+   "glb": "models/GR_BikeDock_01.glb",
+   "thumb": "thumbs/GR_BikeDock_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GR_BikeDockFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Panels",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "89": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
    "id": "GR_BusShelter_01",
    "name": "Bus stop shelter",
    "type": "street/furniture/bus-shelter",
@@ -258252,6 +258401,159 @@
    ]
   },
   {
+   "id": "GV_HoverBike_NeonFar_01",
+   "name": "Hover bike, neon future, distant",
+   "type": "vehicles/air/hover-bike",
+   "tags": [
+    "background",
+    "curb",
+    "cyberpunk",
+    "distant",
+    "flying",
+    "future",
+    "futuristic",
+    "lift",
+    "lod",
+    "motorcycle",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "red",
+    "rings",
+    "sci-fi",
+    "skids",
+    "street",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 584,
+   "size": [
+    0.8,
+    1.031,
+    2.42
+   ],
+   "glb": "models/GV_HoverBike_NeonFar_01.glb",
+   "thumb": "thumbs/GV_HoverBike_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_HoverBike_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "124": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HoverBike_Neon_01",
+   "name": "Hover bike, neon future",
+   "type": "vehicles/air/hover-bike",
+   "tags": [
+    "curb",
+    "cyberpunk",
+    "flying",
+    "future",
+    "futuristic",
+    "lift",
+    "motorcycle",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "red",
+    "rings",
+    "sci-fi",
+    "skids",
+    "street",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 964,
+   "size": [
+    0.8,
+    1.073,
+    2.42
+   ],
+   "glb": "models/GV_HoverBike_Neon_01.glb",
+   "thumb": "thumbs/GV_HoverBike_Neon_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_HoverBike_NeonFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "124": "#5FA5A0"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "124": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_BusinessJetFar_01",
    "name": "Business jet, distant",
    "type": "vehicles/air/jet",
@@ -259625,6 +259927,398 @@
      "hex": "#5FA5A0",
      "swap": {
       "13": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CargoBikeFar_01",
+   "name": "Cargo bike, distant",
+   "type": "vehicles/cycle/cargo-bike",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "box",
+    "courier",
+    "curb",
+    "distant",
+    "electric",
+    "family",
+    "lod",
+    "modern",
+    "new",
+    "parked",
+    "red",
+    "street",
+    "teal",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 560,
+   "size": [
+    0.668,
+    1.078,
+    2.49
+   ],
+   "glb": "models/GV_CargoBikeFar_01.glb",
+   "thumb": "thumbs/GV_CargoBikeFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_CargoBike_01"
+   ],
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_CargoBike_01",
+   "name": "Cargo bike",
+   "type": "vehicles/cycle/cargo-bike",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "courier",
+    "curb",
+    "electric",
+    "family",
+    "modern",
+    "new",
+    "parked",
+    "red",
+    "street",
+    "teal",
+    "today"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1380,
+   "size": [
+    0.671,
+    1.097,
+    2.517
+   ],
+   "glb": "models/GV_CargoBike_01.glb",
+   "thumb": "thumbs/GV_CargoBike_01.png",
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.254,
+      1.06
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      -0.81
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_CargoBikeFar_01"
+   ],
+   "interactions": "models/GV_CargoBike_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "89": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "89": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "89": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DeliveryTrike_FiftiesFar_01",
+   "name": "Delivery tricycle, 1950s, distant",
+   "type": "vehicles/cycle/cargo-bike",
+   "tags": [
+    "1950s",
+    "background",
+    "blue",
+    "box",
+    "cargo",
+    "classic",
+    "curb",
+    "distant",
+    "fifties",
+    "green",
+    "grocer",
+    "lod",
+    "navy",
+    "new",
+    "parked",
+    "pedal",
+    "red",
+    "retro",
+    "shop",
+    "street",
+    "trike"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 494,
+   "size": [
+    0.86,
+    1.025,
+    2.166
+   ],
+   "glb": "models/GV_DeliveryTrike_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_DeliveryTrike_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DeliveryTrike_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Box and frame",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DeliveryTrike_Fifties_01",
+   "name": "Delivery tricycle, 1950s",
+   "type": "vehicles/cycle/cargo-bike",
+   "tags": [
+    "1950s",
+    "blue",
+    "box",
+    "cargo",
+    "classic",
+    "curb",
+    "fifties",
+    "green",
+    "grocer",
+    "navy",
+    "new",
+    "parked",
+    "pedal",
+    "red",
+    "retro",
+    "shop",
+    "street",
+    "trike"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1420,
+   "size": [
+    0.86,
+    1.025,
+    2.195
+   ],
+   "glb": "models/GV_DeliveryTrike_Fifties_01.glb",
+   "thumb": "thumbs/GV_DeliveryTrike_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.395,
+      0.33,
+      0.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.395,
+      0.33,
+      0.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      -0.78
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DeliveryTrike_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_DeliveryTrike_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Box and frame",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "91": "#B8443B"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
      }
     }
    ]
@@ -266444,6 +267138,601 @@
    ]
   },
   {
+   "id": "GV_MiniExcavatorFar_01",
+   "name": "Small excavator, distant",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "background",
+    "blue",
+    "bucket",
+    "curb",
+    "digger",
+    "distant",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "orange",
+    "parked",
+    "road",
+    "street",
+    "today",
+    "tracks",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 592,
+   "size": [
+    1.7,
+    2.43,
+    4.45
+   ],
+   "glb": "models/GV_MiniExcavatorFar_01.glb",
+   "thumb": "thumbs/GV_MiniExcavatorFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_MiniExcavator_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "42": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_MiniExcavator_01",
+   "name": "Small excavator",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "blue",
+    "bucket",
+    "curb",
+    "digger",
+    "green",
+    "modern",
+    "new",
+    "orange",
+    "parked",
+    "road",
+    "street",
+    "today",
+    "tracks",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 1804,
+   "size": [
+    1.73,
+    2.43,
+    4.444
+   ],
+   "glb": "models/GV_MiniExcavator_01.glb",
+   "thumb": "thumbs/GV_MiniExcavator_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_MiniExcavatorFar_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "42": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "42": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RepairRig_NeonFar_01",
+   "name": "Street repair rig, neon future, distant",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "arm",
+    "background",
+    "cable",
+    "curb",
+    "cyberpunk",
+    "distant",
+    "drums",
+    "future",
+    "futuristic",
+    "hazard",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "robot",
+    "sci-fi",
+    "street",
+    "stripes",
+    "teal",
+    "truck",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 952,
+   "size": [
+    2.19,
+    3.094,
+    6.005
+   ],
+   "glb": "models/GV_RepairRig_NeonFar_01.glb",
+   "thumb": "thumbs/GV_RepairRig_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_RepairRig_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RepairRig_Neon_01",
+   "name": "Street repair rig, neon future",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "arm",
+    "cable",
+    "curb",
+    "cyberpunk",
+    "drums",
+    "future",
+    "futuristic",
+    "hazard",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "robot",
+    "sci-fi",
+    "street",
+    "stripes",
+    "teal",
+    "truck",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1988,
+   "size": [
+    2.16,
+    3.094,
+    6.005
+   ],
+   "glb": "models/GV_RepairRig_Neon_01.glb",
+   "thumb": "thumbs/GV_RepairRig_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.915,
+      0.44,
+      2.24
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.915,
+      0.44,
+      2.24
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.915,
+      0.44,
+      -1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.915,
+      0.44,
+      -1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_RepairRig_NeonFar_01"
+   ],
+   "interactions": "models/GV_RepairRig_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "42": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RoadRoller_FiftiesFar_01",
+   "name": "Road roller, 1950s, distant",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "1950s",
+    "asphalt",
+    "background",
+    "classic",
+    "curb",
+    "distant",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "lod",
+    "new",
+    "orange",
+    "parked",
+    "retro",
+    "road",
+    "roll",
+    "steamroller",
+    "street",
+    "tandem",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 516,
+   "size": [
+    1.56,
+    2.92,
+    4.43
+   ],
+   "glb": "models/GV_RoadRoller_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_RoadRoller_FiftiesFar_01.png",
+   "parts": {
+    "Roll_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.51,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front roll",
+     "short": "Front roll",
+     "group": "Other"
+    },
+    "Roll_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.635,
+      -1.49
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear roll",
+     "short": "Rear roll",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_RoadRoller_Fifties_01"
+   ],
+   "interactions": "models/GV_RoadRoller_FiftiesFar_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "42": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "42": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_RoadRoller_Fifties_01",
+   "name": "Road roller, 1950s",
+   "type": "vehicles/road/construction",
+   "tags": [
+    "1950s",
+    "asphalt",
+    "classic",
+    "curb",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "new",
+    "orange",
+    "parked",
+    "retro",
+    "road",
+    "roll",
+    "steamroller",
+    "street",
+    "tandem",
+    "works",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1908,
+   "size": [
+    1.8,
+    2.92,
+    4.43
+   ],
+   "glb": "models/GV_RoadRoller_Fifties_01.glb",
+   "thumb": "thumbs/GV_RoadRoller_Fifties_01.png",
+   "parts": {
+    "Roll_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.51,
+      1.66
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front roll",
+     "short": "Front roll",
+     "group": "Other"
+    },
+    "Roll_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.635,
+      -1.49
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear roll",
+     "short": "Rear roll",
+     "group": "Other"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_RoadRoller_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_RoadRoller_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 42,
+     "hex": "#E0B83A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "42": "#D9702A"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "42": "#3F5F46"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "42": "#B8BBBE"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_Convertible_FiftiesFar_01",
    "name": "Convertible, 1950s, distant",
    "type": "vehicles/road/convertible",
@@ -272122,6 +273411,197 @@
    ]
   },
   {
+   "id": "GV_HotDogCart_FiftiesFar_01",
+   "name": "Hot dog cart, 1950s, distant",
+   "type": "vehicles/road/food",
+   "tags": [
+    "1950s",
+    "background",
+    "blue",
+    "classic",
+    "curb",
+    "distant",
+    "fifties",
+    "green",
+    "lod",
+    "lunch",
+    "new",
+    "parked",
+    "pushcart",
+    "red",
+    "retro",
+    "sausage",
+    "street",
+    "umbrella",
+    "vendor"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 572,
+   "size": [
+    1.811,
+    2.59,
+    1.985
+   ],
+   "glb": "models/GV_HotDogCart_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_HotDogCart_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_HotDogCart_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Panels and umbrella",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_HotDogCart_Fifties_01",
+   "name": "Hot dog cart, 1950s",
+   "type": "vehicles/road/food",
+   "tags": [
+    "1950s",
+    "blue",
+    "classic",
+    "curb",
+    "fifties",
+    "green",
+    "lunch",
+    "new",
+    "parked",
+    "pushcart",
+    "red",
+    "retro",
+    "sausage",
+    "street",
+    "umbrella",
+    "vendor"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1664,
+   "size": [
+    1.811,
+    2.59,
+    1.985
+   ],
+   "glb": "models/GV_HotDogCart_Fifties_01.glb",
+   "thumb": "thumbs/GV_HotDogCart_Fifties_01.png",
+   "parts": {
+    "Wheel_L": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.395,
+      0.27,
+      -0.26
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Left wheel",
+     "short": "Left",
+     "group": "Wheels"
+    },
+    "Wheel_R": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.395,
+      0.27,
+      -0.26
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Right wheel",
+     "short": "Right",
+     "group": "Wheels"
+    },
+    "Wheel_F": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.1,
+      0.46
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Wheel f",
+     "short": "F",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_HotDogCart_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_HotDogCart_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Panels and umbrella",
+     "swatch": 13,
+     "hex": "#B8443B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "13": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "13": "#3F5F46"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_IceCreamTruck_FiftiesFar_01",
    "name": "Ice cream truck, 1950s, distant",
    "type": "vehicles/road/food",
@@ -273670,6 +275150,191 @@
      "hex": "#9EA3A6",
      "swap": {
       "93": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_MopedFar_01",
+   "name": "Delivery moped, distant",
+   "type": "vehicles/road/motor-scooter",
+   "tags": [
+    "background",
+    "black",
+    "blue",
+    "box",
+    "courier",
+    "curb",
+    "distant",
+    "food",
+    "green",
+    "lod",
+    "modern",
+    "new",
+    "parked",
+    "red",
+    "scooter",
+    "street",
+    "today",
+    "two-wheeler"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    0.701,
+    1.22,
+    1.829
+   ],
+   "glb": "models/GV_MopedFar_01.glb",
+   "thumb": "thumbs/GV_MopedFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Moped_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Moped_01",
+   "name": "Delivery moped",
+   "type": "vehicles/road/motor-scooter",
+   "tags": [
+    "black",
+    "blue",
+    "box",
+    "courier",
+    "curb",
+    "food",
+    "green",
+    "modern",
+    "new",
+    "parked",
+    "red",
+    "scooter",
+    "street",
+    "today",
+    "two-wheeler"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1292,
+   "size": [
+    0.703,
+    1.256,
+    1.834
+   ],
+   "glb": "models/GV_Moped_01.glb",
+   "thumb": "thumbs/GV_Moped_01.png",
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.215,
+      0.64
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front wheel",
+     "short": "Front",
+     "group": "Wheels"
+    },
+    "Wheel_Rear": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.215,
+      -0.58
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear wheel",
+     "short": "Rear",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_MopedFar_01"
+   ],
+   "interactions": "models/GV_Moped_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 102,
+     "hex": "#C0392B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {}
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "102": "#2F5F8F"
+     }
+    },
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {
+      "102": "#3F5F46"
+     }
+    },
+    {
+     "name": "Black",
+     "hex": "#1B1B1E",
+     "swap": {
+      "102": "#1B1B1E"
      }
     }
    ]
@@ -277337,6 +279002,269 @@
      "part": "Seats",
      "swatch": 65,
      "hex": "#8A8D91"
+    }
+   ]
+  },
+  {
+   "id": "GV_DeliveryRobot_NeonFar_01",
+   "name": "Delivery robot, neon future, distant",
+   "type": "vehicles/road/robot",
+   "tags": [
+    "background",
+    "courier",
+    "curb",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "lid",
+    "lime",
+    "lod",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "sci-fi",
+    "sidewalk",
+    "six",
+    "street",
+    "teal",
+    "wheels",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 406,
+   "size": [
+    0.57,
+    1.26,
+    0.733
+   ],
+   "glb": "models/GV_DeliveryRobot_NeonFar_01.glb",
+   "thumb": "thumbs/GV_DeliveryRobot_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DeliveryRobot_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 82,
+     "hex": "#7FD36B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "82": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "82": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "82": "#5FA5A0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_DeliveryRobot_Neon_01",
+   "name": "Delivery robot, neon future",
+   "type": "vehicles/road/robot",
+   "tags": [
+    "courier",
+    "curb",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "lid",
+    "lime",
+    "neon",
+    "new",
+    "orange",
+    "parked",
+    "sci-fi",
+    "sidewalk",
+    "six",
+    "street",
+    "teal",
+    "wheels",
+    "white"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1312,
+   "size": [
+    0.57,
+    1.26,
+    0.733
+   ],
+   "glb": "models/GV_DeliveryRobot_Neon_01.glb",
+   "thumb": "thumbs/GV_DeliveryRobot_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.235,
+      0.1,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.235,
+      0.1,
+      0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_ML": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.235,
+      0.1,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Middle left wheel",
+     "short": "Middle left",
+     "group": "Wheels"
+    },
+    "Wheel_MR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.235,
+      0.1,
+      -0.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Middle right wheel",
+     "short": "Middle right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.235,
+      0.1,
+      -0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.235,
+      0.1,
+      -0.25
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DeliveryRobot_NeonFar_01"
+   ],
+   "interactions": "models/GV_DeliveryRobot_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 82,
+     "hex": "#7FD36B"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Lime",
+     "hex": "#7FD36B",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "82": "#D9702A"
+     }
+    },
+    {
+     "name": "White",
+     "hex": "#F2F2EE",
+     "swap": {
+      "82": "#F2F2EE"
+     }
+    },
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {
+      "82": "#5FA5A0"
+     }
     }
    ]
   },
@@ -281998,6 +283926,217 @@
    ]
   },
   {
+   "id": "GV_BucketTruckFar_01",
+   "name": "Bucket truck, distant",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "aerial",
+    "background",
+    "boom",
+    "cherry",
+    "curb",
+    "distant",
+    "lamp",
+    "lift",
+    "lod",
+    "modern",
+    "new",
+    "orange",
+    "parked",
+    "picker",
+    "red",
+    "repair",
+    "street",
+    "today",
+    "utility",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 942,
+   "size": [
+    2.13,
+    2.84,
+    6.86
+   ],
+   "glb": "models/GV_BucketTruckFar_01.glb",
+   "thumb": "thumbs/GV_BucketTruckFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BucketTruck_01"
+   ],
+   "paintable": [
+    {
+     "part": "Boom's end and stripe",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_BucketTruck_01",
+   "name": "Bucket truck",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "aerial",
+    "boom",
+    "cherry",
+    "curb",
+    "lamp",
+    "lift",
+    "modern",
+    "new",
+    "orange",
+    "parked",
+    "picker",
+    "red",
+    "repair",
+    "street",
+    "today",
+    "utility",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2652,
+   "size": [
+    2.39,
+    2.84,
+    7.12
+   ],
+   "glb": "models/GV_BucketTruck_01.glb",
+   "thumb": "thumbs/GV_BucketTruck_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.89,
+      0.42,
+      2.56
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.89,
+      0.42,
+      2.56
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.89,
+      0.42,
+      -1.16
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.89,
+      0.42,
+      -1.16
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BucketTruckFar_01"
+   ],
+   "interactions": "models/GV_BucketTruck_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Boom's end and stripe",
+     "swatch": 124,
+     "hex": "#D9702A"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {}
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "124": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#B8443B",
+     "swap": {
+      "124": "#B8443B"
+     }
+    }
+   ]
+  },
+  {
    "id": "GV_CementMixerFar_01",
    "name": "Cement mixer, distant",
    "type": "vehicles/road/truck",
@@ -282613,6 +284752,237 @@
      "hex": "#9EA3A6",
      "swap": {
       "39": "#9EA3A6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LineTruck_FiftiesFar_01",
+   "name": "Telephone line truck, 1950s, distant",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "1950s",
+    "background",
+    "blue",
+    "cable",
+    "classic",
+    "curb",
+    "derrick",
+    "distant",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "ladder",
+    "lockers",
+    "lod",
+    "navy",
+    "new",
+    "parked",
+    "reel",
+    "repair",
+    "retro",
+    "street",
+    "utility"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 894,
+   "size": [
+    2.09,
+    2.68,
+    6.58
+   ],
+   "glb": "models/GV_LineTruck_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_LineTruck_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_LineTruck_Fifties_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "91": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_LineTruck_Fifties_01",
+   "name": "Telephone line truck, 1950s",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "1950s",
+    "blue",
+    "cable",
+    "classic",
+    "curb",
+    "derrick",
+    "fifties",
+    "gray",
+    "green",
+    "grey",
+    "ladder",
+    "lockers",
+    "navy",
+    "new",
+    "parked",
+    "reel",
+    "repair",
+    "retro",
+    "street",
+    "utility"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2940,
+   "size": [
+    2.29,
+    2.68,
+    6.945
+   ],
+   "glb": "models/GV_LineTruck_Fifties_01.glb",
+   "thumb": "thumbs/GV_LineTruck_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.875,
+      0.46,
+      2.71
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.875,
+      0.46,
+      2.71
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.875,
+      0.46,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.875,
+      0.46,
+      -1.72
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_LineTruck_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_LineTruck_Fifties_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 91,
+     "hex": "#3F5F46"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Green",
+     "hex": "#3F5F46",
+     "swap": {}
+    },
+    {
+     "name": "Navy",
+     "hex": "#2B3A55",
+     "swap": {
+      "91": "#2B3A55"
+     }
+    },
+    {
+     "name": "Gray",
+     "hex": "#B8BBBE",
+     "swap": {
+      "91": "#B8BBBE"
+     }
+    },
+    {
+     "name": "Blue",
+     "hex": "#2F5F8F",
+     "swap": {
+      "91": "#2F5F8F"
      }
     }
    ]
@@ -284487,6 +286857,231 @@
      "hex": "#1B1B1E",
      "swap": {
       "81": "#1B1B1E"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Courier_NeonFar_01",
+   "name": "Courier pod, neon future, distant",
+   "type": "vehicles/road/van",
+   "tags": [
+    "background",
+    "box",
+    "curb",
+    "cyberpunk",
+    "delivery",
+    "distant",
+    "future",
+    "futuristic",
+    "lod",
+    "microcar",
+    "neon",
+    "new",
+    "orange",
+    "parcel",
+    "parked",
+    "red",
+    "sci-fi",
+    "street",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 420,
+   "size": [
+    1.27,
+    1.72,
+    3.02
+   ],
+   "glb": "models/GV_Courier_NeonFar_01.glb",
+   "thumb": "thumbs/GV_Courier_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Courier_Neon_01"
+   ],
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "89": "#C0392B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GV_Courier_Neon_01",
+   "name": "Courier pod, neon future",
+   "type": "vehicles/road/van",
+   "tags": [
+    "box",
+    "curb",
+    "cyberpunk",
+    "delivery",
+    "future",
+    "futuristic",
+    "microcar",
+    "neon",
+    "new",
+    "orange",
+    "parcel",
+    "parked",
+    "red",
+    "sci-fi",
+    "street",
+    "teal",
+    "yellow"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1336,
+   "size": [
+    1.24,
+    1.76,
+    3.02
+   ],
+   "glb": "models/GV_Courier_Neon_01.glb",
+   "thumb": "thumbs/GV_Courier_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.52,
+      0.25,
+      0.94
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front left wheel",
+     "short": "Front left",
+     "group": "Wheels"
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.52,
+      0.25,
+      0.94
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Front right wheel",
+     "short": "Front right",
+     "group": "Wheels"
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.52,
+      0.25,
+      -0.94
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear left wheel",
+     "short": "Rear left",
+     "group": "Wheels"
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.52,
+      0.25,
+      -0.94
+     ],
+     "limit": 360.0,
+     "rest": 0.0,
+     "label": "Rear right wheel",
+     "short": "Rear right",
+     "group": "Wheels"
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Courier_NeonFar_01"
+   ],
+   "interactions": "models/GV_Courier_Neon_01.interactions.json",
+   "paintable": [
+    {
+     "part": "Body",
+     "swatch": 89,
+     "hex": "#5FA5A0"
+    }
+   ],
+   "paints": [
+    {
+     "name": "Teal",
+     "hex": "#5FA5A0",
+     "swap": {}
+    },
+    {
+     "name": "Orange",
+     "hex": "#D9702A",
+     "swap": {
+      "89": "#D9702A"
+     }
+    },
+    {
+     "name": "Yellow",
+     "hex": "#E0B83A",
+     "swap": {
+      "89": "#E0B83A"
+     }
+    },
+    {
+     "name": "Red",
+     "hex": "#C0392B",
+     "swap": {
+      "89": "#C0392B"
      }
     }
    ]
