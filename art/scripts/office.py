@@ -115,7 +115,7 @@ def workstation():
             y = -0.250 + 0.031 * r
             p.box("metal_dark", (-0.238 + 0.0376 * c, y, 0.0162 + 0.071 * (y + 0.250)), (0.029, 0.023, 0.006), rot=(4.1, 0, 0))
     blob(p, "office_grey", (0.315, -0.190, 0.019), (0.035, 0.056, 0.019), n=10, rings=2)
-    p.box("black", (0.315, -0.225, 0.0325), (0.008, 0.028, 0.006))
+    p.box("black", (0.315, -0.155, 0.0325), (0.008, 0.028, 0.006))      # the wheel is at the far end, away from the user (-Y)
     return p
 
 

@@ -3031,5 +3031,8 @@
  "GD_NeonSign_Fish_01": {
   "$main": "Board",
   "metal_dark": "Clips and standoffs"
+ },
+ "GD_Tablet_Holo_01": {
+  "$main": "Grips"
  }
 }

@@ -1122,7 +1122,7 @@ Twenty-two models for a city seen from an office window (`art/scripts/city_far.p
 
 41 new `GO_` models that sit on a desk (`art/scripts/desk_gear.py` and the six files it uses, listed in `art/README.md`, group `desk_gear`, `tools/catalog_desk.py`, brief `docs/assets/briefs/desk-gear.md`); the site goes to 1,957. Made for an office game's desk decorations, so each is at most 1,000 triangles and 0.35 x 0.30 x 0.50 m (the desk mat is wider), stands on its origin and faces -Y. Lit parts use the palette's glow swatches; the lamps, the ring light, the light panel and the phone also have a light marker. `tests/test_desk_gear.py` holds the sizes, that every part touches the rest, that nothing flickers and the materials.
 
-Left out on purpose: cables (as on the older monitor and keyboard), moving parts (the fan does not turn, the lamps do not fold) and maker's marks. Not checked: not opened in a game engine. Noticed and not changed: the mouse of `GO_Workstation_01` has its wheel towards the user.
+Left out on purpose: cables (as on the older monitor and keyboard), moving parts (the fan does not turn, the lamps do not fold) and maker's marks. Not checked: not opened in a game engine. The mouse of `GO_Workstation_01` had its wheel towards the user; turned on 2 January 2027.
 
 ## Worn accessories (2027-01-01)
 
@@ -1178,6 +1178,14 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 Fifty-three buildings as shells for the view out of a window (`art/scripts/city_blocks.py`, `town_street.py`, `city_types.py`, `city_abroad.py`, walls by `facade_kit.py`; catalog `tools/catalog_buildings.py`, brief `docs/assets/briefs/city-buildings.md`); the site goes to 2,197. The owner asked for cities of other countries, so Tokyo, London and Paris are in although `asset-brief` keeps the library American. Every window pane is its own two-triangle rectangle in `curtain_dark`, used for nothing else on them, so an engine can light windows one by one; the glass tower of `GB_Skyscraper_01` uses that swatch for its floor bands. Walls are strips and bands overlapping in one plane and one color, which needs no cut round each window. First versions had cornices that ended in the plane of the side wall and flickered (`Side.slab` now makes them 2 cm wider), and a folded tower of 8,174 triangles, rebuilt at about 3,400. Checked with `tests/test_city_buildings.py` and looked at from the front, street, side, back and above, in three.js, not in Blender's window. Not done: other countries, damaged versions, far versions held to the walk-in houses.
 
+## Things to hold and read (2027-01-02)
+
+4 models for people who sit away from a computer (`art/scripts/reading_things.py`, `tools/catalog_reading.py`, brief `docs/assets/briefs/reading-things.md`): an open newspaper, an open magazine, a tablet and a see-through tablet, to go with the office eras. The papers' halves and loose leaf turn about the fold; the leaf repeats the page under it on purpose, so a game can turn it again and again. `cube_lib.Picture` can now also draw on a face seen from below; nothing else uses that yet.
+
+Known: the leaf opened alone stops 24 degrees short of the left half, so that "Open all" does not push it through the lifted half; a game can turn it the whole way.
+
+**Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.
+
 ## Vehicles to hide in a city (2027-01-02)
 
-2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,239. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
+2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,243. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
