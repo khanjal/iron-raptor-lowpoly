@@ -37,7 +37,7 @@ ON_THE_MAT = 0.0045                                            # metres: what is
 SEAT = re.compile(r"/seating|(chair|bench|stool|couch|sofa|toilet)$")
 # Seats without a back, with one all the way round or on both sides, and a workbench. A new one goes in here.
 NO_BACK = set("""
-    CP_CampStool_01 CP_LogBench_01 CP_LogBench_02 GH_BarStool_01 GH_Bench_01 GH_Pouf_01 GR_Bench_Backless_01 GT_Stool_01 RS_BoothSet_01 RS_Booth_02
+    CP_CampStool_01 CP_LogBench_01 CP_LogBench_02 GH_BarStool_01 GH_Bench_01 GH_Pouf_01 GO_Chair_Saddle_01 GR_Bench_Backless_01 GT_Stool_01 RS_BoothSet_01 RS_Booth_02
     RS_Booth_04 RS_DinerStool_01 RS_WaitBench_01 SL_HallBench_02 SL_LabBench_01 SL_LabStool_01 SL_LockerBench_01 SL_PianoStool_01
 """.split())
 
