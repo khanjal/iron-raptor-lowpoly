@@ -2284,3 +2284,11 @@ BUILD.update(catalog_buildings.BUILD_BUILDINGS)
 PAINTS.update(catalog_buildings.PAINTS_BUILDINGS)
 for _id, _r in catalog_buildings.ASSETS_BUILDINGS.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== The street of other times (tools/catalog_era_street.py) ==========================================================
+import catalog_era_street  # noqa: E402
+
+BUILD.update(catalog_era_street.BUILD_ERA_STREET)
+PAINTS.update(catalog_era_street.PAINTS_ERA_STREET)
+for _id, _r in catalog_era_street.ASSETS_ERA_STREET.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
