@@ -41,8 +41,10 @@ def model(aid):
 NUMBERS = {name: number for number, (name, _) in enumerate(paints.palette_entries())}
 # what is printed or painted on an item (the rosette's star has the color of its tails, which are parts, so it is not here)
 MARKS = {"GW_NameTag_01": "label_white metal_dark", "GW_Lanyard_01": "teddy metal_dark berry_red", "GW_SmileyBadge_01": "black",
-         "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white"}
-MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01")
+         "GW_WizardHat_01": "glow_amber", "GW_Bandana_01": "paint_white", "GW_BunnyEars_01": "pink", "GW_ButterflyWings_01": "paint_white",
+         "GW_HairScarf_01": "paint_white"}
+MIRRORED = ("GW_FlatCap_01", "GW_SunHat_01", "GW_BaseballCap_01", "GW_Fedora_01", "GW_BucketHat_01", "GW_TopHat_01",
+            "GW_PillboxHat_01", "GW_Boater_01", "GW_BowlerHat_01")
 
 
 def twice_area(corners):

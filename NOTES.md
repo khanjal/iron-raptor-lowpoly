@@ -1163,6 +1163,10 @@ Four bodies, `GP_Wardrobe_Man_01`, `_Woman_01`, `_ManBroad_01` and `_WomanBroad_
 
 7 new models that go in a person's hand (`art/scripts/carried.py`, group `carried`, `tools/catalog_carried.py`, brief `docs/assets/briefs/carried.md`); the site goes to 2,107. Made for an office game where people walk in with something. The open and the furled umbrella are two models a game swaps, not one that folds. `tests/test_carried.py` holds the floor, that every part touches the rest, that nothing flickers, the materials and that there is something to hold at the height the brief gives. Not checked: not opened in a game engine other than three.js.
 
+## Service vehicles (2027-01-02)
+
+15 vehicles that pass now and then, and a far version of each: fire, police, ambulance, school bus, ice cream, food, towing, sweeping and concrete, for the 1950s, today and a neon future (`art/scripts/service_fifties.py`, `service_today.py`, `service_neon.py` on `service_kit.py` and `traffic_kit.py`, listed in `tools/catalog_traffic.py`, brief `docs/assets/briefs/service-vehicles.md`); the site goes to 2,470. Held by `tests/test_traffic.py`, with a higher budget because a street shows one at a time. **Not done:** only the wheels move. **Not checked:** in a game engine other than three.js, on a phone.
+
 ## More street traffic (2027-01-02)
 
 28 new vehicles and a far version of each (`art/scripts/traffic_fifties.py`, `traffic_today.py`, `traffic_neon.py` on `traffic_kit.py`, `tools/catalog_traffic.py`, brief `docs/assets/briefs/street-traffic.md`); the site goes to 2,388. Asked for by the owner for an office game's street, where the traffic looked copied. Panes are in a swatch of their own, so the game can draw people behind them. `tests/test_traffic.py` holds budgets, one piece each, wheels and pods that turn clear, the panes, and the far ones against the near ones. **Not checked:** in a game engine other than three.js, on a phone.
@@ -1266,3 +1270,17 @@ Eleven buildings that stand for real ones at five corners of Chicago (`art/scrip
 Ten buildings for San Francisco (`art/scripts/sf_corners.py`) and twelve for Las Vegas (`vegas_strip.py`, `vegas_downtown.py`, `big_wheels.py`), rows in `tools/catalog_buildings.py`, briefs `docs/assets/briefs/san-francisco-corners.md` and `las-vegas-corners.md`; the site goes to 2,421. As with Chicago, each keeps the place, kind and size of a real one and changes what that one is known by; each brief has a table of both.
 
 New in `landmark_kit.py`: `tapered` (walls that lean, with upright panes in their plane), `ribs` (posts on the corners of a round or folded tower; without them the edge of a pane past the corner is seen from behind), `turret`. `GB_DesertWheel_01` is the first building with a part that moves: `Wheel_Front`, a spin about the front-to-back axis. Checked with `tests/test_city_buildings.py` and looked at from the street, back, close and above in three.js. **Not checked:** in the game, at night, FBX, or by someone who lives there. Plans and most heights of the hotels are judged.
+
+## A 1950s office: 14 things and 11 to wear (2027-01-02)
+
+Asked for by the office game, whose floors can be in the style of the 1950s. `desk_fifties.py` (group `desk_fifties`, `tools/catalog_things.py`, brief `docs/assets/briefs/fifties-things.md`): typewriter, rotary card file, adding machine, tape recorder, pen and ink, blotter, alarm clock, coffee pot, press camera, handbag, hatbox, record, milkshake and a sunburst wall clock. `worn_fifties.py` (group `worn_fifties`, `tools/catalog_worn.py`, brief `worn.md`, "The 1950s"): three hats, a hair scarf, two pairs of glasses, a silk scarf, a bolo tie, a carnation, pens in a pocket and a charm bracelet. The site goes to 2,424. `catalog_things.py` is meant to take more sets like this one.
+
+The clocks' hands are paint and do not run. **Not checked:** FBX, another engine, the typewriter's carriage, the reels, the crank and the card wheel moving in an engine.
+
+## The gym and the game room of an office (2027-01-02)
+
+Eight models for the shared rooms of an office (`art/scripts/commons_room.py`, `tools/catalog_commons.py`, brief `docs/assets/briefs/commons-room.md`); the site goes to 2,432. A game moves the parts: the bike's crank with its pedals and flywheel, the marks on the treadmill's belt, which slide by their own distance and start again, and the bats and balls of the two tables. **Not checked:** on a phone, or in a game engine other than three.js.
+
+## Small animals in tanks (2027-01-02)
+
+Eight tanks that stand on a desk (`art/scripts/desk_tanks.py`, `tools/catalog_tanks.py`, brief `docs/assets/briefs/desk-tanks.md`); the site goes to 2,440. Asked for by the game Next Cube Over, whose players want an animal at their desk. The animals are not rigged: a fish, a head or a pair of legs is a part with its origin where it turns, and the game moves it, so a desk costs a few small meshes. The hinges and slides in the manifest are for trying them in the browser. The glass is drawn at its edges only: whole panes, 40% opaque, turned every animal gray. The animals are the size of young ones, because real adults of several of these outgrow the tank; the brief says which. **Not checked:** the animals' sizes beyond general knowledge, and the tanks in another engine.

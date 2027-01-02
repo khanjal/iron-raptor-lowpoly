@@ -1,0 +1,60 @@
+{
+ "about": "What can be done with this model: moving parts, slots for loose items, emitters (lights, sounds, switches) and traits. Same fields as art/data/interactions.json, in Blender space (X right, Y back, Z up, front is -Y), metres; the GLB itself is glTF space (x, z, -y). Written by tools/make_manifest.py; see art/scripts/emitters.py for the fields.",
+ "id": "GS_DeskBike_01",
+ "space": "blender",
+ "parts": {
+  "Flywheel": {
+   "kind": "spin",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pivot": [
+    0.0,
+    0.3,
+    0.33
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "Crank": {
+   "kind": "spin",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "pivot": [
+    0.0,
+    -0.02,
+    0.33
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "PedalR": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    0.092,
+    0.145,
+    0.33
+   ],
+   "limit": 360,
+   "rest": 0.0
+  },
+  "PedalL": {
+   "kind": "spin",
+   "axis": "x",
+   "pivot": [
+    -0.092,
+    -0.185,
+    0.33
+   ],
+   "limit": 360,
+   "rest": 0.0
+  }
+ },
+ "slots": {}
+}

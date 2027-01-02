@@ -4,7 +4,7 @@ Plain data like catalog_holiday.py; catalog.py merges BUILD_WORN, ASSETS_WORN an
 colour: a swatch that nothing else on the item uses, which a game can recolour. WEAR says at which point of art/data/wear_points.json each is worn.
 """
 
-BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body")}
+BUILD_WORN = {name: {"script": f"{name}.py", "ids": []} for name in ("worn_hats", "worn_head", "worn_body", "worn_fifties")}
 ASSETS_WORN, PAINTS_WORN, WEAR = {}, {}, {}
 HEADWEAR, NECKWEAR, BAND = "clothing/headwear/", "clothing/neckwear/", "Band and shells"
 # wear point -> (build group, type path, tags)
@@ -22,9 +22,11 @@ POINTS = {
 }
 
 
-def _worn(point, aid, label, kind, extra, base, parts, presets):
-    """One item: where it is worn, its words, and its paint areas (the main colour first) with a set of swatches for each preset."""
+def _worn(point, aid, label, kind, extra, base, parts, presets, build=None):
+    """One item: where it is worn, its words, and its paint areas (the main colour first) with a set of swatches for each preset. build: the group of a set that
+    has a script of its own."""
     group, path, tags = POINTS[point]
+    group = build or group
     BUILD_WORN[group]["ids"].append(aid)
     ASSETS_WORN[aid] = {"name": label, "type": "clothing/" + kind if "/" in kind else path + kind, "tags": " ".join(dict.fromkeys(f"{tags} {extra}".split())), "group": None}
     PAINTS_WORN[aid] = {"base": base, "parts": parts, "presets": {name: {"set": dict(zip(parts, swatches))} for name, swatches in presets}}
@@ -195,3 +197,37 @@ _worn("wrist", "GW_DressWatch_01", "Leather strap watch", "watch", "watch dial l
 _worn("wrist", "GW_BeadBracelet_01", "Bead bracelet", "bracelet", "bracelet beads jewelry friendship purple blue", "Purple and blue",
       {"First beads": "alien_violet", "Second beads": "tile_blue", "Charm": "gold"},
       (("Wood", ("teddy", "dark_brown", "gold")), ("Rainbow pop", ("berry_red", "lemon", "label_blue"))))
+
+# ---- the 1950s (art/scripts/worn_fifties.py) -------------------------------------------------------------------------------------------
+
+
+def _fifties(point, aid, label, kind, extra, base, parts, presets):
+    _worn(point, aid, label, kind, f"1950s fifties vintage {extra}", base, parts, presets, build="worn_fifties")
+
+
+_fifties("hat", "GW_PillboxHat_01", "Pillbox hat", "pillbox-hat", "pillbox formal bow teal", "Teal and white", {"Hat": "trailer_teal", "Bow": "paint_white"},
+         (("Pink and black", ("fabric_pink", "black")), ("Navy", ("navy", "fabric_grey"))))
+_fifties("hat", "GW_Boater_01", "Straw boater", "boater", "boater straw summer ribbon striped", "Navy and red ribbon",
+         {"Straw": "straw", "Underside": "hay", "Ribbon": "navy", "Ribbon stripe": "cloth_red"},
+         (("Green ribbon", ("straw", "hay", "pine", "paint_white")), ("Black ribbon", ("linen", "hay", "black", "rubber"))))
+_fifties("hat", "GW_BowlerHat_01", "Bowler hat", "bowler-hat", "bowler derby felt formal gentleman black", "Black", {"Felt": "black", "Band": "grey_suit"},
+         (("Brown", ("fabric_brown", "dark_brown")), ("Grey", ("fabric_grey", "black"))))
+_fifties("top", "GW_HairScarf_01", "Dotted hair scarf", "hair-scarf", "hair scarf headband dots knot workshop red white", "Red", {"Scarf": "cloth_red", "Dots": "paint_white"},
+         (("Blue", ("denim", "paint_white")), ("Yellow", ("paint_yellow", "black"))))
+_fifties("face", "GW_GlassesBrowline_01", "Browline glasses", "glasses", "glasses spectacles browline half-rim professor black silver", "Black",
+         {"Brow bar": "black", "Wire": "metal_galv"}, (("Tortoise", ("brown_coat", "gold")), ("Red", ("book_red", "metal_galv"))))
+_fifties("face", "GW_GlassesReading_01", "Half-moon reading glasses", "glasses", "glasses spectacles reading half-moon librarian gold", "Gold", {"Frame": "gold"},
+         (("Black", ("black",)), ("Red", ("berry_red",))))
+_fifties("hang", "GW_SilkScarf_01", "Silk neck scarf", "scarf", "scarf silk neckerchief knot flight blue white", "Blue, white tips", {"Silk": "label_blue", "Tips": "paint_white"},
+         (("Red", ("berry_red", "paint_white")), ("Gold", ("fabric_mustard", "navy"))))
+_fifties("hang", "GW_BoloTie_01", "Bolo tie", "bolo-tie", "bolo tie cord western silver turquoise", "Black and turquoise",
+         {"Cord": "black", "Clasp stone": "trailer_teal", "Clasp and tips": "metal_galv"},
+         (("Brown and red", ("leather_brown", "berry_red", "gold")), ("White", ("linen", "navy", "metal_galv"))))
+_fifties("chest", "GW_Carnation_01", "Buttonhole carnation", "buttonhole-flower", "flower carnation buttonhole boutonniere wedding party red", "Red",
+         {"Petals": "cloth_red", "Inner petals": "berry_red"}, (("White", ("paint_white", "cream")), ("Pink", ("fabric_pink", "pink"))))
+_fifties("chest", "GW_PocketPens_01", "Pocket full of pens", "pocket-pens", "pens pencil pocket protector clerk engineer office white", "White",
+         {"Pocket guard": "enamel_white", "First pen": "cloth_red", "Second pen": "navy", "Pencil": "paint_yellow"},
+         (("Black", ("black", "label_blue", "tractor_green", "paint_yellow")), ("Blue", ("label_blue", "black", "cloth_red", "food_orange"))))
+_fifties("wrist", "GW_CharmBracelet_01", "Charm bracelet", "bracelet", "bracelet charms chain jewelry heart star gold", "Gold",
+         {"Chain": "gold", "Heart": "berry_red", "Star and bell": "golden", "Coin": "metal_galv"},
+         (("Silver", ("metal_galv", "fabric_pink", "fabric_grey", "gold")), ("Copper", ("copper", "book_green", "egg_brown", "metal_galv"))))
