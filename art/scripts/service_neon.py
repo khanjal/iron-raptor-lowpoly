@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 from service_kit import RIGHT, awning, counter, hatch, ladder, light_bar, shield
-from traffic_kit import AMBER, BLACK, END, LAMP, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, block, frame_rails, pair, picture, rod, strip, sweep, vehicle
+from traffic_kit import AMBER, BLACK, END, LAMP, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, block, frame_rails, pair, picture, picture_back, rod, strip, sweep, vehicle
 from traffic_neon import CYAN, GREEN_LIGHT, GREY, LIME, ORANGE, RED, SHELL, VIOLET, bars, neon_plan
 
 PIECES, _piece = lib.registry()
@@ -59,7 +59,7 @@ def ambulance(p, far):
     for s in SIDES:
         p.box(CYAN, (s * 0.76, 2.42, 2.34), (0.20, 0.16, 0.08))
         p.box(GREY, (s * 0.10, 2.765, 1.60), (0.04, 0.09, 0.40))
-    block(p, BLACK, (-0.008, 2.70, 1.24), (0.008, 2.785, 2.20))
+    picture_back(p, WHITE, BLACK, strip(-0.01, 0.01, 1.24, 2.24))               # where the doors meet
     return p
 
 
@@ -117,13 +117,14 @@ def sweeper(p, far):
     for s in SIDES:
         lib.lathe(p, SHELL, [(0.0, 0.38), (0.09, 0.33), (0.18, 0.16)], centre=(s * 0.56, -1.66), n=8 if far else 12)
         sweep(p, STEEL, [(s * 0.56, -1.66, 0.14), (s * 0.56, -1.62, 0.56), (s * 0.50, -1.36, 0.66)], 0.04, n=4)
+    block(p, SHELL, (-0.40, -1.34, 0.05), (0.40, -1.20, 0.40))                   # the nozzle between the brushes, under the tank
     lib.lathe(p, AMBER, [(1.95, 0.09), (2.05, 0.08), (2.10, 0.04)], centre=(0.0, -0.20), n=5 if far else 8)
     if far:
         return p
     for s in SIDES:
         lib.lathe(p, CYAN, [(0.175, 0.15), (0.195, 0.13)], centre=(s * 0.56, -1.66), n=8)
         p.box(SHELL, (s * 0.70, 0.66, 1.52), (0.04, 0.62, 0.20))
-    sweep(p, SHELL, [(0.0, 0.50, 1.80), (0.0, 0.20, 2.02), (0.0, -0.02, 1.90)], 0.06, n=6)
+    block(p, SHELL, (-0.30, 0.40, 1.84), (0.30, 0.92, 1.91))                     # the lid of the tank
     p.box(LAMP, (0.0, -0.98, 1.90), (0.50, 0.10, 0.07))
     return p
 

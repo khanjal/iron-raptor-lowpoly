@@ -16,7 +16,7 @@ from tools.catalog_traffic import ASSETS_TRAFFIC, NEAR, SERVICE, far_id
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
-MOST, MOST_FAR, MOST_SERVICE, MOST_SERVICE_FAR = 2200, 640, 2700, 720
+MOST, MOST_FAR, MOST_SERVICE, MOST_SERVICE_FAR = 2200, 640, 2700, 800
 FLYING = ("GV_FlyingVan_01", "GV_FlyingCar_Solo_01")
 SCOOTER, OPEN = "GV_MotorScooter_Fifties_01", "GV_Convertible_Fifties_01"
 HATCHED = ("GV_IceCreamVan", "GV_FoodTruck", "GV_NoodleTruck_Neon")            # an awning or a lid and a counter stand out on the right

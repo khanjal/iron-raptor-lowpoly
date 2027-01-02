@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fresh_lib as lib
 from service_kit import RIGHT, beacon, cone, ladder, shield
 from traffic_fifties import FIFTIES, big_car, bright_line, truck
-from traffic_kit import (AMBER, BLACK, CHROME, END, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, Plan, block, frame_rails, pair, panes, picture, rod, strip, sweep,
+from traffic_kit import (AMBER, BLACK, CHROME, END, PILLAR, SCREEN, SIDES, STEEL, WHITE, WINDOW, Plan, block, frame_rails, pair, panes, picture, picture_back, rod, strip, sweep,
                          vehicle)
 
 PIECES, _piece = lib.registry()
@@ -68,19 +68,23 @@ def school_bus(p, far):
     vehicle(p, far, plan)
     for z in (0.74, 0.98):
         picture(p, YELLOW, BLACK, strip(-1.76, 4.12, z, z + 0.05))
-    picture(p, YELLOW, BLACK, strip(-2.66, -1.84, 0.58, 1.06), RIGHT)           # the folding door: a dark frame round two leaves
+    picture(p, YELLOW, BLACK, strip(-2.66, -1.84, 0.58, 1.06), RIGHT)           # the folding door: a dark frame round two leaves with glass above
+    for y0, y1 in ((-2.28, -2.22),) if far else ((-2.66, -2.61), (-2.28, -2.22), (-1.89, -1.84)):
+        picture(p, YELLOW, BLACK, strip(y0, y1, 1.04, 1.46), RIGHT)
+        picture(p, "glass", BLACK, strip(y0, y1, 1.44, 2.36), RIGHT)
+    picture(p, "glass", BLACK, strip(-2.66, -1.84, 2.30, 2.36), RIGHT)
     for y0, y1 in ((-2.61, -2.28), (-2.22, -1.89)):
         picture(p, BLACK, YELLOW, strip(y0, y1, 0.63, 1.02), RIGHT)
     for s in SIDES:                                                             # lamps over the roof's front and back edge
-        for y in (-2.50,) if far else (-2.50, 4.02):
+        for y in (-2.50, 4.02):
             p.box(AMBER, (s * 0.72, y, 2.52), (0.20, 0.12, 0.13))
     lib.lathe(p, LAMP_RED, [(1.14, 0.20), (1.20, 0.20)], centre=(-2.20, 1.26), axis="x", n=8, phase=pi / 8)                # the stop sign, folded in
     for y in () if far else (-1.00, 1.10, 3.10):
         block(p, YELLOW, (-0.84, y - 0.035, 2.50), (0.84, y + 0.035, 2.585))
     if not far:
         for s in SIDES:
-            p.box(BLACK, (s * 0.32, 4.235, 1.96), (0.44, 0.10, 0.44))
-        p.box(BLACK, (0, 4.28, 1.20), (0.02, 0.05, 0.30))
+            picture_back(p, YELLOW, BLACK, strip(*sorted((s * 0.08, s * 0.56)), 1.74, 2.20))                     # rear windows in black rubber
+            picture_back(p, BLACK, "glass", strip(*sorted((s * 0.12, s * 0.52)), 1.78, 2.16))
     return p
 
 
@@ -137,6 +141,7 @@ def tow_truck(p, far):
     if far:
         return p
     lib.lathe(p, STEEL, [(-0.30, 0.16), (0.30, 0.16)], centre=(0.62, 1.32), axis="x", n=8)                                # the winch's drum
+    rod(p, BLACK, (0, 0.62, 1.44), top, 0.016, n=3)                             # its cable runs up to the boom's head
     picture(p, RED, WHITE, strip(-0.30, 2.64, 1.30, 1.40))
     return p
 

@@ -232406,7 +232406,6 @@
     "futuristic",
     "gray",
     "grey",
-    "lime",
     "lod",
     "medic",
     "neon",
@@ -232449,13 +232448,6 @@
      "name": "White",
      "hex": "#F2F2EE",
      "swap": {}
-    },
-    {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "68": "#7FD36B"
-     }
     },
     {
      "name": "Yellow",
@@ -232529,7 +232521,6 @@
     "futuristic",
     "gray",
     "grey",
-    "lime",
     "medic",
     "neon",
     "new",
@@ -232546,7 +232537,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1482,
+   "triangles": 1498,
    "size": [
     2.08,
     2.46,
@@ -232645,13 +232636,6 @@
      "name": "White",
      "hex": "#F2F2EE",
      "swap": {}
-    },
-    {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "68": "#7FD36B"
-     }
     },
     {
      "name": "Yellow",
@@ -238285,8 +238269,7 @@
     "sky-blue",
     "street",
     "teal",
-    "traffic",
-    "yellow"
+    "traffic"
    ],
    "rigged": false,
    "interactive": false,
@@ -238364,13 +238347,6 @@
      "swap": {
       "13": "#1B1B1E"
      }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "13": "#E0B83A"
-     }
     }
    ]
   },
@@ -238399,8 +238375,7 @@
     "sky-blue",
     "street",
     "teal",
-    "traffic",
-    "yellow"
+    "traffic"
    ],
    "rigged": false,
    "interactive": true,
@@ -238552,13 +238527,6 @@
      "swap": {
       "13": "#1B1B1E"
      }
-    },
-    {
-     "name": "Yellow",
-     "hex": "#E0B83A",
-     "swap": {
-      "13": "#E0B83A"
-     }
     }
    ]
   },
@@ -238593,7 +238561,6 @@
     "traffic",
     "violet",
     "water",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -238686,13 +238653,6 @@
      "swap": {
       "102": "#1B1B1E"
      }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "102": "#F2F2EE"
-     }
     }
    ]
   },
@@ -238724,7 +238684,6 @@
     "traffic",
     "violet",
     "water",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -238890,13 +238849,6 @@
      "hex": "#1B1B1E",
      "swap": {
       "102": "#1B1B1E"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "102": "#F2F2EE"
      }
     }
    ]
@@ -242768,7 +242720,6 @@
     "today",
     "traffic",
     "vendor",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -242842,13 +242793,6 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
-     "swap": {
-      "111": "#E6E2D6"
-     }
-    },
-    {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
@@ -242888,7 +242832,6 @@
     "today",
     "traffic",
     "vendor",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -243036,13 +242979,6 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
-     "swap": {
-      "111": "#E6E2D6"
-     }
-    },
-    {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
@@ -243074,8 +243010,6 @@
     "food",
     "future",
     "futuristic",
-    "gray",
-    "grey",
     "hatch",
     "lanterns",
     "lime",
@@ -243157,13 +243091,6 @@
      }
     },
     {
-     "name": "Gray",
-     "hex": "#B8BBBE",
-     "swap": {
-      "124": "#B8BBBE"
-     }
-    },
-    {
      "name": "Violet",
      "hex": "#6E4FA0",
      "swap": {
@@ -243200,8 +243127,6 @@
     "food",
     "future",
     "futuristic",
-    "gray",
-    "grey",
     "hatch",
     "lanterns",
     "lime",
@@ -243353,13 +243278,6 @@
      "hex": "#2F6F9F",
      "swap": {
       "124": "#2F6F9F"
-     }
-    },
-    {
-     "name": "Gray",
-     "hex": "#B8BBBE",
-     "swap": {
-      "124": "#B8BBBE"
      }
     },
     {
@@ -246791,7 +246709,6 @@
     "futuristic",
     "gray",
     "grey",
-    "lime",
     "lod",
     "neon",
     "new",
@@ -246803,7 +246720,6 @@
     "street",
     "teal",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -246833,13 +246749,6 @@
      "name": "Black",
      "hex": "#1B1B1E",
      "swap": {}
-    },
-    {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "7": "#7FD36B"
-     }
     },
     {
      "name": "Yellow",
@@ -246889,13 +246798,6 @@
      "swap": {
       "7": "#D9702A"
      }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "7": "#F2F2EE"
-     }
     }
    ]
   },
@@ -246915,7 +246817,6 @@
     "futuristic",
     "gray",
     "grey",
-    "lime",
     "neon",
     "new",
     "orange",
@@ -246926,7 +246827,6 @@
     "street",
     "teal",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -247032,13 +246932,6 @@
      "swap": {}
     },
     {
-     "name": "Lime",
-     "hex": "#7FD36B",
-     "swap": {
-      "7": "#7FD36B"
-     }
-    },
-    {
      "name": "Yellow",
      "hex": "#E0B83A",
      "swap": {
@@ -247085,13 +246978,6 @@
      "hex": "#D9702A",
      "swap": {
       "7": "#D9702A"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#F2F2EE",
-     "swap": {
-      "7": "#F2F2EE"
      }
     }
    ]
@@ -248739,7 +248625,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 708,
+   "triangles": 792,
    "size": [
     2.385,
     2.585,
@@ -248844,7 +248730,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2228,
+   "triangles": 2421,
    "size": [
     2.71,
     2.585,
@@ -252403,7 +252289,6 @@
     "street",
     "today",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -252477,13 +252362,6 @@
      }
     },
     {
-     "name": "White",
-     "hex": "#E6E2D6",
-     "swap": {
-      "40": "#E6E2D6"
-     }
-    },
-    {
      "name": "Green",
      "hex": "#3F7D3A",
      "swap": {
@@ -252523,7 +252401,6 @@
     "street",
     "today",
     "traffic",
-    "white",
     "yellow"
    ],
    "rigged": false,
@@ -252668,13 +252545,6 @@
      "hex": "#D9CDB5",
      "swap": {
       "40": "#D9CDB5"
-     }
-    },
-    {
-     "name": "White",
-     "hex": "#E6E2D6",
-     "swap": {
-      "40": "#E6E2D6"
      }
     },
     {
@@ -253307,7 +253177,6 @@
    "type": "vehicles/road/truck",
    "tags": [
     "background",
-    "black",
     "blue",
     "broom",
     "brush",
@@ -253333,7 +253202,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 566,
+   "triangles": 590,
    "size": [
     2.8,
     2.737,
@@ -253371,13 +253240,6 @@
      "hex": "#56708F",
      "swap": {
       "111": "#56708F"
-     }
-    },
-    {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "111": "#1B1B1E"
      }
     },
     {
@@ -253429,7 +253291,6 @@
    "name": "Street sweeper",
    "type": "vehicles/road/truck",
    "tags": [
-    "black",
     "blue",
     "broom",
     "brush",
@@ -253453,7 +253314,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1732,
+   "triangles": 1768,
    "size": [
     2.8,
     2.737,
@@ -253568,13 +253429,6 @@
      }
     },
     {
-     "name": "Black",
-     "hex": "#1B1B1E",
-     "swap": {
-      "111": "#1B1B1E"
-     }
-    },
-    {
      "name": "Gray",
      "hex": "#B8BBBE",
      "swap": {
@@ -253654,7 +253508,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 470,
+   "triangles": 482,
    "size": [
     1.88,
     2.1,
@@ -253785,7 +253639,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1478,
+   "triangles": 1470,
    "size": [
     1.88,
     2.1,
@@ -254111,7 +253965,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 1558,
+   "triangles": 1570,
    "size": [
     2.73,
     2.57,
@@ -254423,7 +254277,7 @@
    ],
    "rigged": false,
    "interactive": true,
-   "triangles": 2120,
+   "triangles": 2128,
    "size": [
     2.29,
     2.661,

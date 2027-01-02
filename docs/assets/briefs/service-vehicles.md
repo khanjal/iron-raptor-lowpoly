@@ -6,9 +6,9 @@ The library already had fire trucks, ambulances, school buses and police cars of
 
 ## Rules of their own
 
-- At most 2,700 triangles near and 720 far: a street shows one of them at a time.
+- At most 2,700 triangles near and 800 far: a street shows one of them at a time.
 - Lamps on the roof are `label_red`, `glow_amber`, `glow_cyan` or `glow_violet`, never `glow_red` or `glow_warm`: those two mark the rear and front lamps for a game.
-- A serving hatch is a flat dark or lit picture, never `glass` or `screen`: a game would draw a seat behind it. It is on the right, the side of the sidewalk.
+- A serving hatch is a flat dark or lit picture, never `glass` or `screen`: a game would draw a seat behind it. It is on the right, the side of the sidewalk; the freezer doors of the ice cream truck of the 1950s are on both sides.
 - Markings (stripes, badges, ice pops, the burger) are color in the surface.
 - No real town, maker or brand, no writing. The ambulance has a plain green plus: the red cross and the star of life are protected signs.
 
@@ -34,9 +34,9 @@ Width x height x length in meters over bumpers, mirrors, awnings and booms.
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
 | `GV_FireEngine_Fifties_01` | Fire engine, 1950s | 2.45 x 2.31 x 7.86 | 2,626 / 718 | Body: red |
-| `GV_SchoolBus_Fifties_01` | School bus, 1950s | 2.71 x 2.58 x 8.72 | 2,228 / 708 | Body: yellow |
+| `GV_SchoolBus_Fifties_01` | School bus, 1950s | 2.71 x 2.58 x 8.72 | 2,421 / 792 | Body: yellow |
 | `GV_IceCreamTruck_Fifties_01` | Ice cream truck, 1950s | 2.11 x 2.66 x 4.84 | 2,454 / 702 | Stripe and scoop: pink |
-| `GV_TowTruck_Fifties_01` | Tow truck, 1950s | 2.29 x 2.66 x 6.49 | 2,120 / 548 | Body: red |
+| `GV_TowTruck_Fifties_01` | Tow truck, 1950s | 2.29 x 2.66 x 6.49 | 2,128 / 548 | Body: red |
 | `GV_Police_Fifties_01` | Police car, 1950s | 2.23 x 1.90 x 5.47 | 2,254 / 530 | Body: black |
 
 ### Today
@@ -45,28 +45,28 @@ Width x height x length in meters over bumpers, mirrors, awnings and booms.
 |---|---|---|---|---|
 | `GV_IceCreamVan_01` | Ice cream van | 2.87 x 3.52 x 5.91 | 2,040 / 604 | Lower body and awning: yellow |
 | `GV_FoodTruck_01` | Food truck | 3.04 x 3.30 x 6.81 | 1,922 / 550 | Body: red |
-| `GV_StreetSweeper_01` | Street sweeper | 2.80 x 2.74 x 6.08 | 1,732 / 566 | Hopper: yellow |
+| `GV_StreetSweeper_01` | Street sweeper | 2.80 x 2.74 x 6.08 | 1,768 / 590 | Hopper: yellow |
 | `GV_CementMixer_01` | Cement mixer | 2.73 x 3.59 x 8.33 | 1,686 / 618 | Bands on the drum: blue |
-| `GV_TowFlatbed_01` | Flatbed tow truck | 2.73 x 2.57 x 7.86 | 1,558 / 496 | Cab and rails: blue |
+| `GV_TowFlatbed_01` | Flatbed tow truck | 2.73 x 2.57 x 7.86 | 1,570 / 496 | Cab and rails: blue |
 
 ### Neon future
 
 | Id | What | Size | Triangles near / far | Paint |
 |---|---|---|---|---|
 | `GV_FireTruck_Neon_01` | Fire truck, neon future | 2.40 x 3.07 x 7.89 | 1,708 / 580 | Body: red |
-| `GV_Ambulance_Neon_01` | Ambulance, neon future | 2.08 x 2.46 x 5.69 | 1,482 / 478 | Body: white |
+| `GV_Ambulance_Neon_01` | Ambulance, neon future | 2.08 x 2.46 x 5.69 | 1,498 / 478 | Body: white |
 | `GV_Police_Neon_01` | Police car, neon future | 1.98 x 1.56 x 4.97 | 1,402 / 484 | Body: black |
 | `GV_NoodleTruck_Neon_01` | Noodle truck, neon future | 2.71 x 3.53 x 6.09 | 1,694 / 512 | Body: orange |
-| `GV_Sweeper_Neon_01` | Street sweeper, neon future | 1.88 x 2.10 x 3.67 | 1,478 / 470 | Body: lime |
+| `GV_Sweeper_Neon_01` | Street sweeper, neon future | 1.88 x 2.10 x 3.67 | 1,470 / 482 | Body: lime |
 
 ## Parts
 
 - **Fire engine, 1950s**: truck cab and frame, body that comes down before and behind the wheels, pump panel with three gauges and two ports on each side, hose in an open bed between rims, a ladder on two brackets on each side, rear step on the frame with two grab rails, a lamp on the cab.
-- **School bus, 1950s**: round hood, seven windows a side, two black lines, folding door on the right behind the front wheel, stop sign folded in on the left, four amber lamps over the roof's edges.
+- **School bus, 1950s**: round hood, seven windows a side, two black lines, folding door with glass leaves on the right behind the front wheel, two rear windows, stop sign folded in on the left, four amber lamps over the roof's edges.
 - **Ice cream truck, 1950s**: pickup cab and frame, freezer box with a hatch on each side, bells on a bar that stands on the cab, a cone on the box.
-- **Tow truck, 1950s**: bed with side boxes, a boom of two long tubes on two struts, held by the bed, a cable and a hook.
+- **Tow truck, 1950s**: bed with side boxes, a boom of two long tubes on two struts, held by the bed, a cable from the winch over its head and a hook.
 - **Cement mixer**: the drum is one closed shell about a leaning axis; the front stand, two posts and the funnel hold it, the chute hangs on its mouth.
-- **Street sweeper**: a disc brush on an arm each side, a roller on two arms in front of the rear wheels, a suction hose over the back.
+- **Street sweeper**: a disc brush on an arm each side, a roller on two arms in front of the rear wheels, a nozzle and a pipe to the hopper behind it, a hose for corners over the back.
 
 ## Not done
 

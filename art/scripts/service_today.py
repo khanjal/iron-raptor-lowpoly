@@ -99,12 +99,13 @@ def street_sweeper(p, far):
     lib.lathe(p, BLACK, [(-0.90, 0.26), (0.90, 0.26)], centre=(0.62, 0.26), axis="x", n=6 if far else 10)
     for s in SIDES:
         rod(p, STEEL, (s * 0.84, 0.62, 0.26), (s * 0.84, 0.30, 1.00), 0.045, n=4)
+    block(p, BLACK, (-0.80, 0.98, 0.05), (0.80, 1.14, 0.22))                     # the nozzle behind the roller and its pipe up to the hopper
+    rod(p, STEEL, (0.0, 1.06, 0.18), (0.0, 1.06, 1.00), 0.12, n=4 if far else 8)
     beacon(p, far, AMBER, 0.0, -2.10, 2.55)
     if far:
         return p
-    for y in range(4):
-        for s in SIDES:
-            p.box(BLACK, (s * 1.12, 0.10 + 0.34 * y, 2.16), (0.03, 0.22, 0.36))
+    for k in range(4):
+        picture(p, YELLOW, BLACK, strip(-0.01 + 0.34 * k, 0.21 + 0.34 * k, 1.98, 2.34))
     for s in SIDES:
         for y in (-0.92, 2.20):
             p.box(AMBER, (s * 1.12, y, 1.10), (0.04, 0.14, 0.07))
@@ -158,6 +159,7 @@ def tow_flatbed(p, far):
         return p
     lib.lathe(p, STEEL, [(-0.30, 0.13), (0.30, 0.13)], centre=(-1.76, 1.24), axis="x", n=8)
     rod(p, BLACK, (0.0, -1.66, 1.30), (0.0, 1.40, 1.145), 0.014, n=3)
+    block(p, CHROME, (-0.05, 1.38, 1.12), (0.05, 1.56, 1.17))                   # the hook at its end
     for s in SIDES:
         for y in (-1.20, 0.10, 2.70):
             p.box(AMBER, (s * 1.14, y, 1.10), (0.03, 0.12, 0.06))
