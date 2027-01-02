@@ -1862,6 +1862,36 @@
     "noisy"
    ]
   },
+  "FD_BakeryBox_01": {
+   "parts": {
+    "Lid": {
+     "kind": "hinge",
+     "axis": "x",
+     "pivot": [
+      0.0,
+      0.144,
+      0.064
+     ],
+     "limit": -115,
+     "rest": -105
+    }
+   },
+   "slots": {
+    "Inside": {
+     "position": [
+      0,
+      0,
+      0.0052
+     ],
+     "size": [
+      0.4,
+      0.26,
+      0.055
+     ],
+     "part": null
+    }
+   }
+  },
   "FD_EggCarton_01": {
    "parts": {
     "Lid": {
@@ -34726,6 +34756,150 @@
     "noisy"
    ]
   },
+  "GH_Foosball_01": {
+   "parts": {
+    "Rod1": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.525,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod2": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.375,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod4": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.075,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod6": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.225,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod8": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.525,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod7": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.375,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod5": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.075,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Rod3": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      -0.225,
+      0.0,
+      0.79
+     ],
+     "limit": 360,
+     "rest": 0.0
+    },
+    "Ball": {
+     "kind": "spin",
+     "axis": "y",
+     "pivot": [
+      0.03,
+      0.045,
+      0.7225
+     ],
+     "limit": 360,
+     "rest": 0.0
+    }
+   },
+   "slots": {
+    "Ball": {
+     "position": [
+      0.0,
+      0.0,
+      0.7225
+     ],
+     "size": [
+      0.035,
+      0.035,
+      0.035
+     ],
+     "part": null
+    },
+    "Player_1": {
+     "position": [
+      0.0,
+      -0.8,
+      0.0
+     ],
+     "size": [
+      1.0,
+      0.45,
+      1.7
+     ],
+     "part": null
+    },
+    "Player_2": {
+     "position": [
+      0.0,
+      0.8,
+      0.0
+     ],
+     "size": [
+      1.0,
+      0.45,
+      1.7
+     ],
+     "part": null
+    }
+   }
+  },
   "GH_Fridge_01": {
    "parts": {},
    "slots": {},
@@ -36138,6 +36312,24 @@
     "possess",
     "power"
    ]
+  },
+  "GH_ServingTray_01": {
+   "parts": {},
+   "slots": {
+    "Top": {
+     "position": [
+      0,
+      0,
+      0.0065
+     ],
+     "size": [
+      0.36,
+      0.22,
+      0.12
+     ],
+     "part": null
+    }
+   }
   },
   "GH_Shelf_Cube_01": {
    "parts": {

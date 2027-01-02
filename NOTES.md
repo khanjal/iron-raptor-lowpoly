@@ -1190,6 +1190,10 @@ Known: the leaf opened alone stops 24 degrees short of the left half, so that "O
 
 **Not checked:** on a phone, or in a game engine other than three.js. The newspaper and its leaf are flat boards: they do not bend.
 
+## The break room (2027-01-02)
+
+Nine models for an office break room that changes from day to day (`art/scripts/break_room.py`, `tools/catalog_break_room.py`, brief `docs/assets/briefs/break-room.md`): a foosball table, three cupcakes, a cookie, a muffin, a bagel, an open bakery box and a serving tray; the site goes to 2,268. The foosball rods spin but do not slide, since a part has one movement; `tests/test_break_room.py` measures that a game may slide them 5 cm itself. **Not checked:** on a phone, or in a game engine other than three.js.
+
 ## Vehicles to hide in a city (2027-01-02)
 
-2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, `tests/test_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,261. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
+2 new models, easter eggs for the city outside an office game's windows (`art/scripts/eggs.py`, group `eggs`, `tools/catalog_eggs.py`, `tests/test_eggs.py`, brief `docs/assets/briefs/eggs.md`); the site goes to 2,270. The owner asked for a flying time-travel car and a ghost-hunting ambulance in the manner of two films. Both film cars are protected designs, so these are our own: the brief lists what is different on purpose. They use the bodies, cabins and wheels of `era_shapes.py`. **Looked at:** both from four sides, and in the game from the office window and from close by. **Not done:** no far versions (there is one of each in view at most), and no lawyer has looked at them.
