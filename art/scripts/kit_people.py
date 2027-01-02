@@ -109,6 +109,7 @@ def dress(recipe, mf=None, skin=None, body=True):
     if kit_pieces.clashes(pieces):
         raise ValueError(f"two pieces want the same: {kit_pieces.clashes(pieces)}")
     figure = Worn(recipe["base"], role, pieces).figure
+    figure.draws_hand = recipe.get("hand", figure.draws_hand)
     look = dict(recipe["look"])
     if skin:
         look["skin"] = skin
