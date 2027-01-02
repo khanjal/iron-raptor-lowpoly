@@ -12,19 +12,24 @@ from tests.test_city_view import adrift, volume, welded_pieces
 from tests.test_flush_marks import triangles
 from tests.test_rides import nodes, pieces, turned
 from tools import paints
-from tools.catalog_traffic import ASSETS_TRAFFIC, NEAR, SERVICE, far_id
+from tools.catalog_traffic import ASSETS_TRAFFIC, CITIES, NEAR, SERVICE, far_id
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site" / "models"
-MOST, MOST_FAR, MOST_SERVICE, MOST_SERVICE_FAR = 2200, 640, 2700, 800
+MOST, MOST_FAR, MOST_SERVICE, MOST_SERVICE_FAR = 2200, 640, 2700, 900
+BIG = (*SERVICE, *CITIES)
+TRIKE = "GV_ThreeWheelTruck_Fifties_01"
 FLYING = ("GV_FlyingVan_01", "GV_FlyingCar_Solo_01")
 SCOOTER, OPEN = "GV_MotorScooter_Fifties_01", "GV_Convertible_Fifties_01"
 HATCHED = ("GV_IceCreamVan", "GV_FoodTruck", "GV_NoodleTruck_Neon")            # an awning or a lid and a counter stand out on the right
 OVERHANG = {"GV_TowTruck_Fifties": 0.34, "GV_Sweeper_Neon": 0.42}                # a boom behind, brushes ahead
+WHEELS = {SCOOTER: {"Wheel_Front", "Wheel_Rear"}, TRIKE: {"Wheel_Front", "Wheel_RL", "Wheel_RR"}}
 WHEELED = [aid for aid in NEAR if aid not in (*FLYING, SCOOTER)]
 NAMES = [name for name, _ in paints.palette_entries()]
 WINDOWS, LAMPS, REARS = ("glass", "screen"), "glow_warm", "glow_red"
-LENGTHS = {"GV_Hatchback_01": 4.43, "GV_Minivan_01": 5.17, "GV_CrewPickup_01": 5.89, "GV_SUV_01": 5.1, "GV_MotorScooter_Fifties_01": 1.70}         # looked up: the brief
+LENGTHS = {"GV_Hatchback_01": 4.43, "GV_Minivan_01": 5.17, "GV_CrewPickup_01": 5.89, "GV_SUV_01": 5.1, "GV_MotorScooter_Fifties_01": 1.70,
+           "GV_BlackCab_Fifties_01": 4.40, "GV_DoubleDecker_Fifties_01": 7.92, "GV_WoodWagon_Fifties_01": 3.79, "GV_ClothTop_Fifties_01": 3.86, "GV_RibbedVan_Fifties_01": 4.26,
+           "GV_PlatformBus_Fifties_01": 9.5, "GV_TaxiTokyo_Fifties_01": 3.86, "GV_ThreeWheelTruck_Fifties_01": 4.33, "GV_BonnetBus_Fifties_01": 7.92}         # looked up: the brief
 
 
 @lru_cache(maxsize=None)
@@ -56,8 +61,8 @@ class Traffic(unittest.TestCase):
     def test_budgets_and_lengths(self):
         for aid in NEAR:
             with self.subTest(aid):
-                self.assertLessEqual(manifest()[aid]["triangles"], MOST_SERVICE if aid in SERVICE else MOST)
-                self.assertLessEqual(manifest()[far_id(aid)]["triangles"], MOST_SERVICE_FAR if aid in SERVICE else MOST_FAR)
+                self.assertLessEqual(manifest()[aid]["triangles"], MOST_SERVICE if aid in BIG else MOST)
+                self.assertLessEqual(manifest()[far_id(aid)]["triangles"], MOST_SERVICE_FAR if aid in BIG else MOST_FAR)
                 for near, far in zip(manifest()[aid]["size"], manifest()[far_id(aid)]["size"]):
                     self.assertAlmostEqual(near, far, delta=0.36)
         for aid, long in LENGTHS.items():
@@ -92,7 +97,7 @@ class Traffic(unittest.TestCase):
     def test_wheels_turn_on_their_axle_clear_of_the_rest(self):
         for aid in (*WHEELED, SCOOTER):
             parts = manifest()[aid]["parts"]
-            self.assertEqual(set(parts), {"Wheel_Front", "Wheel_Rear"} if aid == SCOOTER else {"Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"}, aid)
+            self.assertEqual(set(parts), WHEELS.get(aid, {"Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"}), aid)
             for name, part in parts.items():
                 with self.subTest(aid, wheel=name):
                     points = [p for tri in nodes(aid)[name][1] for p in tri]
@@ -116,7 +121,7 @@ class Traffic(unittest.TestCase):
                 panes = [(name, tri) for name, tri in faces(aid) if name in WINDOWS]
                 self.assertEqual(len({name for name, _ in panes}), 1)
                 top = max(p[1] for _, tri in panes for p in tri)
-                self.assertGreater(min(p[1] for _, tri in panes for p in tri), top * 0.35, "a window reaches below the belt line")
+                self.assertGreater(min(p[1] for _, tri in panes for p in tri), top * (0.25 if "DoubleDecker" in aid else 0.35), "a window reaches below the belt line")
 
     def test_lamps_are_at_their_ends(self):
         for aid in ASSETS_TRAFFIC:

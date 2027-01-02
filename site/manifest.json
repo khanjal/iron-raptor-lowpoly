@@ -276300,6 +276300,139 @@
    ]
   },
   {
+   "id": "GV_BonnetBus_FiftiesFar_01",
+   "name": "Bonnet bus, 1950s, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "background",
+    "bus",
+    "city",
+    "classic",
+    "country",
+    "distant",
+    "fifties",
+    "hood",
+    "lod",
+    "new",
+    "retro",
+    "street",
+    "tokyo",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 683,
+   "size": [
+    2.48,
+    2.82,
+    8.04
+   ],
+   "glb": "models/GV_BonnetBus_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_BonnetBus_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BonnetBus_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_BonnetBus_Fifties_01",
+   "name": "Bonnet bus, 1950s",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "bus",
+    "city",
+    "classic",
+    "country",
+    "fifties",
+    "hood",
+    "new",
+    "retro",
+    "street",
+    "tokyo",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1936,
+   "size": [
+    2.483,
+    2.82,
+    8.04
+   ],
+   "glb": "models/GV_BonnetBus_Fifties_01.glb",
+   "thumb": "thumbs/GV_BonnetBus_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.07,
+      0.45,
+      2.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.07,
+      0.45,
+      2.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.07,
+      0.45,
+      -1.34
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.07,
+      0.45,
+      -1.34
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BonnetBus_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_BonnetBus_Fifties_01.interactions.json"
+  },
+  {
    "id": "GV_Bus_NeonFar_01",
    "name": "Ground bus, neon future, distant",
    "type": "vehicles/road/city-bus",
@@ -276914,6 +277047,423 @@
    ]
   },
   {
+   "id": "GV_DoubleDecker_FiftiesFar_01",
+   "name": "Double-decker bus, 1950s, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "background",
+    "bus",
+    "cab",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "half",
+    "lod",
+    "london",
+    "new",
+    "open",
+    "platform",
+    "pole",
+    "retro",
+    "stairs",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 862,
+   "size": [
+    2.32,
+    4.38,
+    7.89
+   ],
+   "glb": "models/GV_DoubleDecker_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_Fifties_01",
+   "name": "Double-decker bus, 1950s",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "bus",
+    "cab",
+    "city",
+    "classic",
+    "fifties",
+    "half",
+    "london",
+    "new",
+    "open",
+    "platform",
+    "pole",
+    "retro",
+    "stairs",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2151,
+   "size": [
+    2.29,
+    4.38,
+    7.884
+   ],
+   "glb": "models/GV_DoubleDecker_Fifties_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.98,
+      0.5,
+      3.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.98,
+      0.5,
+      3.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.98,
+      0.5,
+      -1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.98,
+      0.5,
+      -1.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_DoubleDecker_Fifties_01.interactions.json"
+  },
+  {
+   "id": "GV_DoubleDecker_NeonFar_01",
+   "name": "Double-decker bus, neon future, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "background",
+    "bus",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "glass",
+    "lod",
+    "london",
+    "neon",
+    "new",
+    "panels",
+    "sci-fi",
+    "solar",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 746,
+   "size": [
+    2.53,
+    4.18,
+    10.28
+   ],
+   "glb": "models/GV_DoubleDecker_NeonFar_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_Neon_01"
+   ]
+  },
+  {
+   "id": "GV_DoubleDecker_Neon_01",
+   "name": "Double-decker bus, neon future",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "bus",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glass",
+    "london",
+    "neon",
+    "new",
+    "panels",
+    "sci-fi",
+    "solar",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1614,
+   "size": [
+    2.475,
+    4.18,
+    10.28
+   ],
+   "glb": "models/GV_DoubleDecker_Neon_01.glb",
+   "thumb": "thumbs/GV_DoubleDecker_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.075,
+      0.47,
+      3.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.075,
+      0.47,
+      3.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.075,
+      0.47,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.075,
+      0.47,
+      -2.9
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_DoubleDecker_NeonFar_01"
+   ],
+   "interactions": "models/GV_DoubleDecker_Neon_01.interactions.json"
+  },
+  {
+   "id": "GV_GardenBus_NeonFar_01",
+   "name": "Garden bus, neon future, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "background",
+    "bus",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "glass",
+    "green",
+    "lod",
+    "neon",
+    "new",
+    "paris",
+    "plants",
+    "roof",
+    "sci-fi",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 856,
+   "size": [
+    2.53,
+    3.393,
+    9.97
+   ],
+   "glb": "models/GV_GardenBus_NeonFar_01.glb",
+   "thumb": "thumbs/GV_GardenBus_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_GardenBus_Neon_01"
+   ]
+  },
+  {
+   "id": "GV_GardenBus_Neon_01",
+   "name": "Garden bus, neon future",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "bus",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glass",
+    "green",
+    "neon",
+    "new",
+    "paris",
+    "plants",
+    "roof",
+    "sci-fi",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1968,
+   "size": [
+    2.5,
+    3.393,
+    9.97
+   ],
+   "glb": "models/GV_GardenBus_Neon_01.glb",
+   "thumb": "thumbs/GV_GardenBus_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.085,
+      0.44,
+      3.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.085,
+      0.44,
+      3.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.085,
+      0.44,
+      -3.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.085,
+      0.44,
+      -3.0
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_GardenBus_NeonFar_01"
+   ],
+   "interactions": "models/GV_GardenBus_Neon_01.interactions.json"
+  },
+  {
    "id": "GV_ParisBusFar_01",
    "name": "City bus, white and green, distant",
    "type": "vehicles/road/city-bus",
@@ -276979,6 +277529,141 @@
      }
     }
    ]
+  },
+  {
+   "id": "GV_PlatformBus_FiftiesFar_01",
+   "name": "Open-platform bus, 1950s, distant",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "background",
+    "bus",
+    "chain",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "hood",
+    "lod",
+    "new",
+    "paris",
+    "platform",
+    "retro",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 692,
+   "size": [
+    2.38,
+    2.86,
+    9.39
+   ],
+   "glb": "models/GV_PlatformBus_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_PlatformBus_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_PlatformBus_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_PlatformBus_Fifties_01",
+   "name": "Open-platform bus, 1950s",
+   "type": "vehicles/road/city-bus",
+   "tags": [
+    "1950s",
+    "bus",
+    "chain",
+    "city",
+    "classic",
+    "fifties",
+    "hood",
+    "new",
+    "paris",
+    "platform",
+    "retro",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2061,
+   "size": [
+    2.35,
+    2.86,
+    9.6
+   ],
+   "glb": "models/GV_PlatformBus_Fifties_01.glb",
+   "thumb": "thumbs/GV_PlatformBus_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.015,
+      0.47,
+      3.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.015,
+      0.47,
+      3.62
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      1.015,
+      0.47,
+      -1.76
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -1.015,
+      0.47,
+      -1.76
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_PlatformBus_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_PlatformBus_Fifties_01.interactions.json"
   },
   {
    "id": "GV_Bubble_NeonFar_01",
@@ -277621,6 +278306,143 @@
      }
     }
    ]
+  },
+  {
+   "id": "GV_ClothTop_FiftiesFar_01",
+   "name": "Cloth-roofed small car, 1950s, distant",
+   "type": "vehicles/road/city-car",
+   "tags": [
+    "1950s",
+    "background",
+    "canvas",
+    "car",
+    "cheap",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "lod",
+    "new",
+    "paris",
+    "retro",
+    "roof",
+    "street",
+    "traffic",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 712,
+   "size": [
+    1.51,
+    1.58,
+    3.849
+   ],
+   "glb": "models/GV_ClothTop_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_ClothTop_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_ClothTop_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_ClothTop_Fifties_01",
+   "name": "Cloth-roofed small car, 1950s",
+   "type": "vehicles/road/city-car",
+   "tags": [
+    "1950s",
+    "canvas",
+    "car",
+    "cheap",
+    "city",
+    "classic",
+    "fifties",
+    "new",
+    "paris",
+    "retro",
+    "roof",
+    "street",
+    "traffic",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2030,
+   "size": [
+    1.48,
+    1.58,
+    3.865
+   ],
+   "glb": "models/GV_ClothTop_Fifties_01.glb",
+   "thumb": "thumbs/GV_ClothTop_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.65,
+      0.31,
+      1.22
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.65,
+      0.31,
+      1.22
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.65,
+      0.31,
+      -1.18
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.65,
+      0.31,
+      -1.18
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_ClothTop_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_ClothTop_Fifties_01.interactions.json"
   },
   {
    "id": "GV_SmallCar_FiftiesFar_01",
@@ -285860,6 +286682,272 @@
    ]
   },
   {
+   "id": "GV_LimousineFar_01",
+   "name": "Stretch limousine, distant",
+   "type": "vehicles/road/limousine",
+   "tags": [
+    "background",
+    "car",
+    "city",
+    "distant",
+    "las",
+    "lod",
+    "long",
+    "modern",
+    "new",
+    "party",
+    "street",
+    "today",
+    "traffic",
+    "vegas"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 444,
+   "size": [
+    2.01,
+    1.49,
+    8.48
+   ],
+   "glb": "models/GV_LimousineFar_01.glb",
+   "thumb": "thumbs/GV_LimousineFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Limousine_01"
+   ]
+  },
+  {
+   "id": "GV_Limousine_01",
+   "name": "Stretch limousine",
+   "type": "vehicles/road/limousine",
+   "tags": [
+    "car",
+    "city",
+    "las",
+    "long",
+    "modern",
+    "new",
+    "party",
+    "street",
+    "today",
+    "traffic",
+    "vegas"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1682,
+   "size": [
+    2.27,
+    1.49,
+    8.51
+   ],
+   "glb": "models/GV_Limousine_01.glb",
+   "thumb": "thumbs/GV_Limousine_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.855,
+      0.35,
+      3.26
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.855,
+      0.35,
+      3.26
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.855,
+      0.35,
+      -2.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.855,
+      0.35,
+      -2.96
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_LimousineFar_01"
+   ],
+   "interactions": "models/GV_Limousine_01.interactions.json"
+  },
+  {
+   "id": "GV_Limousine_FiftiesFar_01",
+   "name": "Limousine, 1950s, distant",
+   "type": "vehicles/road/limousine",
+   "tags": [
+    "1950s",
+    "background",
+    "car",
+    "chauffeur",
+    "chrome",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "fins",
+    "lod",
+    "long",
+    "new",
+    "retro",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 456,
+   "size": [
+    2.05,
+    1.59,
+    6.01
+   ],
+   "glb": "models/GV_Limousine_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_Limousine_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_Limousine_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_Limousine_Fifties_01",
+   "name": "Limousine, 1950s",
+   "type": "vehicles/road/limousine",
+   "tags": [
+    "1950s",
+    "car",
+    "chauffeur",
+    "chrome",
+    "city",
+    "classic",
+    "fifties",
+    "fins",
+    "long",
+    "new",
+    "retro",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2054,
+   "size": [
+    2.29,
+    1.59,
+    6.185
+   ],
+   "glb": "models/GV_Limousine_Fifties_01.glb",
+   "thumb": "thumbs/GV_Limousine_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.37,
+      2.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.37,
+      2.02
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.885,
+      0.37,
+      -1.78
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.885,
+      0.37,
+      -1.78
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_Limousine_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_Limousine_Fifties_01.interactions.json"
+  },
+  {
    "id": "GV_MinivanFar_01",
    "name": "Minivan, distant",
    "type": "vehicles/road/minivan",
@@ -293386,6 +294474,143 @@
    ]
   },
   {
+   "id": "GV_WoodWagon_FiftiesFar_01",
+   "name": "Wooden wagon, 1950s, distant",
+   "type": "vehicles/road/station-wagon",
+   "tags": [
+    "1950s",
+    "background",
+    "car",
+    "city",
+    "classic",
+    "distant",
+    "estate",
+    "fifties",
+    "frame",
+    "lod",
+    "london",
+    "new",
+    "retro",
+    "street",
+    "timber",
+    "traffic",
+    "woodie"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 634,
+   "size": [
+    1.58,
+    1.48,
+    3.85
+   ],
+   "glb": "models/GV_WoodWagon_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_WoodWagon_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_WoodWagon_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_WoodWagon_Fifties_01",
+   "name": "Wooden wagon, 1950s",
+   "type": "vehicles/road/station-wagon",
+   "tags": [
+    "1950s",
+    "car",
+    "city",
+    "classic",
+    "estate",
+    "fifties",
+    "frame",
+    "london",
+    "new",
+    "retro",
+    "street",
+    "timber",
+    "traffic",
+    "woodie"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2148,
+   "size": [
+    1.88,
+    1.48,
+    4.0
+   ],
+   "glb": "models/GV_WoodWagon_Fifties_01.glb",
+   "thumb": "thumbs/GV_WoodWagon_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.68,
+      0.29,
+      1.16
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.68,
+      0.29,
+      1.16
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.68,
+      0.29,
+      -1.03
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.68,
+      0.29,
+      -1.03
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_WoodWagon_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_WoodWagon_Fifties_01.interactions.json"
+  },
+  {
    "id": "GV_Crawler_NeonFar_01",
    "name": "Off-roader, neon future, distant",
    "type": "vehicles/road/suv",
@@ -294102,6 +295327,278 @@
    ]
   },
   {
+   "id": "GV_BlackCab_FiftiesFar_01",
+   "name": "Black cab, 1950s, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "background",
+    "car",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "lod",
+    "london",
+    "luggage",
+    "new",
+    "platform",
+    "retro",
+    "street",
+    "taxi",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 821,
+   "size": [
+    1.74,
+    1.875,
+    4.36
+   ],
+   "glb": "models/GV_BlackCab_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_BlackCab_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BlackCab_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_BlackCab_Fifties_01",
+   "name": "Black cab, 1950s",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "car",
+    "city",
+    "classic",
+    "fifties",
+    "london",
+    "luggage",
+    "new",
+    "platform",
+    "retro",
+    "street",
+    "taxi",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2115,
+   "size": [
+    1.71,
+    1.875,
+    4.36
+   ],
+   "glb": "models/GV_BlackCab_Fifties_01.glb",
+   "thumb": "thumbs/GV_BlackCab_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.75,
+      0.36,
+      1.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.75,
+      0.36,
+      1.52
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.75,
+      0.36,
+      -1.29
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.75,
+      0.36,
+      -1.29
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BlackCab_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_BlackCab_Fifties_01.interactions.json"
+  },
+  {
+   "id": "GV_BlackCab_NeonFar_01",
+   "name": "Black cab, neon future, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "background",
+    "car",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "lamps",
+    "lod",
+    "london",
+    "neon",
+    "new",
+    "round",
+    "sci-fi",
+    "street",
+    "taxi",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 404,
+   "size": [
+    1.95,
+    1.97,
+    4.695
+   ],
+   "glb": "models/GV_BlackCab_NeonFar_01.glb",
+   "thumb": "thumbs/GV_BlackCab_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_BlackCab_Neon_01"
+   ]
+  },
+  {
+   "id": "GV_BlackCab_Neon_01",
+   "name": "Black cab, neon future",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "car",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "lamps",
+    "london",
+    "neon",
+    "new",
+    "round",
+    "sci-fi",
+    "street",
+    "taxi",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1484,
+   "size": [
+    1.92,
+    1.97,
+    4.716
+   ],
+   "glb": "models/GV_BlackCab_Neon_01.glb",
+   "thumb": "thumbs/GV_BlackCab_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.835,
+      0.36,
+      1.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.835,
+      0.36,
+      1.48
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.835,
+      0.36,
+      -1.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.835,
+      0.36,
+      -1.44
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_BlackCab_NeonFar_01"
+   ],
+   "interactions": "models/GV_BlackCab_Neon_01.interactions.json"
+  },
+  {
    "id": "GV_TaxiFar_01",
    "name": "Taxi, distant",
    "type": "vehicles/road/taxi",
@@ -294159,6 +295656,145 @@
      "hex": "#1B1B1E"
     }
    ]
+  },
+  {
+   "id": "GV_TaxiParis_FiftiesFar_01",
+   "name": "Paris taxi, 1950s, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "background",
+    "board",
+    "car",
+    "city",
+    "classic",
+    "distant",
+    "fifties",
+    "hood",
+    "lod",
+    "long",
+    "new",
+    "retro",
+    "running",
+    "sedan",
+    "street",
+    "traffic",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 704,
+   "size": [
+    1.73,
+    1.62,
+    4.43
+   ],
+   "glb": "models/GV_TaxiParis_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_TaxiParis_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_TaxiParis_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_TaxiParis_Fifties_01",
+   "name": "Paris taxi, 1950s",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "board",
+    "car",
+    "city",
+    "classic",
+    "fifties",
+    "hood",
+    "long",
+    "new",
+    "retro",
+    "running",
+    "sedan",
+    "street",
+    "traffic",
+    "wings"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2076,
+   "size": [
+    1.7,
+    1.62,
+    4.475
+   ],
+   "glb": "models/GV_TaxiParis_Fifties_01.glb",
+   "thumb": "thumbs/GV_TaxiParis_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.75,
+      0.345,
+      1.55
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.75,
+      0.345,
+      1.55
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.75,
+      0.345,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.75,
+      0.345,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_TaxiParis_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_TaxiParis_Fifties_01.interactions.json"
   },
   {
    "id": "GV_TaxiTokyoFar_01",
@@ -294230,6 +295866,276 @@
      }
     }
    ]
+  },
+  {
+   "id": "GV_TaxiTokyo_FiftiesFar_01",
+   "name": "Tokyo taxi, 1950s, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "background",
+    "car",
+    "city",
+    "classic",
+    "distant",
+    "fender",
+    "fifties",
+    "lod",
+    "mirrors",
+    "new",
+    "retro",
+    "sedan",
+    "small",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 484,
+   "size": [
+    1.5,
+    1.615,
+    3.93
+   ],
+   "glb": "models/GV_TaxiTokyo_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_TaxiTokyo_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_TaxiTokyo_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_TaxiTokyo_Fifties_01",
+   "name": "Tokyo taxi, 1950s",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "1950s",
+    "car",
+    "city",
+    "classic",
+    "fender",
+    "fifties",
+    "mirrors",
+    "new",
+    "retro",
+    "sedan",
+    "small",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2096,
+   "size": [
+    1.496,
+    1.615,
+    4.08
+   ],
+   "glb": "models/GV_TaxiTokyo_Fifties_01.glb",
+   "thumb": "thumbs/GV_TaxiTokyo_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.64,
+      0.29,
+      1.14
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.29,
+      1.14
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.64,
+      0.29,
+      -1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.64,
+      0.29,
+      -1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_TaxiTokyo_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_TaxiTokyo_Fifties_01.interactions.json"
+  },
+  {
+   "id": "GV_TaxiTokyo_NeonFar_01",
+   "name": "Tokyo taxi, neon future, distant",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "background",
+    "car",
+    "city",
+    "cyberpunk",
+    "distant",
+    "future",
+    "futuristic",
+    "glass",
+    "lantern",
+    "lod",
+    "neon",
+    "new",
+    "sci-fi",
+    "street",
+    "tiny",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 420,
+   "size": [
+    1.63,
+    2.04,
+    3.77
+   ],
+   "glb": "models/GV_TaxiTokyo_NeonFar_01.glb",
+   "thumb": "thumbs/GV_TaxiTokyo_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_TaxiTokyo_Neon_01"
+   ]
+  },
+  {
+   "id": "GV_TaxiTokyo_Neon_01",
+   "name": "Tokyo taxi, neon future",
+   "type": "vehicles/road/taxi",
+   "tags": [
+    "car",
+    "city",
+    "cyberpunk",
+    "future",
+    "futuristic",
+    "glass",
+    "lantern",
+    "neon",
+    "new",
+    "sci-fi",
+    "street",
+    "tiny",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1332,
+   "size": [
+    1.6,
+    2.04,
+    3.77
+   ],
+   "glb": "models/GV_TaxiTokyo_Neon_01.glb",
+   "thumb": "thumbs/GV_TaxiTokyo_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.685,
+      0.3,
+      1.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.685,
+      0.3,
+      1.2
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.685,
+      0.3,
+      -1.18
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.685,
+      0.3,
+      -1.18
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_TaxiTokyo_NeonFar_01"
+   ],
+   "interactions": "models/GV_TaxiTokyo_Neon_01.interactions.json"
   },
   {
    "id": "GV_Taxi_FiftiesFar_01",
@@ -297083,6 +298989,126 @@
    ]
   },
   {
+   "id": "GV_ThreeWheelTruck_FiftiesFar_01",
+   "name": "Three-wheeled truck, 1950s, distant",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "1950s",
+    "background",
+    "bed",
+    "cargo",
+    "city",
+    "classic",
+    "crates",
+    "distant",
+    "fifties",
+    "lod",
+    "new",
+    "retro",
+    "street",
+    "tokyo",
+    "traffic",
+    "trike"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 598,
+   "size": [
+    1.704,
+    1.88,
+    4.27
+   ],
+   "glb": "models/GV_ThreeWheelTruck_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_ThreeWheelTruck_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_ThreeWheelTruck_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_ThreeWheelTruck_Fifties_01",
+   "name": "Three-wheeled truck, 1950s",
+   "type": "vehicles/road/truck",
+   "tags": [
+    "1950s",
+    "bed",
+    "cargo",
+    "city",
+    "classic",
+    "crates",
+    "fifties",
+    "new",
+    "retro",
+    "street",
+    "tokyo",
+    "traffic",
+    "trike"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1576,
+   "size": [
+    1.95,
+    1.88,
+    4.295
+   ],
+   "glb": "models/GV_ThreeWheelTruck_Fifties_01.glb",
+   "thumb": "thumbs/GV_ThreeWheelTruck_Fifties_01.png",
+   "parts": {
+    "Wheel_Front": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.0,
+      0.33,
+      1.5
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.72,
+      0.33,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.72,
+      0.33,
+      -1.36
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_ThreeWheelTruck_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_ThreeWheelTruck_Fifties_01.interactions.json"
+  },
+  {
    "id": "GV_TowFlatbedFar_01",
    "name": "Flatbed tow truck, distant",
    "type": "vehicles/road/truck",
@@ -298323,6 +300349,143 @@
    ]
   },
   {
+   "id": "GV_KeiVan_NeonFar_01",
+   "name": "Tiny van, neon future, distant",
+   "type": "vehicles/road/van",
+   "tags": [
+    "background",
+    "city",
+    "cyberpunk",
+    "delivery",
+    "distant",
+    "future",
+    "futuristic",
+    "kei",
+    "lod",
+    "microvan",
+    "neon",
+    "new",
+    "parcels",
+    "sci-fi",
+    "street",
+    "tokyo",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 454,
+   "size": [
+    1.51,
+    2.17,
+    3.43
+   ],
+   "glb": "models/GV_KeiVan_NeonFar_01.glb",
+   "thumb": "thumbs/GV_KeiVan_NeonFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_KeiVan_Neon_01"
+   ]
+  },
+  {
+   "id": "GV_KeiVan_Neon_01",
+   "name": "Tiny van, neon future",
+   "type": "vehicles/road/van",
+   "tags": [
+    "city",
+    "cyberpunk",
+    "delivery",
+    "future",
+    "futuristic",
+    "kei",
+    "microvan",
+    "neon",
+    "new",
+    "parcels",
+    "sci-fi",
+    "street",
+    "tokyo",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 1502,
+   "size": [
+    1.48,
+    2.17,
+    3.43
+   ],
+   "glb": "models/GV_KeiVan_Neon_01.glb",
+   "thumb": "thumbs/GV_KeiVan_Neon_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.63,
+      0.28,
+      1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.63,
+      0.28,
+      1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.63,
+      0.28,
+      -1.06
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.63,
+      0.28,
+      -1.06
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_KeiVan_NeonFar_01"
+   ],
+   "interactions": "models/GV_KeiVan_Neon_01.interactions.json"
+  },
+  {
    "id": "GV_MilkTruck_FiftiesFar_01",
    "name": "Milk truck, 1950s, distant",
    "type": "vehicles/road/van",
@@ -299214,6 +301377,141 @@
      }
     }
    ]
+  },
+  {
+   "id": "GV_RibbedVan_FiftiesFar_01",
+   "name": "Corrugated van, 1950s, distant",
+   "type": "vehicles/road/van",
+   "tags": [
+    "1950s",
+    "background",
+    "city",
+    "classic",
+    "delivery",
+    "distant",
+    "fifties",
+    "lod",
+    "metal",
+    "new",
+    "paris",
+    "retro",
+    "ribbed",
+    "sheet",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": false,
+   "triangles": 784,
+   "size": [
+    2.03,
+    2.32,
+    4.295
+   ],
+   "glb": "models/GV_RibbedVan_FiftiesFar_01.glb",
+   "thumb": "thumbs/GV_RibbedVan_FiftiesFar_01.png",
+   "parts": {},
+   "clips": [],
+   "variants": [
+    "GV_RibbedVan_Fifties_01"
+   ]
+  },
+  {
+   "id": "GV_RibbedVan_Fifties_01",
+   "name": "Corrugated van, 1950s",
+   "type": "vehicles/road/van",
+   "tags": [
+    "1950s",
+    "city",
+    "classic",
+    "delivery",
+    "fifties",
+    "metal",
+    "new",
+    "paris",
+    "retro",
+    "ribbed",
+    "sheet",
+    "street",
+    "traffic"
+   ],
+   "rigged": false,
+   "interactive": true,
+   "triangles": 2152,
+   "size": [
+    2.35,
+    2.32,
+    4.331
+   ],
+   "glb": "models/GV_RibbedVan_Fifties_01.glb",
+   "thumb": "thumbs/GV_RibbedVan_Fifties_01.png",
+   "parts": {
+    "Wheel_FL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.89,
+      0.34,
+      1.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_FR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.89,
+      0.34,
+      1.42
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RL": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      0.89,
+      0.34,
+      -1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    },
+    "Wheel_RR": {
+     "kind": "spin",
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "pivot": [
+      -0.89,
+      0.34,
+      -1.08
+     ],
+     "limit": 360.0,
+     "rest": 0.0
+    }
+   },
+   "clips": [],
+   "variants": [
+    "GV_RibbedVan_FiftiesFar_01"
+   ],
+   "interactions": "models/GV_RibbedVan_Fifties_01.interactions.json"
   },
   {
    "id": "GV_VanFar_01",
