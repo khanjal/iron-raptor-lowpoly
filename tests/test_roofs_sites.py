@@ -59,7 +59,7 @@ class LargeRoofThings(FarSet, unittest.TestCase):
         area = sum(abs((b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])) / 2 for a, b, c in white)
         self.assertAlmostEqual(area, 2 * 0.7 * 4.4 + 1.6 * 0.7, delta=0.01)
         corners = {(round(abs(q[0]), 2), round(abs(q[2]), 2)) for tri in white for q in tri}
-        self.assertTrue({(1.5, 2.2), (0.8, 2.2), (0.8, 0.35)} <= corners)
+        self.assertLessEqual({(1.5, 2.2), (0.8, 2.2), (0.8, 0.35)}, corners)
 
     def test_people_get_in(self):
         """Up the steps of the pool, onto the garden's floor from the front, and along the pool's left side."""
