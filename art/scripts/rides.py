@@ -151,7 +151,7 @@ def _bike_rear(p, rear):
     prism(p, TEAL, case, -0.0760, -0.0625, plane="x")
 
 
-def _bike_saddle(p):
+def saddle(p):
     """A wide sprung saddle: broad behind, a nose in front."""
     outline = [(0.075, 0.395), (0.092, 0.350), (0.070, 0.290), (0.026, 0.235), (0.018, 0.140), (-0.018, 0.140), (-0.026, 0.235),
                (-0.070, 0.290), (-0.092, 0.350), (-0.075, 0.395)]
@@ -185,6 +185,24 @@ def _bike_front(p, pivot, axis, axle):
     rod(p, STEEL, (0, -0.405, 0.748), (0, crown[1], crown[2]), 0.007, n=4)
 
 
+def crank_arms(p, bottom):
+    """The crank's axle and its two arms, which lie level, the left one forward."""
+    lathe(p, DARK, [(-0.094, 0.012), (0.094, 0.012)], centre=bottom[1:], axis="x", n=4)
+    for s in SIDES:
+        rod(p, STEEL, (s * 0.088, bottom[1] + s * 0.012, bottom[2]), (s * 0.088, bottom[1] - s * 0.170, bottom[2]), 0.0095, n=4)
+
+
+def pedals(p, bottom):
+    """A pedal on each arm of the crank, with the places of a rider's feet on them and hands on the bar over them."""
+    for s in SIDES:
+        pedal = (s * 0.145, bottom[1] - s * 0.165, bottom[2])
+        with spin(p, f"Pedal_{letter(s)}", pedal, on="Crank"):
+            p.box(BLACK, pedal, (0.088, 0.085, 0.024))
+            rod(p, STEEL, (s * 0.084, *pedal[1:]), (s * 0.110, *pedal[1:]), 0.006, n=4)
+        p.slot(f"Foot_{letter(s)}", (pedal[0], pedal[1], pedal[2] + 0.012), FOOT, f"Pedal_{letter(s)}")
+        p.slot(f"Hand_{letter(s)}", (s * 0.262, -0.092, 1.061), GRIP, "Steering")
+
+
 @piece("CityBike")
 def city_bike():
     """A low-step city bike with 28 inch wheels, mudguards, a chain case, a carrier and a basket."""
@@ -195,7 +213,7 @@ def city_bike():
     _bike_frame(p, bottom, seat_top, rear)
     rod(p, TEAL, along(pivot, axis, -0.145), pivot, 0.0225, n=5)
     _bike_rear(p, rear)
-    _bike_saddle(p)
+    saddle(p)
     with steering(p, pivot, axis, 40.0):
         _bike_front(p, pivot, axis, front)
     with spin(p, "Wheel_Front", (0.0, *front), on="Steering"):
@@ -203,16 +221,8 @@ def city_bike():
     with spin(p, "Wheel_Rear", (0.0, *rear)):
         spoked_wheel(p, (0.0, *rear), r, (0.040, 0.036))
     with spin(p, "Crank", bottom):
-        lathe(p, DARK, [(-0.094, 0.012), (0.094, 0.012)], centre=bottom[1:], axis="x", n=4)
-        for s in SIDES:
-            rod(p, STEEL, (s * 0.088, bottom[1] + s * 0.012, bottom[2]), (s * 0.088, bottom[1] - s * 0.170, bottom[2]), 0.0095, n=4)
-    for s in SIDES:
-        pedal = (s * 0.145, bottom[1] - s * 0.165, bottom[2])
-        with spin(p, f"Pedal_{letter(s)}", pedal, on="Crank"):
-            p.box(BLACK, pedal, (0.088, 0.085, 0.024))
-            rod(p, STEEL, (s * 0.084, *pedal[1:]), (s * 0.110, *pedal[1:]), 0.006, n=4)
-        p.slot(f"Foot_{letter(s)}", (pedal[0], pedal[1], pedal[2] + 0.012), FOOT, f"Pedal_{letter(s)}")
-        p.slot(f"Hand_{letter(s)}", (s * 0.262, -0.092, 1.061), GRIP, "Steering")
+        crank_arms(p, bottom)
+    pedals(p, bottom)
     with p.part("Kickstand", pivot=(0.066, 0.490, 0.338), kind="hinge", axis="x", limit=-98.0):
         rod(p, STEEL, (0.048, 0.490, 0.338), (0.074, 0.490, 0.338), 0.011)
         sweep(p, STEEL, [(0.070, 0.488, 0.338), (0.096, 0.790, 0.386), (0.108, 0.812, 0.388)], 0.007, n=4)

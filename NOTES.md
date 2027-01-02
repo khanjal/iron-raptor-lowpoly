@@ -1240,3 +1240,9 @@ Eighteen buildings after real ones at Times Square, the Flatiron corner, Central
 Panes on these stand 15 to 20 cm off a flat wall instead of 6, because at 6 they flickered in the first pictures from across a city; the test allows that on these where they are over 40 m high (on the others over 150 m). On the towers a pane stands for two to four floors, which keeps each at 3,500 triangles or fewer.
 
 Checked with `tests/test_city_buildings.py` (sizes, holes, hidden and doubled panes, flicker, loose parts) and looked at from the front, back, street and top in three.js. Taken from the first review: entrances people can use, a bay on the Flatiron's long sides that slants out, the twin towers slanting along the avenue. **Not checked:** in the game, at night, FBX, another engine, or by someone who lives there. The plans of `GB_CurvedBalconyFlats_01` and `GB_WhiteSteppedTower_01` and the depth of `GB_WideAvenueBlock_01` are judged, not read.
+
+## A 1950s bike and a hover scooter (2027-01-02)
+
+`GV_CruiserBike_01` and `GV_HoverScooter_01` (`art/scripts/era_rides.py`, group `era_rides`, `tools/catalog_rides.py`, brief `docs/assets/briefs/rides.md`, "Other times"); the site goes to 2,332. Asked for by the game whose street has a 1950s and a neon version: they stand in for the city bike and the electric scooter, so a rider's hands, hips and feet are in the same places (`tests/test_rides.py`, `test_a_rider_fits_what_stands_in`). The bike's pedals and crank arms are now functions of `rides.py` that both bikes use; the city bike's GLB did not change by a byte.
+
+The hover scooter's origin is on the ground although nothing touches it there: its lowest part is 11 cm up. No far versions: the game makes its own. **Not checked:** with a rider on them, in the game, FBX, or another engine.
