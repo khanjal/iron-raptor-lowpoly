@@ -2352,3 +2352,11 @@ import catalog_holiday_world  # noqa: E402
 BUILD.update(catalog_holiday_world.BUILD_HOLIDAY_WORLD)
 for _id, _r in catalog_holiday_world.ASSETS_HOLIDAY_WORLD.items():
     _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
+
+# ===== Standing desks (tools/catalog_standing.py) =====================================================================
+import catalog_standing  # noqa: E402
+
+BUILD.update(catalog_standing.BUILD_STANDING)
+PAINTS.update(catalog_standing.PAINTS_STANDING)
+for _id, _r in catalog_standing.ASSETS_STANDING.items():
+    _a(_id, _r["name"], _r["type"], _r["tags"], _r["group"])
