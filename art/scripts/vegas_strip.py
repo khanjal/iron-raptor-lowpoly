@@ -22,10 +22,10 @@ SIDES = (-1, 1)
 
 @piece("LakeHotel")
 def lake_hotel():
-    """A cream resort hotel that bends round its lake in three wings, with a pavilion and a low copper dome over the middle and a village of arches in front."""
+    """A cream resort hotel that bends round its lake in three wings, its wings coming forward; three pavilions with copper domes on the roof and a low arcade in front."""
     p = lib.Prop("GB_LakeHotel_01")
     low, top = 10.0, 118.0
-    plan = [(-119.0, 22.0), (-42.0, -10.0), (42.0, -10.0), (119.0, 22.0), (110.0, 42.0), (38.0, 12.0), (-38.0, 12.0), (-110.0, 42.0)]
+    plan = [(-112.0, -20.0), (-38.0, 12.0), (38.0, 12.0), (112.0, -20.0), (121.0, 0.0), (44.0, 34.0), (-44.0, 34.0), (-121.0, 0.0)]
     body = Block(p, plan)
     for side in body.sides:
         n = max(3, round(side.wide / 6.5))
@@ -36,7 +36,7 @@ def lake_hotel():
     body.ring("rust", [(1.0, top), (-5.0, top + 8.0)])
     body.ring(WHITE, [(-4.9, top + 7.9), (-4.9, top + 8.9), (-5.9, top + 8.9), (-5.9, top + 8.1)])
     body.lid(ROOF, top + 8.1, -5.9)
-    for x, y, *size in ((0.0, 1.0, 11.0, 12.0), (-88.0, 20.0, 6.5, 9.0), (88.0, 20.0, 6.5, 9.0)):
+    for x, y, *size in ((0.0, 23.0, 11.0, 12.0), (-79.0, 6.5, 6.5, 9.0), (79.0, 6.5, 6.5, 9.0)):
         pavilion(p, (x, y), size, top)
     lake_village(p, low)
     return p
@@ -47,7 +47,7 @@ def pavilion(p, at, size, top):
     (x, y), (half, tall) = at, size
     house = Block(p, rect(half * 2, half * 1.6, x, y))
     for side in house.sides:
-        side.wall(CREAMY, top + 6.0, top + 8.0 + tall)
+        side.wall(CREAMY, top, top + 8.0 + tall)
         for across in columns(side, 3, 0.44, 1.0):
             side.pane(across, (top + 10.5, top + 6.0 + tall), NEAR)
     house.cornice(WHITE, top + 7.0 + tall, 1.0, 1.2)
@@ -59,14 +59,14 @@ def pavilion(p, at, size, top):
 
 def lake_village(p, low):
     """The low arcade in front of the lake hotel under a tile roof."""
-    village = Block(p, rect(150.0, 22.0, 0.0, -19.0))
+    village = Block(p, rect(140.0, 38.0, 0.0, -9.0))
     for side in village.sides[:2] + village.sides[3:]:
         side.wall(SAND, 0.0, low)
         for a, b in bays(1.0, side.wide - 1.0, max(3, round(side.wide / 7.5)), 4.0):
-            if abs(a + b - 150.0) < 16.0 and side is village.sides[0]:       # the doors are here
+            if abs(a + b - 140.0) < 16.0 and side is village.sides[0]:       # the doors are here
                 continue
             arched(side, GREY, (a + b) / 2, 2.0, (0.0, 5.0), NEAR, 5)
-    doorway(village.sides[0], 75.0, 9.0, 6.5, GOLD, 4, 0.5)
+    doorway(village.sides[0], 70.0, 9.0, 6.5, GOLD, 4, 0.5)
     village.sides[2].wall(SAND, 0.0, low)
     village.ring(CLAY, [(0.8, low - 0.6), (-5.0, low + 3.2)])
     village.ring(SAND, [(0.0, low - 0.6), (0.8, low - 0.6)])
@@ -97,8 +97,8 @@ def roman_hotel():
         dotted(side, WHITE, (0.0, 12.0), columns(side, round(side.wide / 5), 0.46, 1.5), [(1.0, 7.0)], NEAR, doors)
     cap(hall, WHITE, 12.9, 0.9, out=0.5)
     temple(p, WHITE, (0.0, -24.9), (34.0, 9.0, 10.5), 0.0, 8, 6.0)
-    for u in (20.0, 28.0, 36.0):
-        doorway(hall.sides[0], u, 4.2, 7.0, GOLD, 2, 0.3, 0.8)
+    for u in (19.5, 28.0, 36.5):
+        doorway(hall.sides[0], u, 2.8, 7.0, GOLD, 2, 0.3, 0.8)
     tower = Block(p, rect(58.0, 20.0))
     for side in tower.sides:
         n = 10 if side.wide > 30 else 3
@@ -128,7 +128,7 @@ def rooms(p, plan, top):
     """One block of rooms of the castle, with a toothed edge and a flat roof."""
     block = Block(p, plan)
     for side in block.sides:
-        if side.wide < 20.0 and side is not block.sides[0]:
+        if side.wide < 17.0:                                                 # inside the blocks beside it
             side.wall(WHITE, 0.0, top)
         elif side.a.x * side.n.x < 0.0 and abs(side.n.x) > 0.5:          # towards the court; the back block covers the rest of it
             span = (22.0, 51.0) if side.n.x < 0.0 else (3.0, 32.0)
@@ -143,7 +143,7 @@ def rooms(p, plan, top):
 @piece("CastleHotel")
 def castle_hotel():
     """A white toy castle of a hotel: two tall blocks of rooms and one across the back, a toothed wall with a gate, and round towers of every height whose
-    pointed roofs are red, blue and pale green."""
+    pointed roofs are blue, slate and pale green."""
     p = lib.Prop("GB_CastleHotel_01")
     for plan, top in ((rect(18.0, 54.0, -42.0, 9.0), 56.0), (rect(18.0, 54.0, 42.0, 9.0), 56.0), (rect(66.0, 16.0, 0.0, 28.0), 62.0)):
         rooms(p, plan, top)
@@ -157,7 +157,7 @@ def castle_hotel():
     doorway(front, 53.0, 7.4, 5.0, "dark_brown", 4, 0.3, gap=0.06)
     for u in (22.0, 30.0, 76.0, 84.0):
         arched(front, GREY, u, 1.6, (3.0, 6.0), NEAR, 5)
-    roofs = (RED, "truck_blue", COPPER)
+    roofs = ("grey_suit", "truck_blue", COPPER)
     spots = ((-8.6, -36.0, 24.0, 2.9, 11.0), (8.6, -36.0, 24.0, 2.9, 11.0), (-53.0, -36.0, 20.0, 3.2, 10.0), (53.0, -36.0, 20.0, 3.2, 10.0),
              (-34.0, -24.0, 34.0, 3.4, 13.0), (34.0, -24.0, 34.0, 3.4, 13.0), (-20.0, -22.0, 42.0, 3.0, 14.0), (20.0, -22.0, 42.0, 3.0, 14.0),
              (-51.0, -18.0, 66.0, 3.6, 14.0), (51.0, -18.0, 66.0, 3.6, 14.0), (-33.0, -18.0, 60.0, 3.0, 13.0), (33.0, -18.0, 60.0, 3.0, 13.0),
@@ -243,8 +243,8 @@ def emerald_hotel():
         for u in (0.0, side.wide - 1.0):
             side.slab(WHITE, (u, u + 1.0), (low, top), 0.35, 0.0, "lrt")
         side.wall("book_green", top, top + 6.0)
-    body.ledge(GOLD, top - 0.3, 0.8, 0.8)
-    body.ring(GOLD, [(0.0, top + 5.4), (0.6, top + 5.4), (0.6, top + 6.2), (-0.6, top + 6.2), (-0.6, top + 5.0)])
+    body.ledge(WHITE, top - 0.3, 0.8, 0.8)
+    body.ring(WHITE, [(0.0, top + 5.4), (0.6, top + 5.4), (0.6, top + 6.2), (-0.6, top + 6.2), (-0.6, top + 5.0)])
     body.lid(ROOF, top + 5.0, -0.6)
     for x, y in ((-40.0, 0.0), (40.0, 0.0), (0.0, 0.0)):
         kit.cooler(p, (x, y), top + 5.0, (9.0, 7.0, 3.0))
@@ -254,23 +254,23 @@ def emerald_hotel():
         dotted(side, "book_green", (0.0, low), columns(side, round(side.wide / 9), 0.72, 1.0), [(0.6, 6.6)], NEAR, doors)
     front = casino.sides[0]
     for u in (64.0, 74.0, 84.0):
-        doorway(front, u, 6.0, 5.6, GOLD, 3, 0.4)
-    front.box(GOLD, (58.0, 90.0), (7.4, 9.6), 7.0, -0.1)
+        doorway(front, u, 6.0, 5.6, WHITE, 3, 0.4)
+    front.box(WHITE, (58.0, 90.0), (7.4, 9.6), 7.0, -0.1)
     for k in range(4):
         front.slab(WARM, (58.4, 89.6), (7.6 + 0.5 * k, 7.8 + 0.5 * k), 7.1, 7.0)
     for u in (59.5, 68.5, 79.5, 88.5):
-        front.column(GOLD, u, (0.0, 7.4), 0.6, 6.0, 8)
-    cap(casino, GOLD, low + 0.9, 0.9)
+        front.column(WHITE, u, (0.0, 7.4), 0.6, 6.0, 8)
+    cap(casino, WHITE, low + 0.9, 0.9)
     return p
 
 
 @piece("BlackPyramid")
 def black_pyramid():
-    """A black glass pyramid in three leaning steps with gold seams, lit edges and a bright light on its tip, and a low entrance hall in front."""
+    """A black glass pyramid in three leaning steps with gold seams, lit edges and a flat top with a gold edge, and a low entrance hall in front."""
     p = lib.Prop("GB_BlackPyramid_01")
     glass, line = "screen", "grey_suit"
-    stages = ((90.0, 58.0, 0.0, 40.0), (55.0, 31.0, 40.0, 70.0), (28.0, 3.0, 70.0, 101.0))
-    for k, (foot, head, z, top) in enumerate(stages):
+    stages = ((90.0, 58.0, 0.0, 40.0), (55.0, 31.0, 40.0, 70.0), (28.0, 9.0, 70.0, 94.0))
+    for foot, head, z, top in stages:
         plans, up = (rect(foot * 2, foot * 2), rect(head * 2, head * 2)), (z, top)
         tapered(p, glass, plans, up, (), 1, panes=False)
         ribs(p, WARM, plans, up, 1.2, 0.7)
@@ -278,11 +278,9 @@ def black_pyramid():
             r, v = foot + (head - foot) * share, z + (top - z) * share
             fall = (foot - head) / (top - z)
             Block(p, rect(r * 2, r * 2)).ring(line, [(0.25, v), (0.25 - 0.9 * fall, v + 0.9)])
-        if k < 2:
-            step = Block(p, rect(head * 2, head * 2))
-            step.ring(GOLD, [(0.0, top - 0.6), (0.7, top - 0.6), (0.7, top + 0.4), (-0.6, top + 0.4), (-0.6, top)])
-            step.lid(line, top, -0.6)
-    spire(p, "glow_white", (0.0, 0.0), [(100.9, 3.3), (102.0, 3.3), (107.0, 0.0)])
+        step = Block(p, rect(head * 2, head * 2))
+        step.ring(GOLD, [(0.0, top - 0.6), (0.7, top - 0.6), (0.7, top + 0.4), (-0.6, top + 0.4), (-0.6, top)])
+        step.lid(line, top, -0.6)
     hall = Block(p, rect(46.0, 30.0, 0.0, -82.0))
     for k, side in enumerate(hall.sides):
         doors = [(23.0, 14.0, 9.0)] if side is hall.sides[0] else []

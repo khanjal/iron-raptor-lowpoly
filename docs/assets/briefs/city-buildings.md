@@ -148,12 +148,12 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
-| GB_LakeHotel_01 | Resort hotel bent round a lake | 242.8 x 75.1 x 150.0 | 4,508 | cream | five-sided bend of rooms between piers, two ledges, tile roof, three pavilions with domes, arcade with tile roof |
+| GB_LakeHotel_01 | Resort hotel bent round a lake | 246.8 x 64.6 x 150.0 | 4,566 | cream | five-sided bend of rooms between piers, two ledges, tile roof, three pavilions with domes, arcade with tile roof |
 | GB_RomanHotel_01 | White hotel with temple fronts | 61.0 x 47.9 x 90.4 | 2,756 | enamel_white | hall with doors, porch with three steps, tower between piers, top colonnade, pediment |
-| GB_CastleHotel_01 | Castle hotel with coloured roofs | 113.0 x 79.2 x 80.0 | 4,566 | enamel_white | two side blocks, a back block, toothed wall, gate, sixteen round towers with pointed roofs |
+| GB_CastleHotel_01 | Castle hotel with coloured roofs | 113.0 x 79.2 x 80.0 | 4,742 | enamel_white | two side blocks, a back block, toothed wall, gate, sixteen round towers with pointed roofs |
 | GB_SkylineHotel_01 | Hotel of small skyscrapers | 110.5 x 58.8 x 158.0 | 4,926 | stucco | row of street fronts, nine towers with six kinds of top, doors under a gold frame |
 | GB_EmeraldHotel_01 | Green glass hotel | 148.5 x 91.3 x 92.3 | 2,400 | beetle_green | casino with a canopy, cross-shaped tower with rows of windows, top band, coolers |
-| GB_BlackPyramid_01 | Black stepped pyramid hotel | 181.0 x 188.1 x 107.0 | 322 | screen | three leaning steps, seams, edges, lit tip, entrance hall |
+| GB_BlackPyramid_01 | Black stepped pyramid hotel | 181.0 x 188.1 x 94.4 | 342 | screen | three leaning steps, seams, lit edges, flat top, entrance hall |
 | GB_PodTower_01 | Lookout tower on three legs | 44.9 x 42.9 x 350.0 | 924 | enamel_white | three bent legs, shaft, four rings, lower saucer, glass drum with ribs, upper saucer and cone, needle, round lobby with its door between two legs |
 | GB_DesertWheel_01 | Large observation wheel | 158.5 x 39.8 x 166.2 | 4,366 | enamel_white | turning wheel (two rims, 28 struts, 28 cables, hub, 28 cabins), axle, four legs on feet, boarding house with its platform on the roof and two stair heads |
 | GB_GoldRushCasino_01 | Gold casino front with bulbs | 30.1 x 25.0 x 15.6 | 1,262 | rust_dark | hall, glass doors, bowed canopy with bulbs and lit ceiling, gold ribs, word CASINO |
@@ -181,16 +181,16 @@ Sizes and triangles are those of the built model, with stoops, balconies and sig
 
 | Id | What | Width x depth x height (m) | Triangles | Main wall | Parts |
 |---|---|---|---|---|---|
-| GB_FerryHall_01 | Ferry hall with clock tower | 201.8 x 28.9 x 75.0 | 1,790 | linen | two wings with arches, windows and a low hipped roof, taller middle with three doors, clock tower, belfry, temple, copper cap |
+| GB_FerryHall_01 | Ferry hall with clock tower | 201.8 x 28.9 x 75.0 | 1,792 | linen | two wings with arches, windows and a low hipped roof, taller middle with three doors, clock tower, belfry, temple, copper cap |
 | GB_CopperWedge_01 | Narrow corner office with copper bays | 20.3 x 31.6 x 33.8 | 798 | enamel_white | shop floor, two long sides with four bays, plain back, copper cornice, round turret over the door, roof hut |
-| GB_TaperTower_01 | White tower in leaning stages | 53.5 x 53.8 x 260.0 | 1,102 | enamel_white | lobby, four leaning stages, four joints, steel point |
+| GB_TaperTower_01 | White tower in four stages | 53.5 x 53.8 x 260.0 | 1,526 | enamel_white | lobby, four stages, four joints, steel mast |
 | GB_GraniteBays_01 | Dark red tower with pointed bays | 73.7 x 43.7 x 240.0 | 3,076 | rust_dark | dark lobby, folded body with ribs, two narrower folded steps, roof house |
 | GB_HillTower_01 | White fluted lookout tower | 24.5 x 22.7 x 64.0 | 552 | enamel_white | base with doors and slit windows, fluted shaft, ring of openings, cap |
 | GB_TwinSpireChurch_01 | White church with two spires | 29.3 x 55.3 x 58.0 | 825 | enamel_white | nave, two aisles, flat front with three doors and a round window, two towers, two spires, round choir |
-| GB_DomeHall_01 | City hall with copper dome | 122.0 x 94.7 x 94.0 | 2,052 | siding_grey | stone block of three floors, two temple fronts with doors, drum with a ring of columns, copper dome, gold lantern |
+| GB_DomeHall_01 | City hall with copper dome | 122.0 x 94.7 x 94.0 | 2,056 | siding_grey | stone block of three floors, two temple fronts with doors, drum with a ring of columns, copper dome, gold lantern |
 | GB_SlabCluster_01 | Concrete tower of five slabs | 45.5 x 25.7 x 150.9 | 1,340 | linen | low shop base, five slabs with windows to the front, the back and the two outer flanks, glass joints between them |
-| GB_RoundTaper_01 | Round glass tower with pale crown | 50.8 x 49.6 x 326.0 | 2,096 | siding_grey | lobby, shaft with ribs, three leaning steps, pale crown, steel rim |
-| GB_IslandPrison_01 | Rock island with old prison | 300.0 x 121.0 x 50.5 | 698 | cream | rocks in three bands, flat top, cell house with a roof light, lighthouse, water tower on four legs, barracks, landing |
+| GB_RoundTaper_01 | Round glass tower with dark top | 50.8 x 49.6 x 326.0 | 2,098 | siding_grey | lobby, shaft with ribs, three leaning steps, dark top, steel rim |
+| GB_IslandPrison_01 | Rock island with old prison | 300.0 x 121.0 x 50.5 | 706 | cream | rocks in three bands, flat top, cell house with a roof light, lighthouse, water tower on four legs, barracks, landing |
 
 ### Tokyo
 

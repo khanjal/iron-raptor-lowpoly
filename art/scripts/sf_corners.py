@@ -27,6 +27,8 @@ def ferry_wing(p, s):
     body = Block(p, rect(79.0, 20.0, s * 60.5, 2.0))
     for side in body.sides:
         side.wall(PALE, 0.0, 13.0)
+        if side is body.sides[1 if s < 0 else 3]:                            # this end is inside the middle part
+            continue
         n = 10 if side.wide > 30 else 2
         for a, b in bays(1.5, side.wide - 1.5, n, 4.4):
             arched(side, GREY, (a + b) / 2, 2.2, (0.8, 4.6), NEAR, 5)
@@ -50,9 +52,10 @@ def ferry_hall():
         side.wall(PALE, 0.0, 17.0)
         if side.wide > 30:
             for u in (9.0, 21.0, 33.0):
-                arched(side, GREY, u, 3.9, (1.0, 8.5), NEAR, 7, side is not front)
+                arched(side, GREY, u, 3.9, (1.0, 8.5), NEAR, 7, False)
     for u in (9.0, 21.0, 33.0):
-        doorway(front, u, 5.2, 7.5, DARK, 3, 0.3)
+        for side in middle.sides[::2]:
+            doorway(side, u, 5.2, 7.5, DARK, 3, 0.3)
     for u in (1.6, 3.6, 14.1, 15.9, 26.1, 27.9, 38.4, 40.4):                 # columns in pairs beside the great arches
         front.column(PALE, u, (0.0, 14.0), 0.6, 1.0, 8)
     front.box(PALE, (0.4, 41.6), (14.0, 15.4), 1.9, -0.1)
@@ -148,7 +151,8 @@ def island_prison():
         if side is not barracks.sides[0]:                                    # dug into the slope
             side.wall(SAND, 1.0, 22.0)
             continue
-        dotted(side, SAND, (1.0, 22.0), columns(side, n, 0.36, 1.2), storeys(4.0, 5, 3.4, 0.8, 1.7), NEAR)
+        dotted(side, SAND, (1.0, 22.0), columns(side, n, 0.36, 1.2), storeys(4.0, 5, 3.4, 0.8, 1.7), NEAR, [(22.0, 4.0, 5.0)])
+        doorway(side, 22.0, 3.0, 4.8, WOOD, 2, 0.3, 1.6)
     cap(barracks, SAND, 22.6, 0.9)
     lib.block(p, CONCRETE, (18.0, -61.0, 0.0), (72.0, -44.0, 1.6))             # the landing
     return p
@@ -302,22 +306,24 @@ def hill_tower():
 
 @piece("TaperTower")
 def taper_tower():
-    """A slim white tower of our own for the spot where the city's best known one stands: four square stages that lean in and step back, each with a dark
-    joint under it, and a steel point."""
+    """A slim white tower of our own for the spot where the city's best known one stands: four upright square stages, each narrower than the last and with a
+    dark joint under it, and a steel mast."""
     p = lib.Prop("GB_TaperTower_01")
-    stages = ((24.5, 19.5, 11.0, 96.0, 5, 11), (16.5, 13.0, 99.0, 162.0, 4, 8), (10.5, 8.0, 165.0, 206.0, 3, 5), (6.0, 4.4, 209.0, 232.0, 2, 3))
+    stages = ((22.5, 11.0, 104.0, 7, 12), (16.5, 107.0, 168.0, 5, 8), (11.0, 171.0, 210.0, 3, 5), (6.5, 213.0, 235.0, 2, 3))
     lobby = Block(p, rect(53.0, 53.0))
     for side in lobby.sides:
         doors = [(26.5, 7.0, 5.0)] if side is lobby.sides[0] else []
         dotted(side, CONCRETE, (0.0, 9.0), columns(side, 9, 0.74, 1.0), [(0.6, 7.2)], FAR, doors)
     doorway(lobby.sides[0], 26.5, 7.0, 5.0, STEEL, 3, 0.35)
     cap(lobby, CONCRETE, 9.9, 0.9)
-    for half, head, z, top, n, rows in stages:
+    for half, z, top, n, rows in stages:
         lib.block(p, DARK, (-half * 0.9, -half * 0.9, z - 3.2), (half * 0.9, half * 0.9, z + 0.1))
-        tapered(p, WHITE, (rect(half * 2, half * 2), rect(head * 2, head * 2)), (z, top), even(z + 1.5, top - 2.0, rows, 0.7), n, 0.76)
-        for level, size, up in ((z, half, False), (top, head, True)):
-            Block(p, rect(size * 2, size * 2)).lid(WHITE, level, up=up)
-    spire(p, STEEL, (0.0, 0.0), [(231.9, 2.2), (238.0, 1.6), (260.0, 0.0)])
+        stage = Block(p, rect(half * 2, half * 2))
+        for side in stage.sides:
+            dotted(side, WHITE, (z, top), columns(side, n, 0.62, 1.6), even(z + 1.5, top - 2.0, rows, 0.7), FAR)
+        stage.lid(WHITE, z, up=False)
+        cap(stage, WHITE, top + 0.9, 0.9, out=0.3)
+    spire(p, STEEL, (0.0, 0.0), [(234.9, 1.0), (248.0, 0.7), (260.0, 0.0)])
     return p
 
 
@@ -341,7 +347,7 @@ def bayed(p, wall, size, up, counts, rows):
 
 @piece("GraniteBays")
 def granite_bays():
-    """A broad dark red granite tower of 1969 with pointed bays all the way up, whose top breaks off in three uneven steps."""
+    """A broad dark red granite tower of 1969 with pointed bays all the way up, whose top steps back twice under a roof house."""
     p = lib.Prop("GB_GraniteBays_01")
     lobby = Block(p, rect(66.0, 37.0))
     for side, n in zip(lobby.sides, (9, 5, 9, 5)):
@@ -360,13 +366,13 @@ def granite_bays():
 
 @piece("RoundTaper")
 def round_taper():
-    """A plain round glass tower of our own, the tallest of the skyline: straight for half its height, then leaning in to a pale open-looking crown."""
+    """A plain round glass tower of our own, the tallest of the skyline: straight for half its height, then leaning in to a plain dark top."""
     p = lib.Prop("GB_RoundTaper_01")
     n = 14
     lobby = Block(p, circle(25.0, n))
     for k, side in enumerate(lobby.sides):
         side.wall("office_grey", 0.0, 14.0)
-        if k not in (0, n - 1):
+        if k != n - 1:
             side.pane((0.6, side.wide - 0.6), (0.8, 12.0), FAR)
     ribs(p, "office_grey", (circle(25.0, n), circle(25.0, n)), (0.0, 14.0))
     doorway(lobby.sides[n - 1], lobby.sides[n - 1].wide / 2, 7.0, 6.0, STEEL, 3, 0.35)
@@ -374,7 +380,7 @@ def round_taper():
     for (r0, z0), (r1, z1), rows in zip(rings, rings[1:], (14, 6, 5, 2)):
         tapered(p, GRIT, (circle(r0, n), circle(r1, n)), (z0, z1), even(z0 + 0.5, z1 - 0.5, rows, 0.84), 2, 0.84)
         ribs(p, GRIT, (circle(r0, n), circle(r1, n)), (z0, z1))
-    tapered(p, "glow_white", (circle(14.5, n), circle(11.8, n)), (306.0, 322.0), (), 1, panes=False)
+    tapered(p, DARK, (circle(14.5, n), circle(11.8, n)), (306.0, 322.0), (), 1, panes=False)
     Block(p, circle(11.8, n)).ring(STEEL, [(0.0, 322.0), (0.0, 326.0), (-0.8, 326.0), (-0.8, 322.0)])
     Block(p, circle(11.8, n)).lid(ROOF, 322.0)
     return p
@@ -398,7 +404,7 @@ def dome_hall():
             side.column(wall, 46.0 + 5.6 * k, (7.4, 21.0), 0.85, 2.8, 8)
         side.box(wall, (43.0, 77.0), (21.0, 23.8), 4.2, -0.1)
         side.gable(wall, (43.0, 77.0), 23.8, 5.6, 4.2, -6.0)
-        for u in (51.6, 57.2, 62.8, 68.4):
+        for u in (48.8, 54.4, 60.0, 65.6, 71.2):
             side.pane((u - 1.1, u + 1.1), (9.0, 18.5), NEAR)
         for u in (52.0, 60.0, 68.0):
             doorway(side, u, 3.2, 5.0, GOLD, 2, 4.2)

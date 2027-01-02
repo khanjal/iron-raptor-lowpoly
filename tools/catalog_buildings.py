@@ -79,13 +79,13 @@ SAN_FRANCISCO = (
 SF_CORNERS = (                                                         # for real corners: docs/assets/briefs/san-francisco-corners.md
     ("GB_FerryHall_01", "Ferry hall with clock tower", "station", "1890s ferry terminal clock arches waterfront", "linen", ("White", "Gray", "Tan")),
     ("GB_CopperWedge_01", "Narrow corner office with copper bays", "office", "1900s triangle turret copper bay-window", "enamel_white", ("Cream", "Gray")),
-    ("GB_TaperTower_01", "White tower in leaning stages", "tower", "1970s office skyscraper taper", "enamel_white", ("Gray", "Cream")),
+    ("GB_TaperTower_01", "White tower in four stages", "tower", "1970s office skyscraper setback", "enamel_white", ("Gray", "Cream")),
     ("GB_GraniteBays_01", "Dark red tower with pointed bays", "tower", "1960s office skyscraper granite bay-window", "rust_dark", ("Brown", "Dark", "Gray")),
     ("GB_HillTower_01", "White fluted lookout tower", "tower", "1930s lookout hill concrete observation", "enamel_white", ("Gray", "Cream")),
     ("GB_TwinSpireChurch_01", "White church with two spires", "church", "1920s twin spires gothic", "enamel_white", ("Gray", "Cream")),
     ("GB_DomeHall_01", "City hall with copper dome", "city-hall", "1910s civic dome columns gold lantern", "siding_grey", ("White", "Cream", "Tan")),
     ("GB_SlabCluster_01", "Concrete tower of five slabs", "tower", "1970s office skyscraper waterfront", "linen", ("White", "Gray")),
-    ("GB_RoundTaper_01", "Round glass tower with pale crown", "tower", "2010s office skyscraper tallest", "siding_grey", ("White", "Dark")),
+    ("GB_RoundTaper_01", "Round glass tower with dark top", "tower", "2010s office skyscraper tallest", "siding_grey", ("White", "Dark")),
     ("GB_IslandPrison_01", "Rock island with old prison", "prison", "1910s island bay lighthouse water-tower rock", "cream", ("White", "Gray")),
 )
 VEGAS_STRIP = (                                                        # for real corners: docs/assets/briefs/las-vegas-corners.md
@@ -94,7 +94,7 @@ VEGAS_STRIP = (                                                        # for rea
     ("GB_CastleHotel_01", "Castle hotel with coloured roofs", "casino", "1990s hotel resort castle turrets gate", "enamel_white", ("Cream", "Pink", "Blue")),
     ("GB_SkylineHotel_01", "Hotel of small skyscrapers", "casino", "1990s hotel resort skyline towers", "stucco", ("Brown", "Red", "Gray")),
     ("GB_EmeraldHotel_01", "Green glass hotel", "casino", "1990s hotel resort glass cross-plan", "beetle_green", ("White", "Blue")),
-    ("GB_BlackPyramid_01", "Black stepped pyramid hotel", "casino", "1990s hotel resort pyramid light-beam glass", "screen", ("Gray", "Bronze")),
+    ("GB_BlackPyramid_01", "Black stepped pyramid hotel", "casino", "1990s hotel resort pyramid glass", "screen", ("Gray", "Bronze")),
     ("GB_PodTower_01", "Lookout tower on three legs", "tower", "1990s observation needle legs", "enamel_white", ("Cream", "Gray")),
     ("GB_DesertWheel_01", "Large observation wheel", "attraction", "ferris wheel cabins turning lights", "enamel_white", ("Red", "Blue")),
 )

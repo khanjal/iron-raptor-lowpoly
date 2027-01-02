@@ -41533,7 +41533,6 @@
     "hotel",
     "landmark",
     "las-vegas",
-    "light-beam",
     "new",
     "pyramid",
     "resort",
@@ -41542,10 +41541,10 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 322,
+   "triangles": 342,
    "size": [
     180.99,
-    107.0,
+    94.4,
     188.145
    ],
    "glb": "models/GB_BlackPyramid_01.glb",
@@ -41770,7 +41769,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4566,
+   "triangles": 4742,
    "size": [
     112.977,
     80.0,
@@ -42057,11 +42056,11 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 4508,
+   "triangles": 4566,
    "size": [
-    242.804,
+    246.771,
     150.0,
-    75.135
+    64.6
    ],
    "glb": "models/GB_LakeHotel_01.glb",
    "thumb": "thumbs/GB_LakeHotel_01.png",
@@ -46003,7 +46002,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2052,
+   "triangles": 2056,
    "size": [
     122.0,
     94.0,
@@ -46486,7 +46485,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 698,
+   "triangles": 706,
    "size": [
     300.0,
     50.5,
@@ -46558,7 +46557,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1790,
+   "triangles": 1792,
    "size": [
     201.8,
     75.0,
@@ -46836,7 +46835,7 @@
   },
   {
    "id": "GB_RoundTaper_01",
-   "name": "Round glass tower with pale crown",
+   "name": "Round glass tower with dark top",
    "type": "building/san-francisco/tower",
    "tags": [
     "2010s",
@@ -46857,7 +46856,7 @@
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 2096,
+   "triangles": 2098,
    "size": [
     50.8,
     326.0,
@@ -46973,7 +46972,7 @@
   },
   {
    "id": "GB_TaperTower_01",
-   "name": "White tower in leaning stages",
+   "name": "White tower in four stages",
    "type": "building/san-francisco/tower",
    "tags": [
     "1970s",
@@ -46988,14 +46987,14 @@
     "new",
     "office",
     "san-francisco",
+    "setback",
     "shell",
     "skyscraper",
-    "taper",
     "usa"
    ],
    "rigged": false,
    "interactive": false,
-   "triangles": 1102,
+   "triangles": 1526,
    "size": [
     53.5,
     260.0,

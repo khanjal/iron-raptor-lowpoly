@@ -32,9 +32,9 @@ class Wheel:
     steel: str = WHITE
 
 
-def spot(w, k, r, n=None):
-    """A point on the wheel, seen from the front: k of n steps round."""
-    a = 2 * pi * k / (n or w.cabins)
+def spot(w, k, r):
+    """A point on the wheel, seen from the front, at cabin k and r from the axle."""
+    a = 2 * pi * k / w.cabins
     return r * cos(a), w.axle + r * sin(a)
 
 

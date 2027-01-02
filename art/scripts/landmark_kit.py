@@ -167,9 +167,8 @@ def ribs(p, colour, plans, up, wide=0.45, out=0.4):
         inlay.face(p, colour, [m0, b0, b1, m1])
 
 
-def turret(p, wall, cap_colour, at, up, r, tall, n=8, corbel=0.0):
-    """A round turret with a pointed cap; with `corbel` it grows out of a wall over that height."""
+def turret(p, wall, cap_colour, at, up, r, tall, n=8):
+    """A round turret with a pointed cap."""
     low, high = up
-    foot = [(low, 0.15), (low + corbel, r)] if corbel else [(low, r)]
-    lib.lathe(p, wall, [*foot, (high, r)], centre=at, n=n, phase=pi / n)
+    lib.lathe(p, wall, [(low, r), (high, r)], centre=at, n=n, phase=pi / n)
     lib.lathe(p, cap_colour, [(high - 0.05, r * 1.18), (high + 0.35, r * 1.18), (high + tall, 0.0)], centre=at, n=n, phase=pi / n)

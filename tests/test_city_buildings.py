@@ -26,7 +26,7 @@ MOST_FAR, MOST_NEAR = 3500, 5000
 NEAR = {"GB_HaussmannCorner_01", "GB_RedCourtBlock_01",                        # has café tables in front of it; stands across a narrow street
         "GB_RoundTower_01", "GB_BundledTower_01", "GB_ClockTowerOffice_01"}     # one of each in a skyline, and very tall
 LEANS = {"GB_LondonGlassTower_01": 0.12, "GB_BracedTower_01": 0.06,
-         "GB_TaperTower_01": 0.07, "GB_RoundTaper_01": 0.17}                    # how far, as the height of the wall's normal: 7, 3, 4 and 10 degrees
+         "GB_RoundTaper_01": 0.17}                                                # how far, as the height of the wall's normal: 7, 3 and 10 degrees
 FRONTS = {"GB_GreystoneFlats_01", "GB_TerracottaOffice_01", "GB_GrandTheater_01"}    # stone or tile towards the street only, plain brick behind
 CORNERS = {row[0] for row in catalog.NEW_YORK_SQUARES + catalog.NEW_YORK_PARK + catalog.CHICAGO_RIVER + catalog.CHICAGO_LOOP
            + catalog.SF_CORNERS + catalog.VEGAS_STRIP + catalog.VEGAS_DOWNTOWN}                                   # their panes stand further off, against flicker
