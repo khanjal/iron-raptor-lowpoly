@@ -1122,7 +1122,7 @@ Twenty-two models for a city seen from an office window (`art/scripts/city_far.p
 
 41 new `GO_` models that sit on a desk (`art/scripts/desk_gear.py` and the six files it uses, listed in `art/README.md`, group `desk_gear`, `tools/catalog_desk.py`, brief `docs/assets/briefs/desk-gear.md`); the site goes to 1,957. Made for an office game's desk decorations, so each is at most 1,000 triangles and 0.35 x 0.30 x 0.50 m (the desk mat is wider), stands on its origin and faces -Y. Lit parts use the palette's glow swatches; the lamps, the ring light, the light panel and the phone also have a light marker. `tests/test_desk_gear.py` holds the sizes, that every part touches the rest, that nothing flickers and the materials.
 
-Left out on purpose: cables (as on the older monitor and keyboard), moving parts (the fan does not turn, the lamps do not fold) and maker's marks. Not checked: not opened in a game engine. Noticed and not changed: the mouse of `GO_Workstation_01` has its wheel towards the user.
+Left out on purpose: cables (as on the older monitor and keyboard), moving parts (the fan does not turn, the lamps do not fold) and maker's marks. Not checked: not opened in a game engine. The mouse of `GO_Workstation_01` had its wheel towards the user; turned on 2 January 2027.
 
 ## Worn accessories (2027-01-01)
 
